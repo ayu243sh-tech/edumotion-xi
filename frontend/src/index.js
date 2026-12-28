@@ -22,12 +22,18 @@ root.render(
   </React.StrictMode>,
 );
 
+try {
+  sessionStorage.removeItem("em_chunk_reloaded");
+} catch {
+  // ignore
+}
+
 // Register service worker for PWA support
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
       .register("/service-worker.js")
-      .then(() => console.log("Service worker registered"))
+      .then((reg) => reg.update().catch(() => {}))
       .catch((err) => console.error("Service worker registration failed:", err));
   });
 }

@@ -5,7 +5,9 @@ import { getDashboardData } from "@/lib/progress";
 import { Calendar } from "@/components/ui/calendar";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Flame, BookOpen, Clock, Trophy, Play, CheckCircle2, ListChecks, Video, FileText, ClipboardList } from "lucide-react";
+import { Flame, BookOpen, Clock, Trophy, Play, CheckCircle2, ListChecks, Video, FileText, ClipboardList, LogOut } from "lucide-react";
+import { useAuth } from "@/lib/useAuth";
+import { signOutAndTrack } from "@/lib/firestoreDb";
 
 function StatCard({ icon: Icon, label, value, accent, sublabel }) {
   return (
@@ -23,17 +25,21 @@ function StatCard({ icon: Icon, label, value, accent, sublabel }) {
 }
 
 export default function Dashboard() {
+  const user = useAuth();
   const [data, setData] = useState(null);
   const [date, setDate] = useState(new Date());
 
   useEffect(() => {
-    // No login/backend involved — progress is read straight from this browser's
-    // localStorage (see src/lib/progress.js). Chapter catalog still comes from
-    // the API so "continue learning" can show real chapter details.
-    api
-      .get("/catalog/chapters")
-      .then((r) => setData(getDashboardData(r.data)))
-      .catch(() => setData(getDashboardData([])));
+    Promise.all([
+      api.get("/catalog/chapters").catch(() => ({ data: [] })),
+      api.get("/catalog/achievements").catch(() => ({ data: [] })),
+      api.get("/catalog/leaderboard").catch(() => ({ data: [] })),
+    ]).then(([ch, ach, lb]) => {
+      const base = getDashboardData(ch.data || []);
+      base.achievements = ach.data || [];
+      base.leaderboard = lb.data || [];
+      setData(base);
+    });
   }, []);
 
   if (!data) {
@@ -62,13 +68,25 @@ export default function Dashboard() {
         <div>
           <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C]">Your dashboard</div>
           <h1 className="font-display text-4xl md:text-5xl font-bold mt-2">
-            {greeting}, <span className="text-[#7B1E1E]">{data.user?.name?.split(" ")[0] || "Learner"}</span> <span className="inline-block">👋</span>
+            {greeting}, <span className="text-[#7B1E1E]">{user?.displayName?.split(" ")[0] || data.user?.name?.split(" ")[0] || "Learner"}</span> <span className="inline-block">👋</span>
           </h1>
-          <p className="text-[#78716C] mt-2">Pick up where you left off — your streak is on fire.</p>
+          <p className="text-[#78716C] mt-2">
+            {user ? `Signed in as ${user.email}` : "Pick up where you left off — your streak is on fire."}
+          </p>
         </div>
-        <div className="flex items-center gap-2 bg-[#FDE68A]/60 border border-[#F5B400]/40 rounded-full px-4 py-2">
-          <Flame className="w-4 h-4 text-[#7B1E1E]" />
-          <span className="font-mono-em text-sm">{stats.current_streak}-day streak</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 bg-[#FDE68A]/60 border border-[#F5B400]/40 rounded-full px-4 py-2">
+            <Flame className="w-4 h-4 text-[#7B1E1E]" />
+            <span className="font-mono-em text-sm">{stats.current_streak}-day streak</span>
+          </div>
+          {user && (
+            <button
+              onClick={() => signOutAndTrack(user)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold border border-[#E7E5E4] bg-white hover:border-[#7B1E1E] text-[#57534E] rounded-full px-4 py-2"
+            >
+              <LogOut className="w-3.5 h-3.5" /> Log out
+            </button>
+          )}
         </div>
       </div>
 
@@ -168,35 +186,24 @@ export default function Dashboard() {
               ))}
             </div>
           </div>
-
-          {/* Calm Study Music */}
-          <div className="bg-white rounded-[20px] border border-[#E7E5E4] p-6 bento-shadow" data-testid="study-music-card">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C]">Focus Mode</div>
-                <h3 className="font-display text-xl font-bold mt-1">Calm Study Music</h3>
-              </div>
-            </div>
-            <audio controls loop className="w-full" data-testid="study-music-player">
-              {/* TODO: replace with a working link once the MP3 is compressed under ~50MB.
-                  Drive's /uc?export=download intercepts large files with a warning page
-                  instead of streaming raw audio, which breaks this player. */}
-              <source src="/calm-study (1).mp3" type="audio/mpeg" />
-              Your browser does not support the audio element.
-            </audio>
-            <p className="text-xs text-[#78716C] mt-3">Play calm background music while you study — pause anytime.</p>
-          </div>
         </div>
 
         {/* Right column: Calendar, Leaderboard, Achievements, Recent */}
         <div className="md:col-span-4 space-y-6">
           <div className="bg-white rounded-[20px] border border-[#E7E5E4] p-5 bento-shadow" data-testid="study-planner">
-            <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C] mb-3">Study Planner</div>
+            <div className="text-xs text-[#78716C] mb-3">Study Planner</div>
             <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-md" />
-            <div className="mt-3 space-y-2">
-              <div className="text-xs font-mono-em uppercase tracking-[0.15em] text-[#78716C]">Today&apos;s tasks</div>
-              <div className="flex items-center gap-2 text-sm"><div className="w-1.5 h-1.5 rounded-full bg-[#7B1E1E]" /> Read Light – Reflection</div>
-              <div className="flex items-center gap-2 text-sm"><div className="w-1.5 h-1.5 rounded-full bg-[#F5B400]" /> Quadratic Eq. quiz</div>
+            <div className="mt-3 pt-3 border-t border-[#F0EEEC] space-y-2">
+              <div className="text-xs font-semibold text-[#78716C]">Recommended next step</div>
+              {continue_learning ? (
+                <Link to={`/chapter/${continue_learning.id}`} className="block text-sm text-[#7B1E1E] font-medium hover:underline">
+                  Continue: {continue_learning.name}
+                </Link>
+              ) : (
+                <Link to="/class/class-12" className="block text-sm text-[#7B1E1E] font-medium hover:underline">
+                  Open Class 12 subject folders →
+                </Link>
+              )}
             </div>
           </div>
 

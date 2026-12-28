@@ -1,14 +1,23 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBlQvMuG3y0OaezDNubul_1nZ1HqmgdToE",
-  authDomain: "edumotion-xi-d1728.firebaseapp.com",
-  projectId: "edumotion-xi-d1728",
-  storageBucket: "edumotion-xi-d1728.firebasestorage.app",
-  messagingSenderId: "1092578556361",
-  appId: "1:1092578556361:web:01ac74495513af30001018",
-};
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { doc, getDocFromServer, getFirestore } from "firebase/firestore";
+import firebaseConfig from "@/firebase-applet-config.json";
 
 const app = initializeApp(firebaseConfig);
+
+export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+// Startup connection check (non-blocking)
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, "test", "connection"));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("the client is offline")) {
+      console.error("Please check your Firebase configuration.");
+    }
+  }
+}
+testConnection();

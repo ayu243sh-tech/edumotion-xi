@@ -19,12 +19,30 @@ export default function VideoLecture() {
   const [part, setPart] = useState(0);
 
   useEffect(() => {
-    Promise.all([api.get(`/catalog/chapters/${chapterId}`), api.get(`/videos/${chapterId}`)])
-      .then(([c, v]) => {
-        setChapter(c.data);
-        setLectures({ hindi: v.data.hindi || [], english: v.data.english || [] });
-      })
-      .catch(() => setError(true));
+    setError(false);
+    Promise.allSettled([
+      api.get(`/catalog/chapters/${chapterId}`),
+      api.get(`/videos/${chapterId}`),
+    ]).then(([cRes, vRes]) => {
+      if (vRes.status !== "fulfilled") {
+        setError(true);
+        return;
+      }
+      const vData = vRes.value.data || {};
+      const hindi = vData.hindi || [];
+      const english = vData.english || [];
+      if (hindi.length === 0 && english.length === 0 && cRes.status !== "fulfilled") {
+        setError(true);
+        return;
+      }
+      const fallbackTitle = (hindi[0] || english[0] || {}).title || chapterId;
+      setChapter(
+        cRes.status === "fulfilled"
+          ? cRes.value.data
+          : { id: chapterId, name: fallbackTitle, class_id: null, subject_id: null }
+      );
+      setLectures({ hindi, english });
+    });
   }, [chapterId]);
 
   useEffect(() => { setPart(0); }, [lang]);
@@ -41,14 +59,12 @@ export default function VideoLecture() {
   const active = lang && lectures[lang] ? lectures[lang] : [];
   const current = active[part];
   const multi = active.length > 1;
+  const backUrl = chapter.class_id && chapter.subject_id ? `/videos/${chapter.class_id}/${chapter.subject_id}` : "/videos";
 
   return (
     <div className="max-w-[1800px] mx-auto sm:px-4 lg:px-6 py-4 sm:py-6" data-testid="video-lecture-page">
       <div className="px-4 sm:px-0">
-        <Link
-          to={`/videos/${chapter.class_id}/${chapter.subject_id}`}
-          className="text-sm text-[#78716C] hover:text-[#7B1E1E]"
-        >
+        <Link to={backUrl} className="text-sm text-[#78716C] hover:text-[#7B1E1E]">
           ← Back to chapters
         </Link>
 

@@ -1,38 +1,90 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, Sparkles, LayoutDashboard } from "lucide-react";
+import { Sparkles, LayoutDashboard, User } from "lucide-react";
+import { useAuth } from "@/lib/useAuth";
+import { useActiveRole } from "@/lib/roleMode";
+
+const BASE_NAV_ITEMS = [
+  { to: "/", label: "Home", end: true },
+  { to: "/search", label: "Search" },
+  { to: "/batches", label: "Batches" },
+  { to: "/live", label: "Live" },
+];
 
 export default function Header() {
   const navigate = useNavigate();
+  const user = useAuth();
+  const activeRole = useActiveRole(user);
+  const initial = (user?.displayName || user?.email || "S").trim().charAt(0).toUpperCase();
+
+  const navItems = [
+    ...BASE_NAV_ITEMS,
+    activeRole === "teacher"
+      ? { to: "/teacher", label: "Teacher Panel" }
+      : activeRole === "admin"
+      ? { to: "/admin", label: "Admin" }
+      : { to: "/portal", label: "My Batch" },
+  ];
 
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#FAF9F6]/80 border-b border-[#E7E5E4]">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2" data-testid="logo-link">
-          <div className="w-9 h-9 rounded-xl bg-[#7B1E1E] flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-[#F5B400]" strokeWidth={2} />
+    <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#FAF9F6]/90 border-b border-[#E7E5E4]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+        <Link to="/" className="flex items-center gap-2 whitespace-nowrap shrink-0" data-testid="logo-link">
+          <div className="w-8 h-8 rounded-lg bg-[#7B1E1E] flex items-center justify-center shrink-0">
+            <Sparkles className="w-4 h-4 text-[#F5B400]" strokeWidth={2} />
           </div>
-          <div className="leading-none">
-            <div className="font-display font-bold text-xl text-[#292524]">
-              Edu<span className="text-[#7B1E1E]">Motion</span>
-              <span className="ml-1 text-xs font-mono-em text-[#78716C]">XI</span>
-            </div>
-            <div className="text-[10px] uppercase tracking-[0.2em] text-[#78716C] font-mono-em mt-0.5">Learn Smart. Score Better.</div>
-          </div>
+          <span className="font-display font-bold text-xl text-[#292524] whitespace-nowrap">
+            Edu<span className="text-[#7B1E1E]">Motion</span> XI
+          </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <NavLink to="/" end className={({isActive}) => isActive ? "text-[#7B1E1E]" : "text-[#292524] hover:text-[#7B1E1E]"} data-testid="nav-home">Home</NavLink>
-          <NavLink to="/search" className={({isActive}) => isActive ? "text-[#7B1E1E]" : "text-[#292524] hover:text-[#7B1E1E]"} data-testid="nav-search">
-            <span className="inline-flex items-center gap-1"><Search className="w-4 h-4"/> Search</span>
-          </NavLink>
-          <NavLink to="/dashboard" className={({isActive}) => isActive ? "text-[#7B1E1E]" : "text-[#292524] hover:text-[#7B1E1E]"} data-testid="nav-dashboard">Dashboard</NavLink>
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+          {navItems.map(({ to, label, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `whitespace-nowrap shrink-0 transition-colors ${
+                  isActive ? "text-[#7B1E1E] font-semibold" : "text-[#57534E] hover:text-[#7B1E1E]"
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Button onClick={() => navigate("/dashboard")} data-testid="header-dashboard-button" className="bg-[#7B1E1E] hover:bg-[#631818] text-white rounded-full px-5">
-            <LayoutDashboard className="w-4 h-4 mr-2" /> My Dashboard
+        <div className="flex items-center gap-2 shrink-0">
+          <Button
+            onClick={() => navigate("/dashboard")}
+            data-testid="header-dashboard-button"
+            className="bg-[#7B1E1E] hover:bg-[#631818] text-white rounded-full px-4 sm:px-5 h-10 text-xs sm:text-sm whitespace-nowrap shrink-0"
+          >
+            <LayoutDashboard className="w-4 h-4 mr-1.5" />
+            <span className="hidden sm:inline">My Dashboard</span>
+            <span className="sm:hidden">Progress</span>
           </Button>
+          <Link
+            to="/profile"
+            data-testid="header-profile-link"
+            aria-label={user ? "My Student Profile" : "Sign in or view profile"}
+            title={user ? `Profile (${user.displayName || user.email || "Student"})` : "Student Profile / Sign in"}
+            className="w-10 h-10 rounded-full border border-[#E7E5E4] bg-white hover:border-[#7B1E1E] flex items-center justify-center overflow-hidden shrink-0 transition-colors"
+          >
+            {user?.photoURL ? (
+              <img
+                src={user.photoURL}
+                alt={user.displayName || "Profile"}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            ) : user ? (
+              <span className="font-display font-bold text-sm text-[#7B1E1E]">{initial}</span>
+            ) : (
+              <User className="w-4 h-4 text-[#57534E]" />
+            )}
+          </Link>
         </div>
       </div>
     </header>

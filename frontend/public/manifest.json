@@ -1,6 +1,8 @@
 {
+  "id": "/",
   "short_name": "EduMotion",
   "name": "EduMotion XI — Learn Smart. Score Better.",
+  "description": "CBSE Class 6–12 study companion with chapter notes, quizzes, flashcards, PYQs, live classes, and doubt support.",
   "icons": [
     {
       "src": "icon-192.png",

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Check, Copy, Smartphone } from "lucide-react";
-import { signOut } from "firebase/auth";
 import { api } from "@/lib/api";
-import { auth } from "@/lib/firebase";
+import { createEnrollmentRecord, signOutAndTrack } from "@/lib/firestoreDb";
 import { useAuth } from "@/lib/useAuth";
 import { InlineLogin } from "@/components/DoubtBox";
 import { ENROLL } from "@/lib/enrollConfig";
@@ -95,6 +94,17 @@ export default function Enroll() {
         { batch_id: batchId, ...form, option_id: form.option_id || null },
         { headers: { Authorization: `Bearer ${token}` } }
       );
+      const selectedOpt = (batch.options || []).find((o) => o.id === form.option_id);
+      await createEnrollmentRecord(user, {
+        studentName: form.student_name || user.displayName || "",
+        email: user.email || "",
+        phone: form.phone || "",
+        batchId,
+        batchName: batch.name,
+        classLevel: String(batch.class_level || ""),
+        optionLabel: selectedOpt ? selectedOpt.label : "",
+        utr: form.utr || "",
+      }).catch(() => {});
       setAlready(Boolean(r.data.already));
       setStatus("done");
       window.scrollTo({ top: 0 });
@@ -174,7 +184,7 @@ export default function Enroll() {
         </div>
         <p className="text-xs text-[#78716C] mt-6">
           Enrolling a different student? Contact us, and we'll help.{" "}
-          <button onClick={() => signOut(auth)} className="underline">Log out</button>
+          <button onClick={() => signOutAndTrack(user)} className="underline">Log out</button>
         </p>
       </div>
     );
@@ -207,7 +217,7 @@ export default function Enroll() {
         <h1 className="font-display text-3xl md:text-4xl font-bold mt-2">{batch.name}</h1>
         <div className="text-xs text-[#78716C] mt-2">
           Logged in as {user.email}.{" "}
-          <button onClick={() => signOut(auth)} className="underline">Not you? Log out</button>
+          <button onClick={() => signOutAndTrack(user)} className="underline">Not you? Log out</button>
         </div>
       </div>
 

@@ -23,8 +23,12 @@ export default function Search() {
   const [subjects, setSubjects] = useState([]);
 
   useEffect(() => {
-    Promise.all([api.get("/catalog/classes"), api.get("/catalog/subjects")]).then(([c, s]) => {
-      setClasses(c.data); setSubjects(s.data);
+    Promise.all([
+      api.get("/catalog/classes").catch(() => ({ data: [] })),
+      api.get("/catalog/subjects").catch(() => ({ data: [] })),
+    ]).then(([c, s]) => {
+      setClasses(c.data || []);
+      setSubjects(s.data || []);
     });
   }, []);
 
@@ -34,7 +38,10 @@ export default function Search() {
     if (classId) p.class_id = classId;
     if (subjectId) p.subject_id = subjectId;
     if (type) p.type = type;
-    api.get("/search", { params: p }).then((r) => setResults(r.data.results));
+    api
+      .get("/search", { params: p })
+      .then((r) => setResults(r.data?.results || []))
+      .catch(() => setResults([]));
     setParams({ ...(q && { q }), ...(classId && { class: classId }), ...(subjectId && { subject: subjectId }), ...(type && { type }) });
   }, [q, classId, subjectId, type]);
 
@@ -79,7 +86,7 @@ export default function Search() {
           <div className="bg-white rounded-[20px] border border-[#E7E5E4] p-5">
             <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C] mb-3">Type</div>
             <div className="space-y-2">
-              {[{ id: "", label: "All" }, { id: "video", label: "Videos" }, { id: "notes", label: "Notes" }, { id: "test", label: "Tests" }].map((t) => (
+              {[{ id: "", label: "All" }, { id: "video", label: "Videos" }, { id: "notes", label: "Notes" }, { id: "quiz", label: "Tests & Quizzes" }, { id: "pyq", label: "PYQs" }].map((t) => (
                 <button key={t.id} onClick={() => setType(t.id)} className={`w-full text-left text-sm py-1.5 px-2 rounded-lg ${type === t.id ? "bg-[#FDE68A]/60 text-[#7B1E1E] font-semibold" : "hover:bg-[#FAF9F6]"}`}>{t.label}</button>
               ))}
             </div>
@@ -96,7 +103,7 @@ export default function Search() {
               <div className="p-10 text-center text-[#78716C]">No matches. Try a different search.</div>
             )}
             {results.map((r) => (
-              <Link key={`${r.type}-${r.id}`} to={r.type === "chapter" ? `/chapter/${r.id}` : `/chapter/${r.chapter_id}`} className="flex items-center gap-4 p-5 hover:bg-[#FAF9F6] transition-colors" data-testid={`search-result-${r.id}`}>
+              <Link key={`${r.type}-${r.id}`} to={r.href || (r.type === "chapter" ? `/chapter/${r.id}` : `/chapter/${r.chapter_id}`)} className="flex items-center gap-4 p-5 hover:bg-[#FAF9F6] transition-colors" data-testid={`search-result-${r.id}`}>
                 <div className="w-10 h-10 rounded-xl bg-[#FDE68A] flex items-center justify-center text-[#7B1E1E]"><TypeIcon t={r.type} /></div>
                 <div className="flex-1">
                   <div className="font-medium">{r.title}</div>

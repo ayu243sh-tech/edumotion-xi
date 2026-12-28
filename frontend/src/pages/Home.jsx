@@ -43,13 +43,17 @@ export default function Home() {
 
   useEffect(() => {
     Promise.all([
-      api.get("/catalog/classes"),
-      api.get("/catalog/subjects"),
-      api.get("/catalog/chapters", { params: { trending: true } }),
-      api.get("/catalog/latest-uploads"),
-      api.get("/catalog/reviews"),
+      api.get("/catalog/classes").catch(() => ({ data: [] })),
+      api.get("/catalog/subjects").catch(() => ({ data: [] })),
+      api.get("/catalog/chapters", { params: { trending: true } }).catch(() => ({ data: [] })),
+      api.get("/catalog/latest-uploads").catch(() => ({ data: [] })),
+      api.get("/catalog/reviews").catch(() => ({ data: [] })),
     ]).then(([c, s, t, u, r]) => {
-      setClasses(c.data); setSubjects(s.data); setTrending(t.data); setUploads(u.data); setReviews(r.data);
+      setClasses(c.data || []);
+      setSubjects(s.data || []);
+      setTrending(t.data || []);
+      setUploads(u.data || []);
+      setReviews(r.data || []);
     });
   }, []);
 
@@ -80,6 +84,8 @@ const openQuickAccess = (id) => {
     navigate("/teachers");
   } else if (id === "portal") {
       navigate("/portal");
+  } else if (id === "tests") {
+      navigate("/search?type=quiz");
   } else {
     navigate(id === "ai" ? "/" : `/search?type=${id}`);
   }
@@ -94,7 +100,7 @@ const openQuickAccess = (id) => {
           <div className="md:col-span-7 fade-up">
             <div className="inline-flex items-center gap-2 bg-[#FDE68A]/70 border border-[#F5B400]/40 rounded-full px-3 py-1 mb-6">
               <Sparkles className="w-3.5 h-3.5 text-[#7B1E1E]" />
-              <span className="text-xs font-mono-em uppercase tracking-[0.2em] text-[#7B1E1E]">Classes 9 – 12 · CBSE</span>
+              <span className="text-xs font-mono-em uppercase tracking-[0.2em] text-[#7B1E1E]">Classes 6 – 12 · CBSE</span>
             </div>
             <h1 className="font-display text-5xl md:text-7xl font-bold leading-[1.02] tracking-tight">
               Learn smart.<br />
@@ -121,7 +127,7 @@ const openQuickAccess = (id) => {
             <div className="mt-10 flex items-center gap-6 text-sm text-[#78716C]">
               <div className="flex -space-x-2">
                 {[5940722, 7983621, 3771807].map((id) => (
-                  <img key={id} src={`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?w=80&h=80&fit=crop`} alt="" className="w-8 h-8 rounded-full border-2 border-white object-cover" />
+                  <img key={id} src={`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?w=80&h=80&fit=crop`} alt="" referrerPolicy="no-referrer" className="w-8 h-8 rounded-full border-2 border-white object-cover bg-[#F5F5F4]" />
                 ))}
               </div>
               <div><span className="font-bold text-[#292524]" data-testid="visitor-count">{visitCount ?? "…"}</span> student{visitCount === 1 ? "" : "s"} learning today</div>
@@ -133,7 +139,7 @@ const openQuickAccess = (id) => {
             <div className="relative">
               <div className="absolute -inset-4 bg-[#FDE68A]/40 rounded-[40px] -rotate-2" />
               <div className="relative bg-white rounded-[28px] overflow-hidden border border-[#E7E5E4] bento-shadow">
-                <img src="2dec2096-364a-47ab-8395-e440dd298f92.jpg" alt="Saarthi Handwritten Notes" className="w-full h-[420px] object-cover" />
+                <img src="/2dec2096-364a-47ab-8395-e440dd298f92.jpg" alt="Saarthi Handwritten Notes" className="w-full h-[420px] object-cover bg-[#FAF9F6]" />
                 <SaarthiTracker data={SAARTHI} />
               </div>
             </div>
@@ -172,15 +178,33 @@ const openQuickAccess = (id) => {
         <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C]">02 — Choose your class</div>
         <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 mb-8">Where would you like to begin?</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-          {classes.map((c, i) => (
-            <Link key={c.id} to={`/class/${c.id}`} data-testid={`class-card-${c.id}`} className="group relative bg-white rounded-[20px] border border-[#E7E5E4] p-8 hover:-translate-y-1 transition-transform bento-shadow bento-shadow-hover overflow-hidden">
-              <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-20" style={{ background: c.color }} />
-              <div className="text-xs font-mono-em uppercase tracking-[0.2em] text-[#78716C]">0{i + 1}</div>
-              <div className="font-display text-4xl font-bold mt-4 text-[#292524]">{c.name}</div>
-              <div className="text-sm text-[#78716C] mt-1">{c.tag}</div>
-              <ArrowRight className="w-5 h-5 mt-6 text-[#7B1E1E] group-hover:translate-x-1 transition-transform" />
-            </Link>
-          ))}
+          {classes.map((c, i) => {
+            const count = Number(c.chapter_count || 0);
+            const live = count > 0;
+            return (
+              <Link
+                key={c.id}
+                to={`/class/${c.id}`}
+                data-testid={`class-card-${c.id}`}
+                className={`group relative bg-white rounded-[20px] border border-[#E7E5E4] p-6 sm:p-8 hover:-translate-y-1 transition-transform bento-shadow bento-shadow-hover overflow-hidden ${!live ? "opacity-80" : ""}`}
+              >
+                <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-20" style={{ background: c.color }} />
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-mono-em uppercase tracking-[0.2em] text-[#78716C]">0{i + 1}</div>
+                  {!live && (
+                    <span className="text-[10px] font-mono-em uppercase tracking-[0.12em] bg-[#F5F5F4] text-[#78716C] px-2 py-0.5 rounded-full">
+                      Soon
+                    </span>
+                  )}
+                </div>
+                <div className="font-display text-3xl sm:text-4xl font-bold mt-4 text-[#292524]">{c.name}</div>
+                <div className="text-sm text-[#78716C] mt-1">
+                  {live ? `${count} chapters` : "Coming soon"}
+                </div>
+                <ArrowRight className="w-5 h-5 mt-6 text-[#7B1E1E] group-hover:translate-x-1 transition-transform" />
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -210,7 +234,7 @@ const openQuickAccess = (id) => {
         <div className="grid md:grid-cols-2 gap-6">
           {reviews.map((r) => (
             <div key={r.name} className="bg-white rounded-[20px] border border-[#E7E5E4] p-6 bento-shadow flex gap-5">
-              <img src={r.picture} alt={r.name} className="w-16 h-16 rounded-2xl object-cover flex-shrink-0" />
+              <img src={r.picture} alt={r.name} referrerPolicy="no-referrer" className="w-16 h-16 rounded-2xl object-cover flex-shrink-0 bg-[#F5F5F4]" />
               <div className="flex-1">
                 <Quote className="w-6 h-6 text-[#F5B400] mb-2" />
                 <p className="text-[#292524] leading-relaxed">{r.text}</p>

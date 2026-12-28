@@ -1,10 +1,20 @@
 import { useMemo, useState } from "react";
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Check, Copy, MessageCircle, Trash2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/useAuth";
 import { InlineLogin } from "@/components/DoubtBox";
 import { fmtDateTime } from "@/lib/liveTime";
+import { checkIsAdmin, signOutAndTrack } from "@/lib/firestoreDb";
+import { clearActiveRole, setActiveRole } from "@/lib/roleMode";
+import {
+  ActivityTab,
+  FirestoreDoubtsTab,
+  FirestoreEnrollmentsTab,
+  StudentsTab,
+  TeachersTab,
+} from "@/components/AdminFirestoreTabs";
 import { errText, pdelete, pget, ppost, useLoad } from "@/lib/portalApi";
 
 const CARD = "bg-white rounded-[20px] border border-[#E7E5E4] bento-shadow";
@@ -115,12 +125,11 @@ function EnrollTab({ user }) {
                     <button onClick={() => copy(r)} className={`${BTN} inline-flex items-center gap-1`}>
                       {copied === r.id ? <><Check className="w-3.5 h-3.5" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy message</>}
                     </button>
-                    {r.activated && <button onClick={() => window.confirm("Unlink this student's login? They can activate again with the code.") && act(r.id, "reset")} className={BTN}>Reset login</button>}
-                    <button onClick={() => window.confirm("Remove this student's access?") && act(r.id, "revoke")} className={BTN}>Revoke access</button>
+                    {r.activated && <button onClick={() => act(r.id, "reset")} className={BTN}>Reset login</button>}
+                    <button onClick={() => act(r.id, "revoke")} className={BTN}>Revoke access</button>
                   </>
                 )}
                 {["rejected", "revoked", "paid"].includes(r.status) && <button onClick={() => act(r.id, "pending")} className={BTN}>Back to pending</button>}
-                <button onClick={() => { const n = window.prompt("Note (only you can see this):", r.note || ""); if (n !== null) act(r.id, "note", n); }} className={BTN}>Note</button>
               </div>
             </div>
           ))}
@@ -146,7 +155,7 @@ function ClassesTab({ user, batches }) {
     } catch (err) { setMsg(errText(err)); }
   };
   const edit = (c) => { setF({ id: c.id, batch_id: c.batch_id, option_id: c.option_id || "", subject: c.subject, title: c.title, start: c.start.slice(0, 16), duration_min: c.duration_min, youtube: c.youtube_id || "", free: c.free }); window.scrollTo({ top: 0, behavior: "smooth" }); };
-  const del = async (id) => { if (window.confirm("Delete this class?")) { await pdelete(user, `/portal/admin/classes/${id}`); await reload(); } };
+  const del = async (id) => { await pdelete(user, `/portal/admin/classes/${id}`); await reload(); };
 
   return (
     <div className="space-y-6">
@@ -191,7 +200,7 @@ function MaterialsTab({ user, batches }) {
     try { await ppost(user, "/portal/admin/resources", { ...f, option_id: f.option_id || null, due_date: f.due_date || null }); setF({ ...blankRes, batch_id: f.batch_id, option_id: f.option_id, subject: f.subject, kind: f.kind }); await reload(); }
     catch (err) { setMsg(errText(err)); }
   };
-  const del = async (id) => { if (window.confirm("Delete this item?")) { await pdelete(user, `/portal/admin/resources/${id}`); await reload(); } };
+  const del = async (id) => { await pdelete(user, `/portal/admin/resources/${id}`); await reload(); };
   return (
     <div className="space-y-6">
       <form onSubmit={submit} className={`${CARD} p-5 space-y-3`}>
@@ -261,13 +270,108 @@ function AnnounceTab({ user, batches }) {
   );
 }
 
+function DoubtsTab({ user }) {
+  const { data, loading, error, reload } = useLoad(user, "/portal/admin/doubts");
+  const [filter, setFilter] = useState("unanswered");
+  const [drafts, setDrafts] = useState({});
+  const [busy, setBusy] = useState(null);
+  const [err, setErr] = useState("");
+
+  const rows = data || [];
+  const shown = rows.filter((d) =>
+    filter === "all" ? true : filter === "answered" ? Boolean(d.answer) : !d.answer
+  );
+
+  const sendAnswer = async (id) => {
+    const answer = (drafts[id] || "").trim();
+    if (answer.length < 2) return;
+    setBusy(id);
+    setErr("");
+    try {
+      await ppost(user, `/portal/admin/doubts/${id}/answer`, { answer });
+      setDrafts((p) => ({ ...p, [id]: "" }));
+      await reload();
+    } catch (e) {
+      setErr(errText(e));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const del = async (id) => {
+    await pdelete(user, `/portal/admin/doubts/${id}`);
+    await reload();
+  };
+
+  if (loading) return null;
+  if (error) return <div className="text-sm text-[#B91C1C]">{error}</div>;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-2">
+        {[["unanswered", "Unanswered"], ["answered", "Answered"], ["all", "All"]].map(([k, l]) => (
+          <button key={k} onClick={() => setFilter(k)} className={filter === k ? BTN_ON : BTN}>{l}</button>
+        ))}
+      </div>
+      {err && <div className="text-sm text-[#B91C1C]">{err}</div>}
+      {shown.length === 0 ? (
+        <div className={`${CARD} p-8 text-center text-sm text-[#78716C]`}>No doubts in this view.</div>
+      ) : (
+        <div className="space-y-3">
+          {shown.map((d) => (
+            <div key={d.id} className={`${CARD} p-5 space-y-3`}>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-xs text-[#78716C]">{d.class_title} · {d.user_email || "Student"} · {fmtDateTime(d.created_at)}</div>
+                  <div className="font-medium text-[#292524] mt-1">{d.question}</div>
+                </div>
+                <button className={`${BTN} text-[#B91C1C] shrink-0`} onClick={() => del(d.id)} aria-label="Delete doubt">
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              {d.answer && (
+                <div className="text-sm bg-[#CCFBF1]/50 rounded-xl p-3 text-[#0F766E]">
+                  <span className="font-semibold">Reply: </span>{d.answer}
+                </div>
+              )}
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  className={INPUT}
+                  placeholder={d.answer ? "Update your answer..." : "Write a clear reply for this student..."}
+                  value={drafts[d.id] || ""}
+                  onChange={(e) => setDrafts((p) => ({ ...p, [d.id]: e.target.value }))}
+                />
+                <button
+                  disabled={busy === d.id || !(drafts[d.id] || "").trim()}
+                  onClick={() => sendAnswer(d.id)}
+                  className={`${BTN_ON} shrink-0 px-5 py-2.5`}
+                >
+                  {busy === d.id ? "Saving..." : "Send reply"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Admin() {
   const user = useAuth();
   const [who, setWho] = useState(null);
-  const [tab, setTab] = useState("enrol");
+  const [tab, setTab] = useState("students");
   const [batches, setBatches] = useState([]);
 
-  useEffect(() => { if (user) pget(user, "/portal/whoami").then(setWho).catch(() => setWho({ is_admin: false })); }, [user]);
+  useEffect(() => {
+    if (!user) { setWho(null); return; }
+    checkIsAdmin(user)
+      .then((ok) => {
+        setWho({ is_admin: ok, uid: user.uid, email: user.email, email_verified: user.emailVerified });
+        if (ok) setActiveRole(user.uid, "admin");
+      })
+      .catch(() => setWho({ is_admin: false, uid: user.uid, email: user.email, email_verified: user.emailVerified }));
+  }, [user]);
   useEffect(() => { api.get("/live/batches").then((r) => setBatches(r.data || [])).catch(() => {}); }, []);
 
   if (user === undefined) return null;
@@ -278,22 +382,67 @@ export default function Admin() {
       <div className="max-w-lg mx-auto px-6 py-16">
         <div className={`${CARD} p-6`}>
           <div className="font-display font-bold text-xl">Admin only</div>
-          <p className="text-sm text-[#78716C] mt-2">If you are the admin, add this ID to <b>ADMIN_UIDS</b> on Render, then reload this page.</p>
-          <div className="mt-4 bg-[#FAF9F6] border border-[#E7E5E4] rounded-xl p-3 font-mono-em text-xs break-all select-all">{who.uid}</div>
+          <p className="text-sm text-[#78716C] mt-2">
+            Log in with the verified owner admin Google account to open the Control Panel.
+          </p>
+          {who.email && (
+            <p className="text-xs text-[#78716C] mt-3">
+              Signed in as <b>{who.email}</b>{who.email_verified === false ? " (email not verified yet)" : ""}
+            </p>
+          )}
+          <button onClick={() => signOutAndTrack(user)} className="mt-4 text-xs underline text-[#7B1E1E]">
+            Log out and switch account
+          </button>
+          {who.uid && (
+            <div className="mt-4 bg-[#FAF9F6] border border-[#E7E5E4] rounded-xl p-3 font-mono-em text-xs break-all select-all">{who.uid}</div>
+          )}
         </div>
       </div>
     );
   }
 
-  const TABS = [["enrol", "Enrolments"], ["classes", "Classes"], ["materials", "Material & homework"], ["news", "Announcements"]];
+  const TABS = [
+    ["students", "Students"],
+    ["activity", "Login Activity"],
+    ["enrol", "Enrolments"],
+    ["doubts", "Doubts"],
+    ["teachers", "Teachers"],
+    ["classes", "Classes"],
+    ["materials", "Material & homework"],
+    ["news", "Announcements"],
+  ];
   return (
     <div className="max-w-5xl mx-auto px-6 py-8" data-testid="admin-page">
-      <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C]">Admin</div>
-      <h1 className="font-display text-3xl font-bold mt-1">Control panel</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C]">Admin</div>
+          <h1 className="font-display text-3xl font-bold mt-1">Control panel</h1>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#78716C]">
+          <Link to="/teacher" className="font-semibold text-[#7B1E1E] border border-[#E7E5E4] rounded-full px-4 py-1.5 hover:border-[#7B1E1E]">
+            Teacher View →
+          </Link>
+          <Link
+            to="/profile"
+            onClick={() => clearActiveRole(user.uid)}
+            className="font-semibold text-[#57534E] border border-[#E7E5E4] rounded-full px-4 py-1.5 hover:border-[#7B1E1E]"
+          >
+            Switch role
+          </Link>
+          <span className="hidden sm:inline">{user.email}</span>
+          <button onClick={() => signOutAndTrack(user)} className="font-semibold text-[#7B1E1E] border border-[#E7E5E4] rounded-full px-4 py-1.5 hover:border-[#7B1E1E]">
+            Log out
+          </button>
+        </div>
+      </div>
       <div className="flex gap-2 overflow-x-auto mt-5 mb-6 pb-1" style={{ scrollbarWidth: "none" }}>
         {TABS.map(([id, label]) => <button key={id} onClick={() => setTab(id)} className={`shrink-0 text-sm font-semibold rounded-full px-5 py-2 ${tab === id ? "bg-[#7B1E1E] text-white" : "bg-white border border-[#E7E5E4] hover:border-[#7B1E1E]"}`}>{label}</button>)}
       </div>
-      {tab === "enrol" && <EnrollTab user={user} />}
+      {tab === "students" && <StudentsTab />}
+      {tab === "activity" && <ActivityTab />}
+      {tab === "enrol" && <FirestoreEnrollmentsTab />}
+      {tab === "doubts" && <FirestoreDoubtsTab user={user} />}
+      {tab === "teachers" && <TeachersTab />}
       {tab === "classes" && <ClassesTab user={user} batches={batches} />}
       {tab === "materials" && <MaterialsTab user={user} batches={batches} />}
       {tab === "news" && <AnnounceTab user={user} batches={batches} />}

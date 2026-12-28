@@ -1,0 +1,254 @@
+[
+  {
+    "id": "eco12-macro1-reel-intro",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 1: Introduction",
+    "title": "Micro vs Macro & 4 Economic Sectors",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "Macro · Ch 1", "big": "1936", "headline": "Keynes Born Macroeconomics!", "sub": "His 'General Theory' changed how nations fight recession", "narration": "1936 में जॉन मेनार्ड कीन्स की किताब ने आधुनिक समष्टि अर्थशास्त्र, यानी मैक्रोइकॉनॉमिक्स को जन्म दिया।"},
+      {"kind": "points", "badge": "Core Concepts", "headline": "4 Sectors of an Economy", "points": ["Households: Supply factors & consume goods", "Firms: Produce goods & pay factor incomes", "Government (taxes/spending) & External Sector (exports/imports)"], "narration": "अर्थव्यवस्था के चार प्रमुख क्षेत्र होते हैं: परिवार, फर्म, सरकार और बाहरी क्षेत्र यानी विदेशी व्यापार।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who is known as the father of modern Macroeconomics?", "options": ["J.M. Keynes", "Adam Smith", "Amartya Sen"], "answer": 0, "explain": "John Maynard Keynes founded modern macroeconomics with his 1936 General Theory.", "narration": "आधुनिक समष्टि अर्थशास्त्र का जनक किसे कहा जाता है?"}
+    ]
+  },
+  {
+    "id": "eco12-macro2-reel-aggregates",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 2: National Income Accounting",
+    "title": "GDP, GNP, NNP & 3 Magic Formulas",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Macro · Ch 2", "big": "NNPfc", "headline": "Master National Income Conversions", "sub": "3 golden bridges solve EVERY numerical!", "narration": "राष्ट्रीय आय के सभी सवाल केवल तीन आसान सूत्रों से हल हो जाते हैं। आइए इन्हें पक्का याद करें।"},
+      {"kind": "points", "badge": "3 Bridges", "headline": "Never Forget These", "points": ["Gross − Depreciation = Net", "Domestic + NFIA = National", "Market Price − Net Indirect Tax (NIT) = Factor Cost"], "narration": "ग्रॉस से नेट के लिए मूल्यह्रास घटाएँ, डोमेस्टिक से नेशनल के लिए विदेश से शुद्ध आय जोड़ें, और मार्केट प्राइस से शुद्ध अप्रत्यक्ष कर घटाएँ।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which aggregate is officially called 'National Income'?", "options": ["NNP at Factor Cost", "GDP at Market Price", "GNP at Market Price"], "answer": 0, "explain": "National Income is strictly defined as Net National Product at Factor Cost (NNPfc).", "narration": "राष्ट्रीय आय किसे कहा जाता है?"}
+    ]
+  },
+  {
+    "id": "eco12-macro2-reel-methods",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 2: National Income Accounting",
+    "title": "3 Methods: Value Added, Income & Expenditure",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "Board Numerical", "big": "3 Ways", "headline": "Same GDP From Every Angle!", "sub": "Circular flow ensures all 3 methods give the exact same value", "narration": "चक्रीय प्रवाह के कारण उत्पादन, आय और व्यय तीनों विधियों से राष्ट्रीय आय का उत्तर समान आता है।"},
+      {"kind": "points", "badge": "Quick Formulas", "headline": "Pick Your Method", "points": ["Value Added: Value of Output − Intermediate Consumption = GVAmp", "Income: Compensation + Operating Surplus + Mixed Income = NDPfc", "Expenditure: C + I + G + (X − M) = GDPmp"], "narration": "मूल्य वर्धित में मध्यवर्ती उपभोग घटाते हैं, आय विधि में मजदूरी और लाभ जोड़ते हैं, और व्यय विधि में C प्लस I प्लस G प्लस शुद्ध निर्यात।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "What does Value Added Method prevent?", "options": ["Double counting", "Inflation", "Fiscal deficit"], "answer": 0, "explain": "Counting only value added (not intermediate goods) avoids double counting in GDP.", "narration": "मूल्य वर्धित विधि किस गलती से बचाती है?"}
+    ]
+  },
+  {
+    "id": "eco12-macro3-reel-money-creation",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 3: Money and Banking",
+    "title": "Functions of Money & Credit Multiplier",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "Macro · Ch 3", "big": "1 / LRR", "headline": "How Banks Multiply Money!", "sub": "Initial Deposit × Money Multiplier = Total Deposits", "narration": "वाणिज्यिक बैंक प्रारंभिक जमा से कई गुना अधिक साख का निर्माण करते हैं, जिसे मनी मल्टीप्लायर कहते हैं।"},
+      {"kind": "points", "badge": "Money Supply", "headline": "M1 & Barter Problem", "points": ["Money solved barter's 'double coincidence of wants'", "M1 = Currency with public (C) + Demand Deposits (DD) + OD", "If LRR = 20%, Money Multiplier = 1 ÷ 0.20 = 5 times!"], "narration": "मुद्रा ने वस्तु विनिमय की कठिनाई दूर की। यदि एलआरआर 20 प्रतिशत है, तो मनी मल्टीप्लायर पांच गुना होगा।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "If LRR is 10%, what is the Money Multiplier?", "options": ["10", "5", "20"], "answer": 0, "explain": "Money Multiplier = 1 / LRR = 1 / 0.10 = 10.", "narration": "यदि एलआरआर दस प्रतिशत हो, तो मनी मल्टीप्लायर कितना होगा?"}
+    ]
+  },
+  {
+    "id": "eco12-macro3-reel-rbi-policy",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 3: Money and Banking",
+    "title": "RBI Functions & Monetary Policy Tools",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "Central Bank", "big": "RBI", "headline": "Banker's Bank & Note Issuer", "sub": "How the Reserve Bank controls inflation & money flow", "narration": "भारतीय रिज़र्व बैंक देश का केंद्रीय बैंक है जो मुद्रास्फीति और मुद्रा आपूर्ति को नियंत्रित करता है।"},
+      {"kind": "points", "badge": "Control Tools", "headline": "Quantitative vs Qualitative", "points": ["Repo Rate: Rate at which RBI lends short-term to banks", "CRR & SLR: Reserves kept with RBI / bank itself", "Open Market Operations (OMO): Buying/selling govt securities"], "narration": "महंगाई रोकने के लिए आरबीआई रेपो रेट, सीआरआर और एसएलआर बढ़ाता है तथा सरकारी प्रतिभूतियाँ बेचता है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "To control HIGH inflation, what should RBI do to Repo Rate?", "options": ["Increase it", "Decrease it", "Make it zero"], "answer": 0, "explain": "Higher Repo Rate makes borrowing costlier, reducing excess demand and inflation.", "narration": "अत्यधिक महंगाई रोकने के लिए आरबीआई को रेपो रेट का क्या करना चाहिए?"}
+    ]
+  },
+  {
+    "id": "eco12-macro4-reel-ad-as",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 4: Income and Employment",
+    "title": "AD, AS, MPC, MPS & Equilibrium",
+    "theme": "carnelian",
+    "slides": [
+      {"kind": "hook", "badge": "Macro · Ch 4", "big": "MPC+MPS=1", "headline": "How Equilibrium Income Is Set", "sub": "Equilibrium happens where AD = AS (or Saving = Investment)", "narration": "अर्थव्यवस्था संतुलन में तब होती है जब समग्र मांग और समग्र पूर्ति बराबर हों, यानी बचत और निवेश समान हों।"},
+      {"kind": "points", "badge": "Formulas", "headline": "Quick Recall Sheet", "points": ["AD = C + I (in a two-sector economy) · AS = Y = C + S", "MPC = ΔC/ΔY, MPS = ΔS/ΔY, and always MPC + MPS = 1", "APC + APS = 1 (average propensities add to 1)"], "narration": "याद रखिए, सीमांत उपभोग प्रवृत्ति और सीमांत बचत प्रवृत्ति का योग हमेशा एक होता है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "If MPC is 0.75, what is the value of MPS?", "options": ["0.25", "0.75", "1.25"], "answer": 0, "explain": "Since MPC + MPS = 1, MPS = 1 − 0.75 = 0.25.", "narration": "यदि एमपीसी 0.75 है, तो एमपीएस कितना होगा?"}
+    ]
+  },
+  {
+    "id": "eco12-macro4-reel-multiplier",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 4: Income and Employment",
+    "title": "Investment Multiplier & Demand Gaps",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "High-Weightage", "big": "k = 1/MPS", "headline": "Investment Multiplier Magic", "sub": "How a small boost in investment creates bigger national income", "narration": "निवेश गुणक बताता है कि निवेश में थोड़ी बढ़ोतरी होने से राष्ट्रीय आय कितने गुना बढ़ती है।"},
+      {"kind": "points", "badge": "2 Demand Gaps", "headline": "Excess vs Deficient Demand", "points": ["k = ΔY/ΔI = 1/(1 − MPC) = 1/MPS", "Excess Demand (AD > AS): Creates inflationary gap", "Deficient Demand (AD < AS): Creates deflationary gap"], "narration": "जब मांग पूर्ति से अधिक हो तो मुद्रास्फीतिक अंतराल, और जब मांग कम हो तो अवस्फीतिक अंतराल बनता है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "If MPC = 0.8, what is the Investment Multiplier (k)?", "options": ["5", "4", "8"], "answer": 0, "explain": "k = 1 / (1 − 0.8) = 1 / 0.2 = 5.", "narration": "यदि एमपीसी 0.8 हो, तो निवेश गुणक का मान क्या होगा?"}
+    ]
+  },
+  {
+    "id": "eco12-macro5-reel-budget-types",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 5: Government Budget",
+    "title": "Revenue vs Capital Receipts & Expenditure",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Macro · Ch 5", "big": "1 Feb", "headline": "Decode the Union Budget in 30s", "sub": "Revenue items don't alter assets/liabilities — Capital items DO", "narration": "राजस्व मदें संपत्ति या देयता को नहीं बदलतीं, जबकि पूंजीगत मदें संपत्ति या देयता में बदलाव लाती हैं।"},
+      {"kind": "points", "badge": "Easy Rule", "headline": "Spot Capital vs Revenue Fast", "points": ["Revenue Receipt: Taxes, fees (no liability, no asset drop)", "Capital Receipt: Borrowings, disinvestment (creates liability / drops asset)", "Capital Expenditure: Roads, schools, bridges (builds assets)"], "narration": "कर से मिली आय राजस्व प्राप्ति है, उधार और विनिवेश पूंजीगत प्राप्ति हैं, और सड़क निर्माण पूंजीगत व्यय है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Disinvestment (selling PSU shares) is a:", "options": ["Capital receipt", "Revenue receipt", "Revenue expenditure"], "answer": 0, "explain": "Disinvestment reduces government assets, so it is a capital receipt.", "narration": "सरकारी हिस्सेदारी बेचना, यानी विनिवेश, किस प्रकार की प्राप्ति है?"}
+    ]
+  },
+  {
+    "id": "eco12-macro5-reel-deficits",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 5: Government Budget",
+    "title": "Revenue, Fiscal & Primary Deficits",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "3 Formulas", "headline": "The 3 Budget Deficits", "big": "Fiscal", "sub": "Fiscal Deficit ALWAYS equals the government's total borrowing", "narration": "राजकोषीय घाटा हमेशा सरकार की कुल उधारी के बराबर होता है। यही परीक्षा का सबसे आसान एक अंक का सवाल है।"},
+      {"kind": "points", "badge": "Memorise", "headline": "Deficit Formula Triangle", "points": ["Revenue Deficit = Revenue Exp − Revenue Receipts", "Fiscal Deficit = Total Exp − Total Receipts (excl. borrowings)", "Primary Deficit = Fiscal Deficit − Interest Payments"], "narration": "राजकोषीय घाटे में से ब्याज भुगतान घटाने पर प्राथमिक घाटा मिलता है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Primary Deficit equals Fiscal Deficit minus:", "options": ["Interest payments", "Subsidies", "Tax revenue"], "answer": 0, "explain": "Primary Deficit = Fiscal Deficit − Interest Payments.", "narration": "प्राथमिक घाटा निकालने के लिए राजकोषीय घाटे में से क्या घटाते हैं?"}
+    ]
+  },
+  {
+    "id": "eco12-macro6-reel-bop",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "Macro Ch 6: Open Economy",
+    "title": "Balance of Payments & Exchange Rates",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "Macro · Ch 6", "big": "BoP", "headline": "Current vs Capital Account", "sub": "Tracking every dollar flowing in and out of India", "narration": "भुगतान संतुलन, यानी बीओपी, देश और शेष विश्व के बीच होने वाले सभी आर्थिक लेन-देन का पूरा रिकॉर्ड होता है।"},
+      {"kind": "points", "badge": "Quick Split", "headline": "Key Differences", "points": ["Current Account: Goods, services, income & transfers (remittances)", "Capital Account: FDI, FPI, loans & foreign exchange reserves", "Fixed Rate (pegged) vs Flexible Rate (market demand/supply)"], "narration": "चालू खाते में वस्तुएँ, सेवाएँ और हस्तांतरण आते हैं, जबकि पूंजी खाते में निवेश और ऋण।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "A fall in the value of rupee due to market forces is called:", "options": ["Depreciation", "Devaluation", "Appreciation"], "answer": 0, "explain": "Market-driven fall is depreciation; government-ordered fall under fixed regime is devaluation.", "narration": "बाज़ार शक्तियों से रुपये के मूल्य में गिरावट को क्या कहते हैं?"}
+    ]
+  },
+  {
+    "id": "eco12-ied1-reel-eve-independence",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 1: Economy on the Eve of Independence",
+    "title": "Stagnation, Drain of Wealth & 1921",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 1", "big": "1921", "headline": "Year of the Great Divide", "sub": "India's economy in 1947 after 200 years of colonial rule", "narration": "1947 में आज़ादी के समय भारतीय अर्थव्यवस्था बहुत कमज़ोर थी। 1921 को जनसांख्यिकीय विभाजन का महान वर्ष माना जाता है।"},
+      {"kind": "points", "badge": "Key Problems", "headline": "Why India Lagged in 1947", "points": ["Agriculture: Zamindari system, low output, 70%+ workforce", "Industry: De-industrialisation — raw exporter, finished importer", "1853: First railway · Literacy < 16% · High IMR (~218/1000)"], "narration": "ज़मींदारी प्रथा से खेती पिछड़ गई, उद्योग नष्ट हुए और साक्षरता दर केवल सोलह प्रतिशत से कम रह गई।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "When did the first passenger railway start in India?", "options": ["1853", "1869", "1921"], "answer": 0, "explain": "The first passenger train ran between Bombay and Thane in 1853.", "narration": "भारत में पहली रेलवे कब शुरू हुई थी?"}
+    ]
+  },
+  {
+    "id": "eco12-ied2-reel-1950-1990",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 2: Indian Economy 1950–1990",
+    "title": "Five-Year Plans, Green Revolution & IPR 1956",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 2", "big": "4 Goals", "headline": "Growth, Modernisation, Self-Reliance, Equity", "sub": "Guiding pillars of India's Five-Year Plans (from 1951)", "narration": "पंचवर्षीय योजनाओं के चार मुख्य लक्ष्य थे: संवृद्धि, आधुनिकीकरण, आत्मनिर्भरता और समानता।"},
+      {"kind": "points", "badge": "Big Reforms", "headline": "3 Turning Points", "points": ["Green Revolution: HYV seeds made India self-sufficient in wheat/rice", "IPR 1956: Classified industries into 3 schedules (A, B, C)", "Import Substitution: Tariffs & quotas shielded Indian firms"], "narration": "हरित क्रांति ने खाद्यान्न में आत्मनिर्भर बनाया, और 1956 की औद्योगिक नीति ने उद्योगों को तीन श्रेणियों में बाँटा।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who is known as the Father of India's Green Revolution?", "options": ["M.S. Swaminathan", "P.C. Mahalanobis", "Verghese Kurien"], "answer": 0, "explain": "M.S. Swaminathan pioneered HYV seed adoption in India during the 1960s.", "narration": "भारत में हरित क्रांति का जनक किसे कहा जाता है?"}
+    ]
+  },
+  {
+    "id": "eco12-ied3-reel-lpg-1991",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 3: Economic Reforms Since 1991",
+    "title": "1991 LPG Reforms: Liberalisation, Privatisation, Globalisation",
+    "theme": "carnelian",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 3", "big": "LPG 1991", "headline": "India's Economic Reboot", "sub": "Triggered by BoP crisis — barely 2 weeks of forex left!", "narration": "1991 के भुगतान संतुलन संकट ने भारत को उदारीकरण, निजीकरण और वैश्वीकरण यानी एलपीजी सुधारों के लिए प्रेरित किया।"},
+      {"kind": "points", "badge": "3 Pillars", "headline": "What Changed?", "points": ["Liberalisation: Ended License Raj, cut taxes & eased banking", "Privatisation: Disinvestment & Navratna status to top PSUs", "Globalisation: Lower tariffs, outsourcing boom & WTO (1995)"], "narration": "लाइसेंस राज समाप्त हुआ, निजी क्षेत्र को बढ़ावा मिला और आउटसोर्सिंग व विदेशी व्यापार में तेज़ उछाल आया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which international body replaced GATT in 1995?", "options": ["WTO", "IMF", "World Bank"], "answer": 0, "explain": "The World Trade Organization (WTO) was established in 1995 succeeding GATT.", "narration": "1995 में गैट की जगह किस अंतरराष्ट्रीय संगठन ने ली?"}
+    ]
+  },
+  {
+    "id": "eco12-ied4-reel-human-capital",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 4: Human Capital Formation",
+    "title": "5 Sources of Human Capital Formation",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 4", "big": "5 Sources", "headline": "People Are a Nation's Real Wealth", "sub": "Skills, knowledge & health drive higher productivity", "narration": "किसी भी देश की सबसे बड़ी पूंजी उसके शिक्षित, स्वस्थ और कुशल नागरिक होते हैं।"},
+      {"kind": "points", "badge": "Easy Acronym", "headline": "Sources of Human Capital", "points": ["Education & Healthcare (preventive, curative & social)", "On-the-job training (boosts efficiency immediately)", "Migration & Information (finding better jobs/markets)"], "narration": "शिक्षा, स्वास्थ्य, कार्यस्थल प्रशिक्षण, प्रवासन और सूचना ये मानव पूंजी निर्माण के पांच प्रमुख स्रोत हैं।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "What does India's Kothari Commission recommend for education spend?", "options": ["6% of GDP", "2% of GDP", "12% of GDP"], "answer": 0, "explain": "The Education Commission (1964–66) recommended spending at least 6% of GDP on education.", "narration": "कोठारी आयोग ने जीडीपी का कितने प्रतिशत शिक्षा पर खर्च करने की सिफारिश की थी?"}
+    ]
+  },
+  {
+    "id": "eco12-ied5-reel-rural-dev",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 5: Rural Development",
+    "title": "NABARD, SHGs & Organic Farming",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 5", "big": "1982", "headline": "NABARD Boosted Rural Credit", "sub": "Apex body coordinating rural banks, cooperatives & SHGs", "narration": "1982 में नाबार्ड की स्थापना ने ग्रामीण ऋण और कृषि विकास को मज़बूत आधार दिया।"},
+      {"kind": "points", "badge": "3 Pillars", "headline": "Key Rural Upgrades", "points": ["Self-Help Groups (SHGs): Micro-credit empowering rural women", "Agricultural Marketing: Regulated mandis, MSP & cold storage", "Organic Farming: Eco-friendly, chemical-free sustainable crops"], "narration": "स्वयं सहायता समूह ग्रामीण महिलाओं को छोटा ऋण देते हैं, और जैविक खेती मिट्टी व पर्यावरण दोनों को बचाती है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Operation Flood (White Revolution) is associated with:", "options": ["Milk & dairy", "Wheat & rice", "Fisheries"], "answer": 0, "explain": "Led by Verghese Kurien, Operation Flood made India the world's largest milk producer.", "narration": "ऑपरेशन फ्लड किस क्रांति से जुड़ा है?"}
+    ]
+  },
+  {
+    "id": "eco12-ied6-reel-employment",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 6: Employment",
+    "title": "Formal vs Informal & Jobless Growth",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 6", "big": "10+", "headline": "Formal vs Informal Sector", "sub": "Units employing 10 or more hired workers = Formal Sector", "narration": "दस या उससे अधिक श्रमिकों वाले संस्थान औपचारिक क्षेत्र में आते हैं, जहाँ सामाजिक सुरक्षा मिलती है।"},
+      {"kind": "points", "badge": "Trends", "headline": "India's Workforce Reality", "points": ["Casualisation: Shift from regular salaried to casual daily work", "Jobless Growth: GDP rises faster without matching new jobs", "Disguised Unemployment: Extra workers with zero marginal output"], "narration": "प्रच्छन्न बेरोज़गारी में लोग काम करते दिखते हैं पर उनके हटने से कुल उत्पादन पर कोई असर नहीं पड़ता।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which unemployment is most common in Indian agriculture?", "options": ["Disguised unemployment", "Frictional unemployment", "Cyclical unemployment"], "answer": 0, "explain": "More people work on farms than needed, making disguised unemployment widespread.", "narration": "भारतीय कृषि में कौन सी बेरोज़गारी सबसे अधिक पाई जाती है?"}
+    ]
+  },
+  {
+    "id": "eco12-ied7-reel-environment",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 7: Environment & Sustainable Development",
+    "title": "Carrying Capacity & Sustainable Growth",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 7", "big": "1987", "headline": "Meet Today Without Harming Tomorrow", "sub": "Brundtland Commission defined Sustainable Development", "narration": "सतत विकास का अर्थ है आज की ज़रूरतें पूरी करना, लेकिन भविष्य की पीढ़ियों के संसाधनों को बचाकर रखना।"},
+      {"kind": "points", "badge": "Key Terms", "headline": "Protect Earth's Balance", "points": ["Carrying Capacity: Extraction ≤ regeneration rate", "Absorptive Capacity: Waste ≤ environment's ability to absorb", "Clean Energy: Solar, wind, LPG/Gobar gas & biopest control"], "narration": "सौर ऊर्जा, पवन ऊर्जा और जैविक कीट नियंत्रण पर्यावरण को सुरक्षित रखने के बेहतरीन तरीके हैं।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which gas is mainly responsible for ozone depletion?", "options": ["CFCs", "Oxygen", "Nitrogen"], "answer": 0, "explain": "Chlorofluorocarbons (CFCs) used in cooling systems deplete the stratospheric ozone layer.", "narration": "ओज़ोन परत के क्षरण के लिए मुख्य रूप से कौन सी गैस ज़िम्मेदार है?"}
+    ]
+  },
+  {
+    "id": "eco12-ied8-reel-india-china-pak",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Economics",
+    "chapter": "IED Ch 8: Comparative Development (India, China, Pakistan)",
+    "title": "India vs China vs Pakistan: Key Reforms",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "IED · Ch 8", "big": "1978", "headline": "Why China Pulled Ahead", "sub": "China opened up in 1978 · Pakistan 1988 · India 1991", "narration": "चीन ने 1978 में आर्थिक सुधार शुरू किए, पाकिस्तान ने 1988 में और भारत ने 1991 में।"},
+      {"kind": "points", "badge": "Compare Fast", "headline": "Key Milestones", "points": ["China (1958): Great Leap Forward & Commune farming system", "China (1979): One-child policy slowed population growth", "India leads neighbours in democratic stability & IT services"], "narration": "चीन का ग्रेट लीप फॉरवर्ड और कम्यून सिस्टम चर्चित रहे। भारत लोकतांत्रिक स्थिरता और सेवा क्षेत्र में आगे रहा।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "In which year did China launch economic reforms?", "options": ["1978", "1988", "1991"], "answer": 0, "explain": "China initiated Deng Xiaoping's economic reforms in 1978 — 13 years before India.", "narration": "चीन ने अपने आर्थिक सुधार किस वर्ष शुरू किए थे?"}
+    ]
+  }
+]

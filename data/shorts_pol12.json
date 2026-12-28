@@ -1,0 +1,226 @@
+[
+  {
+    "id": "pol12-ind1-reel-nation-building",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 1: Challenges of Nation Building",
+    "title": "3 Challenges & Partition of 1947",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 1", "big": "1947", "headline": "Tryst with Destiny & 3 Challenges", "sub": "Unity, Democracy & Inclusive Development for all", "narration": "14-15 अगस्त 1947 को नेहरूजी ने नियति से साक्षात्कार भाषण दिया। आज़ाद भारत के सामने तीन बड़ी चुनौतियाँ थीं।"},
+      {"kind": "points", "badge": "3 Challenges", "headline": "Must Remember for Exams", "points": ["Shape a united nation respecting deep diversity", "Establish a strong working democracy for all citizens", "Ensure economic development & well-being of the weakest"], "narration": "एकता के सूत्र में देश को बाँधना, लोकतंत्र कायम करना और समाज के हर वर्ग का समावेशी विकास करना।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who opposed the Two-Nation Theory in the NWFP?", "options": ["Khan Abdul Ghaffar Khan", "M.A. Jinnah", "Lord Mountbatten"], "answer": 0, "explain": "Known as Frontier Gandhi, Khan Abdul Ghaffar Khan firmly opposed Partition.", "narration": "सीमांत गांधी के नाम से किसे जाना जाता है?"}
+    ]
+  },
+  {
+    "id": "pol12-ind1-reel-princely-states",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 1: Challenges of Nation Building",
+    "title": "565 Princely States & SRC 1956",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "Unification", "big": "565", "headline": "Sardar Patel United India!", "sub": "Instrument of Accession brought almost all states together", "narration": "सरदार वल्लभभाई पटेल ने सूझबूझ और दृढ़ इच्छाशक्ति से 565 रियासतों को भारत में मिलाया।"},
+      {"kind": "points", "badge": "4 Tough Cases", "headline": "Integration & Linguistic States", "points": ["Junagadh (plebiscite), Hyderabad (police action), Manipur & Kashmir", "Potti Sriramulu's fast led to Andhra Pradesh in 1952–53", "States Reorganisation Act (1956): 14 States & 6 UTs created"], "narration": "हैदराबाद, जूनागढ़, मणिपुर और कश्मीर चुनौतीपूर्ण थे। 1956 के राज्य पुनर्गठन अधिनियम से 14 राज्य और 6 केंद्र शासित प्रदेश बने।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "In which year was the States Reorganisation Act passed?", "options": ["1956", "1950", "1962"], "answer": 0, "explain": "Based on the SRC report, the States Reorganisation Act was passed in 1956.", "narration": "राज्य पुनर्गठन अधिनियम किस वर्ष पारित हुआ था?"}
+    ]
+  },
+  {
+    "id": "pol12-ind2-reel-one-party",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 2: Era of One-Party Dominance",
+    "title": "First 3 General Elections & Congress System",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 2", "big": "1952", "headline": "World's Boldest Democratic Experiment", "sub": "17 crore voters · 1st Chief Election Commissioner: Sukumar Sen", "narration": "1952 का पहला आम चुनाव दुनिया का सबसे बड़ा लोकतांत्रिक प्रयोग था, जिसे सुकुमार सेन ने सफलतापूर्वक कराया।"},
+      {"kind": "points", "badge": "Why Congress Won", "headline": "Coalition of Diversity", "points": ["Won 364/489 (1952), 371/494 (1957), 361/494 (1962) seats", "Unlike one-party states, India had FREE multi-party elections", "Kerala (1957): World's 1st democratically elected Communist govt"], "narration": "भारत में स्वतंत्र चुनावों के बावजूद कांग्रेस तीन बार भारी बहुमत से जीती। 1957 में केरल में पहली निर्वाचित कम्युनिस्ट सरकार बनी।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who was India's first Chief Election Commissioner?", "options": ["Sukumar Sen", "T.N. Seshan", "Dr. Rajendra Prasad"], "answer": 0, "explain": "Sukumar Sen steered India's massive first general election in 1951–52.", "narration": "भारत के पहले मुख्य चुनाव आयुक्त कौन थे?"}
+    ]
+  },
+  {
+    "id": "pol12-ind3-reel-planned-dev",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 3: Politics of Planned Development",
+    "title": "1st vs 2nd Five-Year Plan & Mixed Economy",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 3", "big": "1950", "headline": "Planning Commission & Mixed Model", "sub": "Balancing private enterprise with state-led welfare", "narration": "1950 में योजना आयोग बना और भारत ने सार्वजनिक व निजी दोनों क्षेत्रों वाला मिश्रित अर्थव्यवस्था मॉडल चुना।"},
+      {"kind": "points", "badge": "Plan Compare", "headline": "1st vs 2nd Plan", "points": ["1st Plan (1951–56): K.N. Raj — focus on Agriculture & dams", "2nd Plan (1956–61): P.C. Mahalanobis — rapid Heavy Industry", "Bombay Plan (1944): Industrialists supported state planning"], "narration": "पहली योजना में कृषि और बाँधों पर, जबकि दूसरी योजना में महालनोबिस मॉडल के तहत भारी उद्योगों पर ज़ोर दिया गया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who designed India's Second Five-Year Plan?", "options": ["P.C. Mahalanobis", "K.N. Raj", "J.C. Kumarappa"], "answer": 0, "explain": "Statistician P.C. Mahalanobis led the Second Plan focusing on heavy industries.", "narration": "दूसरी पंचवर्षीय योजना का मॉडल किसने तैयार किया था?"}
+    ]
+  },
+  {
+    "id": "pol12-ind4-reel-external-relations",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 4: India's External Relations",
+    "title": "NAM, Panchsheel & 1962–1971 Wars",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 4", "big": "1954", "headline": "Panchsheel & Non-Alignment", "sub": "Staying independent from both USA & USSR blocs", "narration": "भारत ने शीत युद्ध के दौरान दोनों गुटों से दूर रहकर गुटनिरपेक्षता और पंचशील के सिद्धांत अपनाए।"},
+      {"kind": "points", "badge": "Key Wars & Events", "headline": "Timeline to Memorise", "points": ["1962: China war shook defence planning & Nehru's image", "1965: War with Pakistan → Tashkent Agreement (1966)", "1971: Bangladesh Liberation War & Shimla Agreement (1972)"], "narration": "1962 में चीन से युद्ध, 1965 में पाकिस्तान से संघर्ष और 1971 के युद्ध के बाद बांग्लादेश का जन्म हुआ।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "India conducted its first peaceful nuclear test (Pokhran I) in:", "options": ["1974", "1998", "1962"], "answer": 0, "explain": "India conducted its first nuclear test in May 1974 (Smiling Buddha).", "narration": "भारत ने अपना पहला परमाणु परीक्षण किस वर्ष किया था?"}
+    ]
+  },
+  {
+    "id": "pol12-ind5-reel-congress-split",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 5: Challenges to & Restoration of Congress",
+    "title": "1967 Election, 1969 Split & Garibi Hatao",
+    "theme": "carnelian",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 5", "big": "1971", "headline": "'Garibi Hatao' Swept the Nation!", "sub": "Indira Gandhi rebuilt Congress & won 352 Lok Sabha seats", "narration": "1969 के विभाजन के बाद इंदिरा गांधी ने गरीबी हटाओ का नारा देकर 1971 के चुनाव में शानदार जीत दर्ज की।"},
+      {"kind": "points", "badge": "Political Drama", "headline": "3 Turning Points", "points": ["1967 ('Political Earthquake'): Congress lost 7 states; SVD coalitions", "1969 Split: Congress (O) Syndicate vs Congress (R) Indira Gandhi", "Pro-poor steps: Bank Nationalisation (1969) & Privy Purse abolition"], "narration": "1967 में कई राज्यों में गैर-कांग्रेसी सरकारें बनीं। 1969 में बैंकों का राष्ट्रीयकरण हुआ और कांग्रेस दो हिस्सों में बँट गई।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who coined the term 'Non-Congressism'?", "options": ["Ram Manohar Lohia", "Morarji Desai", "K. Kamaraj"], "answer": 0, "explain": "Socialist leader Ram Manohar Lohia championed Non-Congressism to unite opposition parties.", "narration": "गैर-कांग्रेसवाद का सिद्धांत किस नेता ने दिया था?"}
+    ]
+  },
+  {
+    "id": "pol12-ind6-reel-emergency",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 6: The Crisis of Democratic Order",
+    "title": "The 1975 Emergency & Lessons for Democracy",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 6", "big": "1975–77", "headline": "21 Months of Emergency (Art. 352)", "sub": "Fundamental Rights suspended & press censored nationwide", "narration": "25 जून 1975 को अनुच्छेद 352 के तहत देश में आंतरिक आपातकाल घोषित किया गया, जो इक्कीस महीने चला।"},
+      {"kind": "points", "badge": "Background", "headline": "Why It Happened & Aftermath", "points": ["JP Movement (Bihar) & Railway Strike (1974) shook the govt", "Allahabad HC ruling (June 1975) triggered Emergency declaration", "1977 Election: Janata Party formed 1st non-Congress central govt"], "narration": "जयप्रकाश नारायण के संपूर्ण क्रांति आंदोलन और हाईकोर्ट के फैसले के बाद आपातकाल लगा। 1977 में पहली बार केंद्र में जनता पार्टी की सरकार बनी।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which Commission inquired into excesses during the Emergency?", "options": ["Shah Commission", "Mandal Commission", "Sarkaria Commission"], "answer": 0, "explain": "The Justice J.C. Shah Commission investigated the Emergency period in 1977.", "narration": "आपातकाल की ज्यादतियों की जाँच के लिए कौन सा आयोग बना था?"}
+    ]
+  },
+  {
+    "id": "pol12-ind7-reel-regional-aspirations",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 7: Regional Aspirations",
+    "title": "Punjab, North-East, J&K & Dravidian Politics",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 7", "big": "Unity", "headline": "Accommodation Beats Suppression", "sub": "How Indian democracy solved regional movements peacefully", "narration": "क्षेत्रीय आकांक्षाएँ लोकतंत्र का हिस्सा हैं — भारत ने उन्हें संवाद और समझौतों से हल किया।"},
+      {"kind": "points", "badge": "Key Accords", "headline": "4 Important Regions", "points": ["Punjab Accord (1985): Rajiv Gandhi & Sant Longowal", "Mizoram (1986): Peace accord ended insurgency with Laldenga", "Assam Accord (1985) · Dravidian movement (DMK) in Tamil Nadu"], "narration": "राजीव-लोंगोवाल समझौता पंजाब में, मिज़ोरम समझौता लालडेंगा के साथ और 1985 में असम समझौता शांति का प्रतीक बने।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "The 1985 Punjab Accord was signed between Rajiv Gandhi and:", "options": ["Harchand Singh Longowal", "Sheikh Abdullah", "Laldenga"], "answer": 0, "explain": "Sant Harchand Singh Longowal (Akali Dal) signed the Punjab Accord with PM Rajiv Gandhi.", "narration": "1985 का पंजाब समझौता राजीव गांधी और किस नेता के बीच हुआ था?"}
+    ]
+  },
+  {
+    "id": "pol12-ind8-reel-recent-developments",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "Ind Pol Ch 8: Recent Developments in Indian Politics",
+    "title": "Coalition Era, Mandal & New Consensus",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Ind Pol · Ch 8", "big": "1989", "headline": "Start of the Coalition Era", "sub": "5 big shifts that transformed modern Indian politics", "narration": "1989 के बाद भारत में गठबंधन राजनीति का दौर शुरू हुआ और क्षेत्रीय दलों की भूमिका बेहद अहम हो गई।"},
+      {"kind": "points", "badge": "5 Big Shifts", "headline": "1990s Turning Points", "points": ["End of Congress dominance & rise of coalition govts (UF, NDA, UPA)", "Mandal Commission (1990): 27% OBC reservation in central jobs", "1991 Economic Reforms & rise of regional party power"], "narration": "मंडल आयोग की सिफारिश से ओबीसी को 27 प्रतिशत आरक्षण मिला और आर्थिक सुधारों पर राष्ट्रीय सहमति बनी।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "What % reservation for OBCs did the Mandal Commission recommend?", "options": ["27%", "15%", "50%"], "answer": 0, "explain": "The B.P. Mandal Commission recommended 27% reservation for Socially and Educationally Backward Classes.", "narration": "मंडल आयोग ने ओबीसी के लिए कितने प्रतिशत आरक्षण की सिफारिश की थी?"}
+    ]
+  },
+  {
+    "id": "pol12-world1-reel-bipolarity",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "World Pol Ch 1: The End of Bipolarity",
+    "title": "Fall of USSR (1991) & Shock Therapy",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "World Pol · Ch 1", "big": "1989–91", "headline": "Berlin Wall Fell, USSR Dissolved", "sub": "The end of the Cold War & birth of 15 new republics", "narration": "1989 में बर्लिन की दीवार गिरी और 1991 में सोवियत संघ के विघटन के साथ शीत युद्ध समाप्त हो गया।"},
+      {"kind": "points", "badge": "Key Ideas", "headline": "Gorbachev & Shock Therapy", "points": ["Gorbachev introduced Glasnost (openness) & Perestroika (restructuring)", "Shock Therapy: Sudden shift from socialism to capitalism", "Caused collapse of Soviet welfare, ruble crash & 'garage sale'"], "narration": "गोर्बाचेव के ग्लासनोस्त और पेरेस्त्रोइका सुधार तथा शॉक थेरेपी के आर्थिक असर बेहद गहरे रहे।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "In which year did the Berlin Wall fall?", "options": ["1989", "1991", "1979"], "answer": 0, "explain": "The Berlin Wall, symbol of the Cold War division, fell on 9 November 1989.", "narration": "बर्लिन की दीवार किस वर्ष गिरी थी?"}
+    ]
+  },
+  {
+    "id": "pol12-world2-reel-centres-power",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "World Pol Ch 2: Contemporary Centres of Power",
+    "title": "EU, ASEAN & Rise of China",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "World Pol · Ch 2", "big": "ASEAN", "headline": "New Global Power Centres", "sub": "A multipolar world rising beyond US dominance", "narration": "यूरोपीय संघ, आसियान और चीन आज दुनिया के सबसे प्रभावशाली वैकल्पिक शक्ति केंद्र बन चुके हैं।"},
+      {"kind": "points", "badge": "Must Remember", "headline": "3 Powerhouses", "points": ["European Union (1992 Maastricht): Common currency Euro & flag", "ASEAN (1967 Bangkok): 'ASEAN Way' of non-interference & 3 pillars", "China: 1978 'Open Door Policy' & SEZs fuelled mega growth"], "narration": "1992 में यूरोपीय संघ बना, 1967 में आसियान की स्थापना हुई, और चीन की ओपन डोर नीति ने इसे आर्थिक महाशक्ति बनाया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "ASEAN was founded in 1967 by signing which Declaration?", "options": ["Bangkok Declaration", "Paris Treaty", "Kyoto Protocol"], "answer": 0, "explain": "Five founding states signed the Bangkok Declaration on 8 August 1967.", "narration": "1967 में आसियान की स्थापना किस घोषणापत्र से हुई थी?"}
+    ]
+  },
+  {
+    "id": "pol12-world3-reel-south-asia",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "World Pol Ch 3: Contemporary South Asia",
+    "title": "South Asia Neighbours & SAARC",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "World Pol · Ch 3", "big": "SAARC", "headline": "India & Its Neighbours", "sub": "Sharing rivers, borders, culture & democratic journeys", "narration": "दक्षिण एशिया में लोकतंत्र की अलग-अलग कहानियाँ हैं और सार्क क्षेत्रीय सहयोग का साझा मंच है।"},
+      {"kind": "points", "badge": "Quick Map", "headline": "Regional Snapshot", "points": ["Bangladesh (1971): Born with India's support; Ganga Water Treaty", "Nepal: Became a democratic republic in 2008", "SAARC (1985) & SAFTA (2006) aimed to boost regional trade"], "narration": "1985 में सार्क बना और 2008 में नेपाल लोकतांत्रिक गणराज्य बना।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Where is the headquarters of SAARC located?", "options": ["Kathmandu", "New Delhi", "Dhaka"], "answer": 0, "explain": "SAARC Secretariat is situated in Kathmandu, Nepal.", "narration": "सार्क का मुख्यालय कहाँ स्थित है?"}
+    ]
+  },
+  {
+    "id": "pol12-world4-reel-un",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "World Pol Ch 4: International Organisations",
+    "title": "UN Structure, Veto Power & India's Claim",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "World Pol · Ch 4", "big": "P5", "headline": "Inside the United Nations (1945)", "sub": "5 Permanent Members hold Veto Power in the UNSC", "narration": "1945 में संयुक्त राष्ट्र बना। सुरक्षा परिषद में पाँच स्थायी सदस्य हैं जिनके पास वीटो पावर है।"},
+      {"kind": "points", "badge": "Reform Debate", "headline": "Why India Deserves Permanent Seat", "points": ["P5: USA, UK, France, Russia & China (+ 10 non-permanent)", "India: World's largest democracy, huge population & fast economy", "Consistent UN peacekeeper & regular budget contributor"], "narration": "सबसे बड़ा लोकतंत्र, विशाल जनसंख्या, तेज़ अर्थव्यवस्था और शांति सेना में योगदान भारत की दावेदारी को मज़बूत बनाते हैं।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "How many permanent members are in the UN Security Council?", "options": ["5", "10", "15"], "answer": 0, "explain": "The UNSC has 15 members: 5 permanent (with veto) and 10 elected for 2 years.", "narration": "संयुक्त राष्ट्र सुरक्षा परिषद में कितने स्थायी सदस्य हैं?"}
+    ]
+  },
+  {
+    "id": "pol12-world5-reel-security",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "World Pol Ch 5: Security in the Contemporary World",
+    "title": "Traditional vs Non-Traditional Security",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "World Pol · Ch 5", "big": "Human", "headline": "Security Beyond Borders & Armies", "sub": "Pandemics, poverty, terrorism & climate are new threats", "narration": "आधुनिक सुरक्षा केवल युद्ध रोकने तक सीमित नहीं है, इसमें महामारी, गरीबी, आतंकवाद और जलवायु संकट भी शामिल हैं।"},
+      {"kind": "points", "badge": "Two Views", "headline": "Key Security Concepts", "points": ["Traditional: Military threats, deterrence, balance of power & alliances", "Non-Traditional: Human security (protecting people, not just states)", "India's 4 pillars: Defence, global norms, internal unity & economy"], "narration": "पारंपरिक सुरक्षा राज्य की सीमाओं पर और गैर-पारंपरिक सुरक्षा आम लोगों की भलाई पर ध्यान देती है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Global poverty and epidemics belong to which security type?", "options": ["Non-traditional security", "Traditional external", "Military deterrence"], "answer": 0, "explain": "Non-traditional security covers human threats like poverty, disease, and climate change.", "narration": "महामारी और गरीबी किस प्रकार की सुरक्षा चुनौतियाँ हैं?"}
+    ]
+  },
+  {
+    "id": "pol12-world6-reel-environment",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "World Pol Ch 6: Environment & Natural Resources",
+    "title": "Rio 1992, Kyoto & CBDR Principle",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "World Pol · Ch 6", "big": "1992", "headline": "Earth Summit at Rio de Janeiro", "sub": "Global Commons: Antarctica, oceans, atmosphere & space", "narration": "1992 के रियो पृथ्वी सम्मेलन ने वैश्विक साझी संपदा और पर्यावरण संरक्षण को विश्व राजनीति के केंद्र में ला दिया।"},
+      {"kind": "points", "badge": "Exam Gold", "headline": "CBDR & Kyoto Protocol", "points": ["CBDR: Common But Differentiated Responsibilities", "Developing nations need fairer rules than historical polluters", "Kyoto Protocol (1997) set binding targets for rich nations"], "narration": "साझी परंतु अलग-अलग ज़िम्मेदारी के सिद्धांत के तहत विकासशील देशों को न्यायसंगत अवसर देने पर ज़ोर है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "In which city was the 1992 Earth Summit held?", "options": ["Rio de Janeiro", "Kyoto", "Geneva"], "answer": 0, "explain": "The UN Conference on Environment and Development met in Rio de Janeiro in 1992.", "narration": "1992 का पृथ्वी सम्मेलन किस शहर में आयोजित हुआ था?"}
+    ]
+  },
+  {
+    "id": "pol12-world7-reel-globalisation",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "Political Science",
+    "chapter": "World Pol Ch 7: Globalisation",
+    "title": "Political, Economic & Cultural Globalisation",
+    "theme": "carnelian",
+    "slides": [
+      {"kind": "hook", "badge": "World Pol · Ch 7", "big": "Flows", "headline": "4 Global Flows Connect the World", "sub": "Ideas, capital, commodities & people moving across borders", "narration": "वैश्वीकरण का मूल अर्थ है विचारों, पूंजी, वस्तुओं और लोगों का दुनिया भर में तेज़ प्रवाह।"},
+      {"kind": "points", "badge": "3 Impacts", "headline": "Good & Bad Sides", "points": ["Political: Reshapes state capacity (welfare vs minimalist state)", "Economic: Bigger trade & choices, but unequal gains & critics (WSF)", "Cultural: Homogenisation (McDonaldisation) vs Heterogenisation"], "narration": "सांस्कृतिक रूप से यह जहाँ एकरूपता लाता है, वहीं विभिन्न संस्कृतियों को आपस में जोड़कर समृद्ध भी बनाता है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which platform unites global critics of neo-liberal globalisation?", "options": ["World Social Forum (WSF)", "WTO", "IMF"], "answer": 0, "explain": "The World Social Forum brings together activists opposing unfair neo-liberal globalisation.", "narration": "नव-उदारवादी वैश्वीकरण के विरोधियों का प्रमुख वैश्विक मंच कौन सा है?"}
+    ]
+  }
+]

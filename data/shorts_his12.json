@@ -1,0 +1,310 @@
+[
+  {
+    "id": "his12-ch2-reel-mahajanapadas",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "16 Mahajanapadas & Rise of Magadha",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 2 · History", "big": "600 BCE", "headline": "From Villages to Great Empires", "sub": "The age of 16 Mahajanapadas, iron tools & early coins", "narration": "छठी शताब्दी ईसा पूर्व भारतीय इतिहास का बड़ा मोड़ था, जब सोलह महाजनपद और मगध जैसे शक्तिशाली राज्य उभरे।"},
+      {"kind": "points", "badge": "Why Magadha?", "headline": "4 Reasons Magadha Won", "points": ["Fertile alluvial soil & productive agriculture", "Rich iron ore mines in Jharkhand for weapons & ploughs", "Elephants from forests & Ganga river for cheap transport"], "narration": "मगध सबसे ताकतवर बना क्योंकि यहाँ उपजाऊ ज़मीन, लोहे की खदानें, जंगलों में हाथी और गंगा नदी से आसान यातायात उपलब्ध था।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which was the earliest capital of Magadha?", "options": ["Rajagaha", "Pataliputra", "Taxila"], "answer": 0, "explain": "Rajagaha (Rajgir) was the fortified early capital before shifting to Pataliputra in the 4th century BCE.", "narration": "जल्दी बताइए, मगध की सबसे पहली राजधानी कौन सी थी?"}
+    ]
+  },
+  {
+    "id": "his12-ch2-reel-ashoka-gupta",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Ashoka's Dhamma, Prinsep & Gupta Era",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "Mauryan Empire", "big": "1830s", "headline": "James Prinsep Cracked Brahmi!", "sub": "Deciphered Brahmi & Kharosthi — unlocking Ashoka's edicts", "narration": "1830 के दशक में जेम्स प्रिंसेप ने ब्राह्मी और खरोष्ठी लिपियाँ पढ़ीं, जिससे अशोक के अभिलेखों का रहस्य खुला।"},
+      {"kind": "points", "badge": "Key Ideas", "headline": "Ashoka's Dhamma & Gupta Rule", "points": ["Dhamma: Respect elders, kindness to slaves, religious tolerance", "Dhamma Mahamattas appointed to spread moral values", "Guptas relied on samantas; Prayaga Prashasti praised Samudragupta"], "narration": "अशोक ने धम्म के ज़रिए अहिंसा, बड़ों के सम्मान और धार्मिक सहिष्णुता का संदेश दिया, जिसे धम्म महामात्य फैलाते थे।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who composed the Prayaga Prashasti in Sanskrit?", "options": ["Harishena", "Kautilya", "Megasthenes"], "answer": 0, "explain": "Harishena, court poet of Samudragupta, wrote the Allahabad Pillar inscription.", "narration": "प्रयाग प्रशस्ति की रचना किस कवि ने की थी?"}
+    ]
+  },
+  {
+    "id": "his12-ch3-reel-mahabharata-kinship",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "Mahabharata Critical Edition & Kinship",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 3 · History", "big": "1919", "headline": "47 Years to Edit One Epic", "sub": "V.S. Sukthankar led the Mahabharata Critical Edition", "narration": "वी एस सुकथांकर के नेतृत्व में महाभारत का समालोचनात्मक संस्करण तैयार करने में सैंतालीस साल लगे।"},
+      {"kind": "points", "badge": "Family Rules", "headline": "Patriliny & Marriage Types", "points": ["Patriliny: Tracing descent from father to son (most elites)", "Exogamy: Marrying outside the unit; Endogamy: within the unit", "Kanyadana: Gift of a daughter, seen as a key religious duty"], "narration": "पितृवंशिकता में उत्तराधिकार पिता से पुत्र को मिलता था। विवाह के लिए बहिर्विवाह और कन्यादान को विशेष महत्व दिया जाता था।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who led the Critical Edition project of the Mahabharata?", "options": ["V.S. Sukthankar", "B.B. Lal", "John Marshall"], "answer": 0, "explain": "Sanskritist V.S. Sukthankar initiated the ambitious Critical Edition in 1919.", "narration": "महाभारत के समालोचनात्मक संस्करण की शुरुआत किसने की?"}
+    ]
+  },
+  {
+    "id": "his12-ch3-reel-varna-jati",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "Varna, Jati & Beyond the Four Varnas",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "Social Order", "big": "4 Varnas", "headline": "Ideal Order vs Real Life", "sub": "Dharmasutras prescribed duties — but reality was flexible", "narration": "धर्मसूत्रों ने चार वर्णों की व्यवस्था बनाई, लेकिन असल समाज में कई अपवाद भी मौजूद थे।"},
+      {"kind": "points", "badge": "Key Distinction", "headline": "Varna vs Jati", "points": ["Varna was fixed at 4; Jatis had NO fixed number (linked to craft)", "Non-Kshatriya kings like Mauryas & Satavahanas also ruled", "Chandalas faced severe exclusion, noted by Faxian & Xuanzang"], "narration": "वर्ण चार थे, लेकिन जातियाँ कई थीं और वे पेशे के अनुसार जुड़ती जाती थीं। कई राजा क्षत्रिय न होते हुए भी शक्तिशाली बने।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which text prescribed the ideal duties of the four varnas?", "options": ["Manusmriti", "Arthashastra", "Indika"], "answer": 0, "explain": "Dharmasutras and Manusmriti laid down ideal codes for the four varnas.", "narration": "चार वर्णों के आदर्श नियम किस प्रमुख ग्रंथ में लिखे गए हैं?"}
+    ]
+  },
+  {
+    "id": "his12-ch4-reel-sanchi-buddhism",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Sanchi Stupa, Jainism & Buddhism",
+    "theme": "carnelian",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 4 · History", "big": "Sanchi", "headline": "Saved by Bhopal's Begums!", "sub": "Shahjehan & Sultan Jehan Begum funded preservation of Sanchi", "narration": "सांची के स्तूप को बचाने का बड़ा श्रेय भोपाल की बेगमों को जाता है, जिन्होंने इसे संरक्षण और आर्थिक मदद दी।"},
+      {"kind": "points", "badge": "Core Teachings", "headline": "Buddha & Mahavira", "points": ["Jainism: Entire world is animated; ahimsa is central", "Buddhism: World is transient (anicca) & full of sorrow (dukkha)", "Stupa parts: Anda (dome), Harmika (balcony), Yashti & Chhatri"], "narration": "जैन धर्म अहिंसा और संपूर्ण जगत में प्राण मानता है। बौद्ध धर्म मध्यम मार्ग, अनित्य संसार और दुख के निवारण की बात करता है।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "What is the semi-circular mound of a stupa called?", "options": ["Anda", "Torana", "Shikhara"], "answer": 0, "explain": "The stupa originated as a simple semi-circular mound of earth called anda.", "narration": "स्तूप के अर्धगोलाकार टीले को क्या कहा जाता है?"}
+    ]
+  },
+  {
+    "id": "his12-ch4-reel-mahayana-temples",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Hinayana vs Mahayana & Temple Growth",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "Religious Shifts", "big": "Mahayana", "headline": "From Symbols to Statues", "sub": "How worship of the Buddha & Hindu deities transformed", "narration": "समय के साथ बौद्ध और हिंदू दोनों परंपराओं में मूर्ति पूजा और मंदिर निर्माण तेज़ी से बढ़ा।"},
+      {"kind": "points", "badge": "Big Changes", "headline": "Key Differences to Memorise", "points": ["Hinayana (Theravada): Focused on self-effort & older path", "Mahayana (Great Vehicle): Introduced Bodhisattvas & Buddha images", "Early temples had a garbhagriha (sanctum) & shikhara (tower)"], "narration": "महायान में बोधिसत्व और बुद्ध की मूर्तियों की पूजा शुरू हुई। प्रारंभिक मंदिरों में गर्भगृह और उसके ऊपर शिखर बनाया जाता था।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "What is the inner room of a Hindu temple housing the deity?", "options": ["Garbhagriha", "Mandapa", "Harmika"], "answer": 0, "explain": "The garbhagriha is the small square sanctum where the main image is kept.", "narration": "मंदिर के भीतर मुख्य मूर्ति रखे जाने वाले कक्ष को क्या कहते हैं?"}
+    ]
+  },
+  {
+    "id": "his12-ch5-reel-al-biruni",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Al-Biruni & Kitab-ul-Hind",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 5 · History", "big": "80 Chs", "headline": "Kitab-ul-Hind in Arabic", "sub": "Written by Al-Biruni (from Khwarizm) in the 11th century", "narration": "ग्यारहवीं सदी में अल-बिरूनी ने अरबी भाषा में किताब-उल-हिंद लिखी, जिसमें भारत के धर्म, विज्ञान और समाज का गहरा वर्णन है।"},
+      {"kind": "points", "badge": "Unique Method", "headline": "Al-Biruni's 3-Step Style", "points": ["Began every chapter with a question, then Sanskrit texts", "Concluded with a comparison to Greek/Arabic ideas", "Critiqued caste pollution as contrary to laws of nature"], "narration": "उसने हर अध्याय प्रश्न से शुरू किया, संस्कृत परंपरा का वर्णन किया और अंत में दूसरी संस्कृतियों से तुलना की।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Kitab-ul-Hind was written in which language?", "options": ["Arabic", "Persian", "Sanskrit"], "answer": 0, "explain": "Al-Biruni composed Kitab-ul-Hind in lucid Arabic across 80 chapters.", "narration": "किताब-उल-हिंद किस भाषा में लिखी गई थी?"}
+    ]
+  },
+  {
+    "id": "his12-ch5-reel-ibn-battuta-bernier",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Ibn Battuta & François Bernier",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "2 Travellers", "big": "Rihla", "headline": "Cities, Postal System & Land", "sub": "Comparing a Moroccan qazi and a French doctor", "narration": "इब्न बतूता मोरक्को से और फ्रांस्वा बर्नियर फ्रांस से भारत आए, और दोनों ने अलग-अलग नज़रिए से यहाँ का वर्णन किया।"},
+      {"kind": "points", "badge": "Board Contrast", "headline": "What Impressed & Shocked Them", "points": ["Ibn Battuta praised Delhi, Daulatabad & rapid postal system (Uluq/Dawa)", "Found Indian bazaars lively & coconut/paan fascinating", "Bernier wrongly claimed India lacked private land ownership"], "narration": "इब्न बतूता ने भारत की डाक व्यवस्था, उलूक और दावा, की खूब तारीफ की। वहीं बर्नियर ने निजी भूमि स्वामित्व के अभाव को बड़ा मुद्दा बताया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "What was the foot-post system described by Ibn Battuta?", "options": ["Dawa", "Uluq", "Iqta"], "answer": 0, "explain": "Dawa was the fast foot-post with runners stationed every third of a mile; Uluq was the horse-post.", "narration": "इब्न बतूता के अनुसार पैदल डाक व्यवस्था को क्या कहा जाता था?"}
+    ]
+  },
+  {
+    "id": "his12-ch6-reel-bhakti-sufi",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Alvars, Nayanars, Virashaivas & Sufis",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 6 · History", "big": "Bhakti", "headline": "Devotion Beyond Caste & Rituals", "sub": "From Tamil saints to Chishti khanqahs across India", "narration": "भक्ति और सूफी आंदोलनों ने जाति और कर्मकांड से ऊपर उठकर प्रेम और सच्ची भक्ति का रास्ता दिखाया।"},
+      {"kind": "points", "badge": "Key Groups", "headline": "Who Worshipped Whom?", "points": ["Alvars: Devotees of Vishnu (Nalayira Divyaprabandham)", "Nayanars: Devotees of Shiva · Andal & Karaikkal Ammaiyar were women", "Chishti Sufis (Moinuddin, Nizamuddin) stressed qawwali & charity"], "narration": "अलवार विष्णु के और नयनार शिव के भक्त थे। वहीं चिश्ती सूफी संतों ने ख़ानक़ाह, कव्वाली और सेवा को अपना आधार बनाया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Alvars were devotees of which deity?", "options": ["Vishnu", "Shiva", "Brahma"], "answer": 0, "explain": "Alvars were immersed in devotion to Vishnu; Nayanars worshipped Shiva.", "narration": "अलवार संत किस देवता के उपासक थे?"}
+    ]
+  },
+  {
+    "id": "his12-ch6-reel-kabir-nanak-mirabai",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Kabir, Baba Guru Nanak & Mirabai",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "Great Poets", "big": "Nirguna", "headline": "Voices of Equality & Love", "sub": "Songs passed down through generations in local languages", "narration": "कबीर, गुरु नानक देव और मीराबाई ने आम लोगों की भाषा में समानता और प्रेम का अमर संदेश दिया।"},
+      {"kind": "points", "badge": "Remember", "headline": "3 Iconic Figures", "points": ["Kabir: Nirguna bhakti; verses compiled in Bijak & Guru Granth Sahib", "Guru Nanak: Rejected rituals; stressed Naam Japna & Langar (sangat)", "Mirabai: Rajput princess devoted to Krishna (Saguna bhakti)"], "narration": "कबीर और नानक निर्गुण भक्ति के प्रमुख संत थे, जबकि मीराबाई श्रीकृष्ण की सगुण भक्ति के लिए प्रसिद्ध थीं।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which compilation preserves Kabir's verses in UP?", "options": ["Bijak", "Padmavat", "Meghaduta"], "answer": 0, "explain": "The Kabir Bijak is preserved by the Kabirpanth in Varanasi and Uttar Pradesh.", "narration": "उत्तर प्रदेश में कबीर की वाणियों का प्रमुख संग्रह कौन सा है?"}
+    ]
+  },
+  {
+    "id": "his12-ch7-reel-vijayanagara-krishnadeva",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Hampi, Krishnadeva Raya & Amara-Nayakas",
+    "theme": "carnelian",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 7 · History", "big": "1336", "headline": "City of Victory on Tungabhadra", "sub": "Founded by Harihara & Bukka; mapped by Colin Mackenzie", "narration": "1336 में हरिहर और बुक्का ने विजयनगर साम्राज्य की नींव रखी। 1800 में कॉलिन मैकेंज़ी ने हंपी का पहला सर्वेक्षण मानचित्र बनाया।"},
+      {"kind": "points", "badge": "Golden Age", "headline": "Krishnadeva Raya & Administration", "points": ["Belonged to Tuluva dynasty; built gopurams & Nagalapuram", "Amara-nayaka system: Military commanders collected taxes & kept army", "7 lines of fortification enclosed even agricultural fields!"], "narration": "कृष्णदेव राय तुलुव वंश के महान शासक थे। अमर-नायक सैन्य कमांडर होते थे जो कर वसूलते और सेना रखते थे।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who prepared the first survey map of Hampi in 1800?", "options": ["Colin Mackenzie", "Alexander Cunningham", "Abdur Razzaq"], "answer": 0, "explain": "Engineer and antiquarian Colin Mackenzie brought Hampi's ruins to light in 1800.", "narration": "सन् 1800 में हंपी का पहला मानचित्र किसने तैयार किया?"}
+    ]
+  },
+  {
+    "id": "his12-ch7-reel-centres-decline",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Royal Centre, Sacred Centre & 1565 Battle",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "Architecture", "big": "1565", "headline": "Talikota Changed South India", "sub": "Mahanavami Dibba, Lotus Mahal & Virupaksha Temple", "narration": "हंपी का राजकीय केंद्र और पवित्र केंद्र अपनी भव्य वास्तुकला के लिए आज भी विश्व प्रसिद्ध हैं।"},
+      {"kind": "points", "badge": "Must Know", "headline": "Iconic Monuments", "points": ["Mahanavami Dibba: Giant platform for Dussehra rituals", "Lotus Mahal: Striking Indo-Islamic styled council pavilion", "Defeated at Battle of Rakshasi-Tangadi (Talikota) in 1565"], "narration": "महानवमी डिब्बा दशहरे के उत्सव का केंद्र था और लोटस महल राजकीय केंद्र की सुंदर इमारत थी। 1565 में तालीकोटा युद्ध में इसकी हार हुई।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "In which year was the Battle of Rakshasi-Tangadi (Talikota) fought?", "options": ["1565", "1526", "1600"], "answer": 0, "explain": "Combined Deccan Sultanates defeated Rama Raya's army at Talikota in 1565.", "narration": "तालीकोटा, या राक्षसी-तांगड़ी का युद्ध किस वर्ष हुआ था?"}
+    ]
+  },
+  {
+    "id": "his12-ch8-reel-mughal-agrarian",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Mughal Peasants, Crops & Panchayats",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 8 · History", "big": "Ain-i", "headline": "Inside Mughal Village Life", "sub": "Abul Fazl's Ain-i-Akbari reveals crops, taxes & panchayats", "narration": "अबुल फज़ल की आइन-ए-अकबरी मुगल कालीन खेती, कर और गाँवों की पंचायत व्यवस्था की पूरी तस्वीर दिखाती है।"},
+      {"kind": "points", "badge": "Rural Terms", "headline": "Key NCERT Terms", "points": ["Khud-kashta (local residents) vs Pahi-kashta (non-resident cultivators)", "Jins-i-kamil: Cash crops like cotton & sugarcane", "Village panchayat headed by Muqaddam (mandal)"], "narration": "खुद-काश्त स्थानीय किसान थे और पाही-काश्त दूसरे गाँवों से आकर खेती करते थे। मुकद्दम पंचायत का मुखिया होता था।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "What did 'jins-i-kamil' mean in Mughal records?", "options": ["Cash / perfect crops", "Landless labour", "Silver coin"], "answer": 0, "explain": "Jins-i-kamil referred to high-revenue cash crops such as cotton and sugarcane.", "narration": "मुगल अभिलेखों में जिन्स-ए-कामिल का क्या अर्थ था?"}
+    ]
+  },
+  {
+    "id": "his12-ch8-reel-zamindars-ain",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Zamindars, Mansab & Ain-i-Akbari",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "Power & Tax", "big": "5 Books", "headline": "Structure of Ain-i-Akbari", "sub": "Manzil-abadi, Sipah-abadi & Mulk-abadi", "narration": "आइन-ए-अकबरी पाँच किताबों में बँटी है, जिसमें शाही परिवार, सेना और प्रांतों के राजस्व का लेखा-जोखा है।"},
+      {"kind": "points", "badge": "Administration", "headline": "Zamindars & Silver Flow", "points": ["Zamindars held personal lands (milkiyat) & collected state revenue", "Mansabdari system fixed rank & military obligations", "Flow of American silver boosted India's trade & monetisation"], "narration": "ज़मींदारों की अपनी निजी ज़मीन को मिल्कियत कहा जाता था और वे राज्य के लिए कर वसूलने का काम करते थे।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who authored the Ain-i-Akbari?", "options": ["Abu'l Fazl", "Badauni", "Tansen"], "answer": 0, "explain": "Court historian Abu'l Fazl completed the Ain-i-Akbari in 1598.", "narration": "आइन-ए-अकबरी के लेखक कौन थे?"}
+    ]
+  },
+  {
+    "id": "his12-ch9-reel-permanent-settlement",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "Permanent Settlement & Jotedars (1793)",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 9 · History", "big": "1793", "headline": "Fixed Tax, Sunset Law & Auctions", "sub": "Lord Cornwallis launched Bengal's Permanent Settlement", "narration": "1793 में लॉर्ड कॉर्नवालिस ने बंगाल में इस्तमरारी बंदोबस्त लागू किया, जिसमें ज़मींदारों का लगान हमेशा के लिए तय कर दिया गया।"},
+      {"kind": "points", "badge": "Why Defaults?", "headline": "Zamindars vs Jotedars", "points": ["Very high fixed revenue & rigid Sunset Law caused auctions", "Jotedars: Rich village peasants controlling local trade & credit", "Fifth Report (1813) shaped British Parliament's view of EIC"], "narration": "ऊँचे लगान और सूर्यास्त कानून के कारण कई ज़मींदारियाँ नीलाम हो गईं। गाँवों में जोतदारों की ताकत लगातार बढ़ती गई।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "In which year was the Permanent Settlement introduced in Bengal?", "options": ["1793", "1813", "1857"], "answer": 0, "explain": "Lord Cornwallis enacted the Permanent Settlement in 1793.", "narration": "बंगाल में इस्तमरारी बंदोबस्त किस वर्ष लागू हुआ था?"}
+    ]
+  },
+  {
+    "id": "his12-ch9-reel-santhals-deccan",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "Santhal Rebellion (1855) & Deccan Riots",
+    "theme": "carnelian",
+    "slides": [
+      {"kind": "hook", "badge": "Resistance", "big": "1855–56", "headline": "Hoe vs Plough: Paharias & Santhals", "sub": "Tribal & peasant resistance against British revenue policies", "narration": "राजमहल की पहाड़ियों में पहाड़िया और संथाल समुदायों ने अंग्रेज़ी नीतियों के खिलाफ़ बड़ा संघर्ष किया।"},
+      {"kind": "points", "badge": "2 Major Revolts", "headline": "Damin-i-Koh & Bombay Deccan", "points": ["Damin-i-Koh: Land demarcated for Santhals (Sidhu & Kanhu led revolt)", "Cotton boom of 1861 collapsed after US Civil War ended", "Deccan Riots (1875): Ryots burnt debt bonds of moneylenders"], "narration": "1855 में सिद्धू और कान्हू के नेतृत्व में संथाल विद्रोह हुआ, और 1875 में दक्कन के किसानों ने साहूकारों के कर्ज़नामे जला दिए।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who led the Santhal rebellion of 1855–56?", "options": ["Sidhu & Kanhu", "Birsa Munda", "Kunwar Singh"], "answer": 0, "explain": "Sidhu and Kanhu Murmu led the Santhal hul against moneylenders and colonial rule.", "narration": "1855-56 के संथाल विद्रोह के मुख्य नेता कौन थे?"}
+    ]
+  },
+  {
+    "id": "his12-ch10-reel-1857-causes",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "1857 Revolt: Causes, Rumours & Leaders",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 10 · History", "big": "10 May", "headline": "1857: The Great Uprising Begins", "sub": "Started in Meerut, echoed across Delhi, Kanpur & Lucknow", "narration": "10 मई 1857 को मेरठ की छावनी से विद्रोह की शुरुआत हुई, जो देखते ही देखते पूरे उत्तर भारत में फैल गया।"},
+      {"kind": "points", "badge": "Main Leaders", "headline": "Who Led Where?", "points": ["Delhi: Bahadur Shah Zafar · Kanpur: Nana Sahib", "Jhansi: Rani Lakshmibai · Bihar: Kunwar Singh", "Spark: Enfield cartridges & annexation of Awadh (1856)"], "narration": "दिल्ली में बहादुर शाह ज़फर, कानपुर में नाना साहिब, झांसी में रानी लक्ष्मीबाई और बिहार में कुँवर सिंह ने विद्रोह का नेतृत्व किया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Awadh was annexed by the British in which year?", "options": ["1856", "1848", "1858"], "answer": 0, "explain": "Lord Dalhousie annexed Awadh in 1856 on grounds of alleged misgovernance.", "narration": "अवध को अंग्रेज़ों ने किस वर्ष अपने राज्य में मिलाया था?"}
+    ]
+  },
+  {
+    "id": "his12-ch10-reel-1857-images",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Images, Repression & Vision of Unity",
+    "theme": "sandstone",
+    "slides": [
+      {"kind": "hook", "badge": "Sources", "big": "Azamgarh", "headline": "Unity Across Faiths & Classes", "sub": "Azamgarh Proclamation appealed to Hindus & Muslims alike", "narration": "आज़मगढ़ घोषणापत्र ने बिना धर्म भेदभाव के सभी भारतीयों से अंग्रेज़ी शासन के खिलाफ़ एकजुट होने की अपील की।"},
+      {"kind": "points", "badge": "How Art Shaped Views", "headline": "British vs Nationalist Images", "points": ["'Relief of Lucknow' painted British commanders as saviours", "Nationalists honoured Rani Lakshmibai as a symbol of courage", "Summary Settlement (1856) displaced Awadh's taluqdars"], "narration": "रिलीफ ऑफ़ लखनऊ जैसे चित्र अंग्रेज़ों का पक्ष दिखाते थे, जबकि भारतीय राष्ट्रवादियों ने रानी लक्ष्मीबाई को शौर्य का प्रतीक माना।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who painted 'Relief of Lucknow' in 1859?", "options": ["Thomas Jones Barker", "Joseph Noel Paton", "Raja Ravi Varma"], "answer": 0, "explain": "Thomas Jones Barker depicted British heroes arriving to lift the siege of Lucknow.", "narration": "रिलीफ ऑफ़ लखनऊ चित्र किसने बनाया था?"}
+    ]
+  },
+  {
+    "id": "his12-ch11-reel-gandhi-early",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Non-Cooperation & Salt Satyagraha (Dandi)",
+    "theme": "emerald",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 11 · History", "big": "1930", "headline": "A Pinch of Salt Shook an Empire", "sub": "From Champaran (1917) to Dandi March (12 March 1930)", "narration": "चंपारण, खेड़ा और अहमदाबाद के बाद गांधीजी ने असहयोग आंदोलन और 1930 की दांडी यात्रा से देश को एकजुट कर दिया।"},
+      {"kind": "points", "badge": "Key Milestones", "headline": "Gandhian Timeline", "points": ["1915: Return from South Africa · 1917–18: Champaran, Kheda, Ahmedabad", "1920–22: Non-Cooperation (ended after Chauri Chaura)", "1930: Dandi March (240 miles) launched Civil Disobedience"], "narration": "चौरी-चौरा घटना के बाद 1922 में असहयोग आंदोलन स्थगित हुआ। 1930 में नमक कानून तोड़कर सविनय अवज्ञा शुरू हुआ।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which incident led Gandhi to call off Non-Cooperation in 1922?", "options": ["Chauri Chaura", "Jallianwala Bagh", "Kakori"], "answer": 0, "explain": "After peasants burnt a police station in Chauri Chaura, Gandhi suspended the movement.", "narration": "1922 में किस घटना के बाद असहयोग आंदोलन वापस लिया गया?"}
+    ]
+  },
+  {
+    "id": "his12-ch11-reel-quit-india",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Quit India (1942) & Road to Freedom",
+    "theme": "terracotta",
+    "slides": [
+      {"kind": "hook", "badge": "Final Push", "big": "1942", "headline": "'Do or Die' — Quit India Movement", "sub": "The last major mass uprising before Independence in 1947", "narration": "अगस्त 1942 में गांधीजी ने भारत छोड़ो आंदोलन शुरू किया और देश को करो या मरो का नारा दिया।"},
+      {"kind": "points", "badge": "1942 to 1947", "headline": "Key Final Events", "points": ["August 1942: Quit India launched; parallel govts in Satara & Medinipur", "1946: Cabinet Mission & Direct Action Day (16 August)", "15 August 1947: Independence with the pain of Partition"], "narration": "सतारा और मेदिनीपुर में समानांतर सरकारें बनीं। 1946 के कैबिनेट मिशन और अनेक उतार-चढ़ाव के बाद 15 अगस्त 1947 को आज़ादी मिली।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Where was the 'Quit India' resolution passed in August 1942?", "options": ["Bombay", "Lahore", "Calcutta"], "answer": 0, "explain": "The All-India Congress Committee passed the Quit India resolution in Bombay on 8 August 1942.", "narration": "भारत छोड़ो आंदोलन का प्रस्ताव अगस्त 1942 में कहाँ पारित हुआ?"}
+    ]
+  },
+  {
+    "id": "his12-ch12-reel-constitution-making",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "Constituent Assembly & Objectives Resolution",
+    "theme": "royal",
+    "slides": [
+      {"kind": "hook", "badge": "Ch 12 · History", "big": "2y 11m", "headline": "Writing India's Supreme Law", "sub": "2 years, 11 months & 18 days · Effective 26 Jan 1950", "narration": "भारत का संविधान दो साल ग्यारह महीने और अठारह दिन में तैयार हुआ, और 26 जनवरी 1950 को लागू हुआ।"},
+      {"kind": "points", "badge": "Key Architects", "headline": "6 Guiding Voices", "points": ["Dr. Rajendra Prasad: President of the Constituent Assembly", "Dr. B.R. Ambedkar: Chairman of the Drafting Committee", "Jawaharlal Nehru moved the Objectives Resolution (13 Dec 1946)"], "narration": "डॉ राजेंद्र प्रसाद संविधान सभा के अध्यक्ष थे, डॉ भीमराव अंबेडकर प्रारूप समिति के अध्यक्ष, और नेहरूजी ने उद्देश्य प्रस्ताव पेश किया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Who moved the 'Objectives Resolution' in December 1946?", "options": ["Jawaharlal Nehru", "B.R. Ambedkar", "Sardar Patel"], "answer": 0, "explain": "Nehru moved the Objectives Resolution outlining India's core constitutional ideals.", "narration": "दिसंबर 1946 में उद्देश्य प्रस्ताव किसने प्रस्तुत किया था?"}
+    ]
+  },
+  {
+    "id": "his12-ch12-reel-constitution-debates",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "3 Big Debates: Rights, Centre & Language",
+    "theme": "maroon",
+    "slides": [
+      {"kind": "hook", "badge": "Key Debates", "big": "3 Lists", "headline": "Union, State & Concurrent Lists", "sub": "Balancing a strong Centre with diverse Indian states", "narration": "संविधान सभा में अल्पसंख्यकों के अधिकार, केंद्र-राज्य शक्तियाँ और राष्ट्रभाषा पर गंभीर बहस हुई।"},
+      {"kind": "points", "badge": "Core Decisions", "headline": "How Disputes Were Resolved", "points": ["Separate electorates rejected; Fundamental Rights & reservations kept", "3 Lists (Union, State, Concurrent) ensured a strong Centre", "Hindi in Devanagari: Official language (not national), English kept 15 yrs"], "narration": "पृथक निर्वाचन को ठुकराकर मौलिक अधिकार दिए गए। हिंदी को देवनागरी लिपि में राजभाषा बनाया गया और अंग्रेज़ी को सहायक रूप में रखा गया।"},
+      {"kind": "quiz", "badge": "Quick Recall", "question": "Which language compromise was adopted by the Constituent Assembly?", "options": ["Hindi as official language", "Only English forever", "Sanskrit as national"], "answer": 0, "explain": "Hindi in Devanagari script became the official language, with English continuing for official purposes.", "narration": "संविधान सभा ने हिंदी के लिए क्या समझौता अपनाया?"}
+    ]
+  }
+]

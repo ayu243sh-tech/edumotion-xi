@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Private student profile with unique EduMotion ID and login metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 32 },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "provider": { "type": "string", "maxLength": 50 },
+        "classLevel": { "type": "string", "maxLength": 20 },
+        "stream": { "type": "string", "maxLength": 40 },
+        "school": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "parentPhone": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["online", "offline"] },
+        "loginCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "lastLogoutAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "provider", "status", "loginCount", "createdAt", "lastLoginAt", "updatedAt"]
+    },
+    "AuthEvent": {
+      "title": "AuthEvent",
+      "description": "Append-only student signup, login, and logout activity event.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "event": { "type": "string", "enum": ["signup", "login", "logout"] },
+        "device": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "event", "device", "createdAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student batch enrollment request and activation status managed by admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "batchName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classLevel": { "type": "string", "maxLength": 20 },
+        "optionLabel": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "revoked"] },
+        "utr": { "type": "string", "maxLength": 80 },
+        "activationCode": { "type": "string", "maxLength": 20 },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studentName", "email", "batchId", "batchName", "status", "createdAt", "updatedAt"]
+    },
+    "BatchRosterEntry": {
+      "title": "BatchRosterEntry",
+      "description": "PII-free batch roster record readable by assigned teachers (no email, phone, or payment info).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "batchName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classLevel": { "type": "string", "maxLength": 20 },
+        "optionLabel": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studentName", "batchId", "batchName", "active", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Admin-managed teacher role and assigned batch/subject scope.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "batchIds": { "type": "array" },
+        "subjects": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "batchIds", "subjects", "active", "createdAt", "updatedAt"]
+    },
+    "BatchClass": {
+      "title": "BatchClass",
+      "description": "Live or recorded class scheduled and rescheduled by assigned teacher or admin.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 500 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "scheduledAt": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["scheduled", "live", "completed", "cancelled"] },
+        "teacherEmail": { "type": "string", "maxLength": 200 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "subject", "title", "scheduledAt", "status", "teacherEmail", "teacherName", "createdAt", "updatedAt"]
+    },
+    "BatchAnnouncement": {
+      "title": "BatchAnnouncement",
+      "description": "Batch notice or schedule update posted by assigned teacher or admin.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "teacherEmail": { "type": "string", "maxLength": 200 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "title", "message", "teacherEmail", "teacherName", "createdAt"]
+    },
+    "BatchMaterial": {
+      "title": "BatchMaterial",
+      "description": "Notes or homework link shared with a batch by assigned teacher or admin.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["notes", "homework"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "teacherEmail": { "type": "string", "maxLength": 200 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "subject", "kind", "title", "url", "teacherEmail", "teacherName", "createdAt"]
+    },
+    "Doubt": {
+      "title": "Doubt",
+      "description": "Student doubt submitted for teachers/admins to answer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 32 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "batchId": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "chapterId": { "type": "string", "maxLength": 120 },
+        "chapterName": { "type": "string", "maxLength": 160 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "answer": { "type": "string", "maxLength": 2000 },
+        "answeredBy": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["open", "answered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studentName", "email", "question", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server/Console-managed admin role marker document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin UID registry managed outside client SDKs."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Admin-managed teacher accounts and their assigned batches/subjects."
+    },
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student account profiles with unique EMX ID and login/logout metadata."
+    },
+    "/authEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AuthEvent" },
+      "description": "Append-only log of signup, login, and logout events."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Batch enrollment requests and active memberships."
+    },
+    "/batchRosters/{rosterId}": {
+      "schema": { "$ref": "#/entities/BatchRosterEntry" },
+      "description": "PII-free student roster per batch for assigned teachers."
+    },
+    "/batches/{batchId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/BatchClass" },
+      "description": "Batch class schedule managed by assigned teachers and admins."
+    },
+    "/batches/{batchId}/announcements/{annId}": {
+      "schema": { "$ref": "#/entities/BatchAnnouncement" },
+      "description": "Batch announcements posted by assigned teachers and admins."
+    },
+    "/batches/{batchId}/materials/{matId}": {
+      "schema": { "$ref": "#/entities/BatchMaterial" },
+      "description": "Batch notes and homework links shared by assigned teachers and admins."
+    },
+    "/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/Doubt" },
+      "description": "Student doubts and teacher/admin replies."
+    }
+  }
+}

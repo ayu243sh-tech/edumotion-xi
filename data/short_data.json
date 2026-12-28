@@ -1,0 +1,366 @@
+{
+  "SHORTS": [
+    {
+      "id": "his12-ch1-reel-timeline",
+      "type": "reel",
+      "class_level": "12",
+      "subject": "History",
+      "chapter": "Ch 1: Bricks, Beads & Bones",
+      "title": "Harappan Civilisation: Timeline & Basics",
+      "theme": "terracotta",
+      "duration_sec": 35,
+      "slides": [
+        {
+          "kind": "hook",
+          "badge": "Ch 1 · History",
+          "big": "2600–1900 BCE",
+          "headline": "Harappan Civilisation in 35 Seconds",
+          "sub": "Bricks, Beads and Bones — quick NCERT revision",
+          "narration": "आइए समझते हैं हड़प्पा सभ्यता को, यानी ब्रिक्स, बीड्स एंड बोन्स। इसका विकसित दौर 2600 से 1900 ईसा पूर्व तक चला।"
+        },
+        {
+          "kind": "points",
+          "badge": "3 Phases",
+          "headline": "How the Culture Evolved",
+          "points": [
+            "Early Harappan: Before 2600 BCE (small farming villages)",
+            "Mature Harappan: 2600–1900 BCE (planned cities & trade)",
+            "Late Harappan: After 1900 BCE (rural shift & decline)"
+          ],
+          "narration": "इसके तीन चरण थे। आरंभिक हड़प्पा 2600 ईसा पूर्व से पहले, विकसित हड़प्पा 2600 से 1900 ईसा पूर्व, और परवर्ती हड़प्पा 1900 ईसा पूर्व के बाद।"
+        },
+        {
+          "kind": "stat",
+          "badge": "Key Fact",
+          "big": "Harappa",
+          "headline": "Why is it called Harappan?",
+          "sub": "Because Harappa was the FIRST site discovered. Most settlements were near the Indus River basin, so it's also called the Indus Valley Civilisation.",
+          "narration": "हड़प्पा सबसे पहले खोजा गया स्थल था, इसलिए इसे हड़प्पा सभ्यता कहते हैं। सिंधु नदी घाटी में फैले होने से इसे सिंधु घाटी सभ्यता भी कहा जाता है।"
+        },
+        {
+          "kind": "points",
+          "badge": "Major Sites",
+          "headline": "Remember These 6 Sites",
+          "points": [
+            "Harappa & Mohenjodaro (now in Pakistan)",
+            "Lothal & Dholavira (Gujarat)",
+            "Kalibangan (Rajasthan) & Rakhigarhi (Haryana)"
+          ],
+          "narration": "मानचित्र के लिए छह मुख्य स्थल याद रखें। हड़प्पा और मोहनजोदड़ो पाकिस्तान में, लोथल और धोलावीरा गुजरात में, कालीबंगा राजस्थान में, और राखीगढ़ी हरियाणा में हैं।"
+        },
+        {
+          "kind": "quiz",
+          "badge": "Quick Recall",
+          "question": "Which period marks the Mature Harappan Culture?",
+          "options": ["3500–2600 BCE", "2600–1900 BCE", "1900–1200 BCE"],
+          "answer": 1,
+          "explain": "Mature Harappan urban phase flourished between c. 2600 and 1900 BCE.",
+          "narration": "चलिए एक छोटा सा प्रश्न। विकसित हड़प्पा संस्कृति का समय कौन सा था? सही उत्तर पर टैप करके देखें।"
+        }
+      ]
+    },
+    {
+      "id": "his12-ch1-reel-town-planning",
+      "type": "reel",
+      "class_level": "12",
+      "subject": "History",
+      "chapter": "Ch 1: Bricks, Beads & Bones",
+      "title": "Mohenjodaro Town Planning & Great Bath",
+      "theme": "sandstone",
+      "duration_sec": 35,
+      "slides": [
+        {
+          "kind": "hook",
+          "badge": "Mohenjodaro",
+          "big": "1 : 2 : 4",
+          "headline": "The World's Smartest Ancient City",
+          "sub": "Every baked brick followed the exact ratio 1 : 2 : 4",
+          "narration": "मोहनजोदड़ो प्राचीन दुनिया का सबसे सुव्यवस्थित शहर था। यहाँ की सभी ईंटें एक अनुपात दो अनुपात चार के मानक आकार में बनाई जाती थीं।"
+        },
+        {
+          "kind": "points",
+          "badge": "City Layout",
+          "headline": "Citadel vs Lower Town",
+          "points": [
+            "Citadel: Smaller, built higher on mud-brick platforms & walled",
+            "Lower Town: Larger residential area with walled courtyards",
+            "Grid Pattern: Roads cut each other at sharp 90° right angles"
+          ],
+          "narration": "शहर दो हिस्सों में बँटा था। ऊपर बना छोटा दुर्ग, यानी सिटाडेल, और नीचे बड़ा निचला शहर। यहाँ की सड़कें ग्रिड पैटर्न में समकोण पर काटती थीं।"
+        },
+        {
+          "kind": "stat",
+          "badge": "Smart Drainage",
+          "big": "90°",
+          "headline": "Drains Were Planned FIRST",
+          "sub": "Covered drains with inspection openings ran along every street — built BEFORE the houses were constructed!",
+          "narration": "यहाँ की नालियाँ बहुत खास थीं। पहले नालियों के साथ सड़कों की योजना बनाई जाती थी, और फिर उनके किनारे घर बनाए जाते थे।"
+        },
+        {
+          "kind": "points",
+          "badge": "Great Bath",
+          "headline": "Special Ritual Structure",
+          "points": [
+            "Large rectangular tank on the Citadel surrounded by corridors",
+            "Made watertight using finely fitted bricks & gypsum mortar",
+            "Scholars believe it was used for special ritual bathing"
+          ],
+          "narration": "विशाल स्नानागार दुर्ग पर स्थित था। इसे जिप्सम के गारे से जलरोधी बनाया गया था। माना जाता है कि इसका उपयोग विशेष धार्मिक स्नान के लिए होता था।"
+        },
+        {
+          "kind": "quiz",
+          "badge": "Quick Recall",
+          "question": "Which material made the Great Bath watertight?",
+          "options": ["Gypsum mortar", "Iron sheets", "White marble"],
+          "answer": 0,
+          "explain": "Bricks were set on edge and sealed with gypsum mortar to keep water inside.",
+          "narration": "अब बताइए, विशाल स्नानागार को जलरोधी बनाने के लिए किस सामग्री का उपयोग हुआ था?"
+        }
+      ]
+    },
+    {
+      "id": "his12-ch1-reel-seals-script",
+      "type": "reel",
+      "class_level": "12",
+      "subject": "History",
+      "chapter": "Ch 1: Bricks, Beads & Bones",
+      "title": "Seals, Script & Weights (Exam Favourite)",
+      "theme": "royal",
+      "duration_sec": 35,
+      "slides": [
+        {
+          "kind": "hook",
+          "badge": "Board Hotspot",
+          "big": "375–400",
+          "headline": "Harappan Script Is Still a Mystery!",
+          "sub": "Between 375 and 400 unique signs — still undeciphered today",
+          "narration": "बोर्ड परीक्षा का सबसे पसंदीदा विषय है हड़प्पा की मुहरें और लिपि। इस लिपि में लगभग 375 से 400 चिह्न हैं, और इसे आज तक पढ़ा नहीं जा सका है।"
+        },
+        {
+          "kind": "points",
+          "badge": "Seals",
+          "headline": "Made of Steatite Stone",
+          "points": [
+            "Steatite is a soft stone carved with animal motifs & signs",
+            "Used to seal bags of goods during long-distance trade",
+            "An intact clay sealing proved the bag was NOT tampered with"
+          ],
+          "narration": "मुहरें सेलखड़ी, यानी स्टीटाइट पत्थर से बनाई जाती थीं। दूर-दराज के व्यापार में थैलों पर इनकी छाप लगाई जाती थी, ताकि सामान सुरक्षित होने की पहचान रहे।"
+        },
+        {
+          "kind": "stat",
+          "badge": "Script Fact",
+          "big": "R → L",
+          "headline": "Written Right to Left",
+          "sub": "Wider spacing on the right and cramped letters on the left prove Harappans wrote from right to left.",
+          "narration": "हड़प्पा की लिपि दाईं से बाईं ओर लिखी जाती थी, क्योंकि दाईं तरफ जगह चौड़ी होती थी और बाईं तरफ चिह्न पास-पास होते थे।"
+        },
+        {
+          "kind": "points",
+          "badge": "Weights System",
+          "headline": "Precision Chert Stone Weights",
+          "points": [
+            "Cubical weights made of chert stone with NO markings",
+            "Lower denominations: Binary (1, 2, 4, 8, 16… up to 12,800)",
+            "Higher denominations followed the decimal system"
+          ],
+          "narration": "बांट चर्ट नामक पत्थर से घनाकार बनाए जाते थे। छोटे बांट द्विआधारी प्रणाली पर और बड़े बांट दशमलव प्रणाली पर आधारित थे।"
+        },
+        {
+          "kind": "quiz",
+          "badge": "Quick Recall",
+          "question": "Harappan cubical weights were made of which stone?",
+          "options": ["Granite", "Chert", "Sandstone"],
+          "answer": 1,
+          "explain": "Precise cubical weights without markings were crafted from chert.",
+          "narration": "चलिए जल्दी से बताइए, हड़प्पा के घनाकार बांट किस पत्थर से बनाए जाते थे?"
+        }
+      ]
+    },
+    {
+      "id": "his12-ch1-reel-crafts-trade",
+      "type": "reel",
+      "class_level": "12",
+      "subject": "History",
+      "chapter": "Ch 1: Bricks, Beads & Bones",
+      "title": "Bead Making, Crafts & Meluhha Trade",
+      "theme": "carnelian",
+      "duration_sec": 35,
+      "slides": [
+        {
+          "kind": "hook",
+          "badge": "Craft & Trade",
+          "big": "Meluhha",
+          "headline": "Global Traders 4,000 Years Ago!",
+          "sub": "Mesopotamian texts called the Harappan land 'Meluhha'",
+          "narration": "चार हज़ार साल पहले भी हड़प्पा के लोग दूर-दराज तक व्यापार करते थे। मेसोपोटामिया के लेखों में हड़प्पा क्षेत्र को मेलुहा कहा गया है।"
+        },
+        {
+          "kind": "points",
+          "badge": "Craft Centres",
+          "headline": "Who Made What?",
+          "points": [
+            "Chanhudaro: Tiny settlement famous for bead-making & seals",
+            "Nageshwar & Balakot: Coastal centres for shell objects",
+            "Carnelian beads turned bright red after firing yellow stone"
+          ],
+          "narration": "चन्हूदड़ो मनके बनाने का छोटा पर प्रसिद्ध केंद्र था। वहीं समुद्र किनारे स्थित नागेश्वर और बालाकोट शंख की वस्तुओं के लिए जाने जाते थे।"
+        },
+        {
+          "kind": "points",
+          "badge": "Raw Materials",
+          "headline": "Where Did They Get Supplies?",
+          "points": [
+            "Copper: Khetri (Rajasthan) & Oman (Magan)",
+            "Lapis Lazuli (blue stone): Shortughai, Afghanistan",
+            "Gold: South India · Steatite: Gujarat & Rajasthan"
+          ],
+          "narration": "तांबा खेतड़ी और ओमान से, नीला लाजवर्द मणि अफगानिस्तान के शोर्टुघई से, और सोना दक्षिण भारत से मँगाया जाता था।"
+        },
+        {
+          "kind": "stat",
+          "badge": "Sea Link",
+          "big": "Magan",
+          "headline": "Harappa ↔ Oman ↔ Mesopotamia",
+          "sub": "Chemical analysis shows both Omani & Harappan copper contain nickel traces — proving active maritime trade!",
+          "narration": "रासायनिक जाँच में ओमान, यानी मगन, और हड़प्पा के तांबे में निकल के अंश मिले हैं, जो समुद्री व्यापार का पक्का प्रमाण है।"
+        },
+        {
+          "kind": "quiz",
+          "badge": "Quick Recall",
+          "question": "Which site was a major source of Lapis Lazuli?",
+          "options": ["Shortughai", "Lothal", "Kalibangan"],
+          "answer": 0,
+          "explain": "Shortughai in far-off Afghanistan supplied prized blue lapis lazuli.",
+          "narration": "अब आपका प्रश्न है। नीले लाजवर्द मणि का सबसे बड़ा स्रोत कौन सा स्थल था?"
+        }
+      ]
+    },
+    {
+      "id": "his12-ch1-reel-society-burials",
+      "type": "reel",
+      "class_level": "12",
+      "subject": "History",
+      "chapter": "Ch 1: Bricks, Beads & Bones",
+      "title": "Social Differences: Burials & Luxuries",
+      "theme": "emerald",
+      "duration_sec": 30,
+      "slides": [
+        {
+          "kind": "hook",
+          "badge": "Society",
+          "big": "Burials",
+          "headline": "How Do We Spot Rich vs Poor?",
+          "sub": "Archaeologists study graves & luxury objects",
+          "narration": "हड़प्पा समाज में अमीर और गरीब के अंतर को समझने के लिए पुरातत्वविद् कब्रों और विलासिता की वस्तुओं का अध्ययन करते हैं।"
+        },
+        {
+          "kind": "points",
+          "badge": "Burial Clues",
+          "headline": "Simple Graves, No Pyramids!",
+          "points": [
+            "Dead were laid in simple pits (some lined with bricks)",
+            "Found with pottery & ornaments — suggesting afterlife belief",
+            "On the whole, Harappans did NOT bury precious goods"
+          ],
+          "narration": "यहाँ मिस्र जैसे विशाल पिरामिड नहीं थे। लोगों को साधारण गड्ढों में मिट्टी के बर्तनों और कुछ आभूषणों के साथ दफनाया जाता था, पर बहुत कीमती सामान कम मिलता है।"
+        },
+        {
+          "kind": "points",
+          "badge": "Artefacts",
+          "headline": "Utilitarian vs Luxury Items",
+          "points": [
+            "Utilitarian: Daily-use querns, needles & pottery (everywhere)",
+            "Luxury: Rare, non-local or hard-to-make items",
+            "Example: Tiny faience pots found mostly in big cities"
+          ],
+          "narration": "रोज़मर्रा की चीज़ें जैसे चक्की और बर्तन हर जगह मिलती हैं। जबकि कठिन तकनीक से बने फ़ायन्स के छोटे बर्तन केवल बड़े शहरों में ही पाए गए हैं।"
+        },
+        {
+          "kind": "quiz",
+          "badge": "Quick Recall",
+          "question": "Which rare material was used for luxury perfume pots?",
+          "options": ["Faience", "Plain mud", "Limestone"],
+          "answer": 0,
+          "explain": "Little pots of faience were considered precious because the material was hard to make.",
+          "narration": "जल्दी से बताइए, सुगंध के छोटे कीमती बर्तन किस दुर्लभ सामग्री से बनाए जाते थे?"
+        }
+      ]
+    },
+    {
+      "id": "his12-ch1-reel-decline-archaeologists",
+      "type": "reel",
+      "class_level": "12",
+      "subject": "History",
+      "chapter": "Ch 1: Bricks, Beads & Bones",
+      "title": "Decline (1900 BCE) & Famous Archaeologists",
+      "theme": "maroon",
+      "duration_sec": 35,
+      "slides": [
+        {
+          "kind": "hook",
+          "badge": "End & Discovery",
+          "big": "1924",
+          "headline": "How a Lost Civilisation Was Found",
+          "sub": "Key dates & archaeologists every Class 12 student must know",
+          "narration": "सन् 1924 में जॉन मार्शल ने पूरी दुनिया को बताया कि भारत में एक बहुत पुरानी हड़प्पा सभ्यता थी।"
+        },
+        {
+          "kind": "points",
+          "badge": "Why It Declined",
+          "headline": "After c. 1900 BCE",
+          "points": [
+            "Climatic change, deforestation & excessive floods",
+            "Drying up or shifting of rivers",
+            "Overuse of the landscape weakened big cities"
+          ],
+          "narration": "लगभग 1900 ईसा पूर्व के बाद जलवायु परिवर्तन, वनों की कटाई, लगातार बाढ़ और नदियों के सूखने जैसे कारणों से बड़े शहर धीरे-धीरे कमज़ोर पड़ गए।"
+        },
+        {
+          "kind": "points",
+          "badge": "4 Key Names",
+          "headline": "Archaeology Heroes (Must Memorise)",
+          "points": [
+            "Alexander Cunningham: 1st DG of ASI (missed its true age)",
+            "Dayaram Sahni (Harappa) & R.D. Banerji (Mohenjodaro)",
+            "John Marshall (1924) & R.E.M. Wheeler (stratigraphy method)"
+          ],
+          "narration": "परीक्षा के लिए ये मुख्य नाम ज़रूर याद रखें। अलेक्ज़ेंडर कनिंघम, दयाराम साहनी, राखालदास बनर्जी, जॉन मार्शल, और आर ई एम व्हीलर।"
+        },
+        {
+          "kind": "stat",
+          "badge": "Exam Tip",
+          "big": "Stratigraphy",
+          "headline": "Wheeler's Big Upgrade",
+          "sub": "John Marshall dug in horizontal units. R.E.M. Wheeler fixed this by following the natural layers (stratigraphy) of the mound!",
+          "narration": "एक ज़रूरी टिप। जॉन मार्शल ने क्षैतिज स्तरों में खुदाई की थी, जबकि व्हीलर ने टीले के वास्तविक स्तरविन्यास, यानी स्ट्रेटिग्राफी का पालन किया।"
+        },
+        {
+          "kind": "quiz",
+          "badge": "Quick Recall",
+          "question": "Who announced the discovery of Indus Valley in 1924?",
+          "options": ["John Marshall", "Alexander Cunningham", "R.E.M. Wheeler"],
+          "answer": 0,
+          "explain": "John Marshall, DG of ASI, announced the discovery to the world in 1924.",
+          "narration": "आखिरी प्रश्न। सन् 1924 में सिंधु घाटी सभ्यता की खोज की घोषणा किसने की थी?"
+        }
+      ]
+    },
+    {
+      "id": "eco-gdp-vs-gnp",
+      "class_level": "12",
+      "subject": "Economics",
+      "chapter": "Macro Ch 2: National Income Accounting",
+      "title": "GDP vs GNP in 60 seconds",
+      "youtube_id": "gw068yN6vk0"
+    },
+    {
+      "id": "his-harappan-town-planning",
+      "class_level": "12",
+      "subject": "History",
+      "chapter": "Ch 1: Bricks, Beads & Bones",
+      "title": "Harappan town planning — quick revision",
+      "youtube_id": "0nloOqGkfFQ"
+    }
+  ]
+}

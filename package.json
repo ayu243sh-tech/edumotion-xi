@@ -1,0 +1,18 @@
+{
+  "name": "edumotion-xi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:frontend": "sh -c \"[ -x frontend/node_modules/.bin/craco ] || npm --prefix frontend install --include=dev --legacy-peer-deps; NODE_ENV=production npm --prefix frontend run build && [ -f frontend/build/index.html ] && [ -d frontend/build/static/css ]\"",
+    "build": "npm run build:frontend",
+    "start": "node server.js",
+    "dev": "node server.js",
+    "lint": "echo \"No root lint configured\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2"
+  }
+}

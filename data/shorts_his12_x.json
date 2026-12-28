@@ -1,0 +1,4786 @@
+[
+  {
+    "id": "his12-ch1x-r1-agriculture",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 1: Bricks, Beads & Bones",
+    "title": "Harappan Farming & Irrigation",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 1 · History",
+        "big": "Ploughed Field",
+        "headline": "Harappan Farming & Irrigation",
+        "sub": "Kalibangan shows two sets of furrows",
+        "narration": "हड़प्पा की खेती बहुत विकसित थी। कालीबंगा में जुते हुए खेत मिले।"
+      },
+      {
+        "kind": "points",
+        "badge": "Agriculture",
+        "headline": "Agriculture: मुख्य बिंदु",
+        "points": [
+          "Wheat, barley, lentil, chickpea & sesame grown",
+          "Terracotta plough models at Cholistan & Banawali",
+          "Canals traced at Shortughai (Afghanistan), reservoirs at Dholavira"
+        ],
+        "narration": "गेहूं, जौ, दालें और तिल उगाए जाते थे। अफ़ग़ानिस्तान के शोर्तुघई में नहरों और धोलावीरा में जलाशयों के प्रमाण मिले।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Ploughed Field",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Traces of canals were found at Shortughai in Afghanistan.",
+        "narration": "हड़प्पा की खेती बहुत विकसित थी। कालीबंगा में जुते हुए खेत मिले। याद रखें, Shortughai सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Where were traces of canals found in Harappan civilisation?",
+        "options": [
+          "Shortughai",
+          "Lothal",
+          "Kalibangan"
+        ],
+        "answer": 0,
+        "explain": "Traces of canals were found at Shortughai in Afghanistan.",
+        "narration": "अब एक छोटा प्रश्न। गेहूं, जौ, दालें और तिल उगाए जाते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch1x-r2-domestication",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 1: Bricks, Beads & Bones",
+    "title": "Animals & Subsistence Strategies",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 1 · History",
+        "big": "Millets & Cattle",
+        "headline": "Animals & Subsistence Strategies",
+        "sub": "Mixed farming sustained big urban cities",
+        "narration": "हड़प्पावासी पशुपालन और शिकार दोनों पर निर्भर थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Domestication",
+        "headline": "Domestication: मुख्य बिंदु",
+        "points": [
+          "Bones of cattle, sheep, goat, buffalo & pig found",
+          "Wild species like boar, deer & gharial also hunted",
+          "Millets recovered from Gujarat sites; rice was rare"
+        ],
+        "narration": "गाय, भैंस, भेड़, बकरी और सुअर की हड्डियाँ मिलीं। गुजरात के स्थलों से बाजरा मिला, जबकि चावल के प्रमाण कम मिले।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Millets & Cattle",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Finds of rice are relatively rare compared to wheat and barley.",
+        "narration": "हड़प्पावासी पशुपालन और शिकार दोनों पर निर्भर थे। याद रखें, Rice सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which grain was relatively rare at Harappan sites?",
+        "options": [
+          "Rice",
+          "Wheat",
+          "Barley"
+        ],
+        "answer": 0,
+        "explain": "Finds of rice are relatively rare compared to wheat and barley.",
+        "narration": "अब एक छोटा प्रश्न। गाय, भैंस, भेड़, बकरी और सुअर की हड्डियाँ मिलीं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch1x-r3-drainage",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 1: Bricks, Beads & Bones",
+    "title": "World's Earliest Drainage Grid",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 1 · History",
+        "big": "90° Grid",
+        "headline": "World's Earliest Drainage Grid",
+        "sub": "Streets and drains followed a strict plan",
+        "narration": "हड़प्पा की जल निकासी व्यवस्था दुनिया की सबसे पुरानी नियोजित प्रणाली थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Drainage",
+        "headline": "Drainage: मुख्य बिंदु",
+        "points": [
+          "Drains were laid out first, then houses built along them",
+          "Every house had at least one wall touching the street drain",
+          "Gypsum mortar sealed baked-brick channels"
+        ],
+        "narration": "पहले नालियाँ बनाई जाती थीं और फिर उनके किनारे घर। हर घर की एक दीवार नाली से जुड़ी रहती थी।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "90° Grid",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Baked bricks were set in lime or gypsum mortar.",
+        "narration": "हड़प्पा की जल निकासी व्यवस्था दुनिया की सबसे पुरानी नियोजित प्रणाली थी। याद रखें, Gypsum mortar सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which material was used to seal Harappan brick drains?",
+        "options": [
+          "Gypsum mortar",
+          "Cement",
+          "Plastic"
+        ],
+        "answer": 0,
+        "explain": "Baked bricks were set in lime or gypsum mortar.",
+        "narration": "अब एक छोटा प्रश्न। पहले नालियाँ बनाई जाती थीं और फिर उनके किनारे घर। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch1x-r4-authority",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 1: Bricks, Beads & Bones",
+    "title": "Who Ruled the Harappan Cities?",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 1 · History",
+        "big": "Single State?",
+        "headline": "Who Ruled the Harappan Cities?",
+        "sub": "No palace, yet uniform bricks & seals",
+        "narration": "हड़प्पा में कोई बड़ा महल नहीं मिला, फिर भी पूरी सभ्यता में एक जैसी ईंटें थीं।"
+      },
+      {
+        "kind": "points",
+        "badge": "Authority",
+        "headline": "Authority: मुख्य बिंदु",
+        "points": [
+          "Priest-King stone sculpture found at Mohenjodaro",
+          "Standard 1:2:4 brick ratio across the whole region",
+          "Historians debate: one ruler, many rulers, or oligarchy"
+        ],
+        "narration": "मोहनजोदड़ो से पुरोहित-राजा की मूर्ति मिली। इतिहासकार मानते हैं कि यहाँ एकल राज्य या कुलीन शासन रहा होगा।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Single State?",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Harappan bricks followed a remarkably uniform 1:2:4 ratio.",
+        "narration": "हड़प्पा में कोई बड़ा महल नहीं मिला, फिर भी पूरी सभ्यता में एक जैसी ईंटें थीं। याद रखें, 1:2:4 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What was the standard Harappan brick ratio (H:W:L)?",
+        "options": [
+          "1:2:4",
+          "1:3:5",
+          "2:3:6"
+        ],
+        "answer": 0,
+        "explain": "Harappan bricks followed a remarkably uniform 1:2:4 ratio.",
+        "narration": "अब एक छोटा प्रश्न। मोहनजोदड़ो से पुरोहित-राजा की मूर्ति मिली। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r1-magadha",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Why Magadha Became Number One",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Iron + Elephants",
+        "headline": "Why Magadha Became Number One",
+        "sub": "4 geographic advantages built an empire",
+        "narration": "मगध सोलह महाजनपदों में सबसे शक्तिशाली क्यों बना? आइए समझें।"
+      },
+      {
+        "kind": "points",
+        "badge": "Magadha",
+        "headline": "Magadha: मुख्य बिंदु",
+        "points": [
+          "Fertile Ganga plains gave high grain surplus",
+          "Iron mines in Jharkhand supplied weapons & tools",
+          "Elephants from forests & Ganga river transport"
+        ],
+        "narration": "उपजाऊ गंगा मैदान, झारखंड की लोहे की खदानें, जंगलों से हाथी और नदियों से आसान यातायात मगध की ताकत बने।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Iron + Elephants",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Iron mines in Jharkhand fuelled Magadha's military and farming.",
+        "narration": "मगध सोलह महाजनपदों में सबसे शक्तिशाली क्यों बना? आइए समझें। याद रखें, Present-day Jharkhand सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Where did Magadha get abundant iron ore from?",
+        "options": [
+          "Present-day Jharkhand",
+          "Rajasthan",
+          "Kerala"
+        ],
+        "answer": 0,
+        "explain": "Iron mines in Jharkhand fuelled Magadha's military and farming.",
+        "narration": "अब एक छोटा प्रश्न। उपजाऊ गंगा मैदान, झारखंड की लोहे की खदानें, जंगलों से हाथी और नदियों से आसान यातायात मगध की ताकत बने। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r2-mauryan-admin",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "5 Major Mauryan Political Centres",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Pataliputra",
+        "headline": "5 Major Mauryan Political Centres",
+        "sub": "Capital plus four provincial capitals",
+        "narration": "मौर्य साम्राज्य में पाँच प्रमुख राजनीतिक केंद्र थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Mauryan Admin",
+        "headline": "Mauryan Admin: मुख्य बिंदु",
+        "points": [
+          "Capital: Pataliputra (modern Patna)",
+          "Provincials: Taxila, Ujjayini, Tosali, Suvarnagiri",
+          "Megasthenes described a 6-subcommittee military board"
+        ],
+        "narration": "पाटलिपुत्र राजधानी थी, और तक्षशिला, उज्जयिनी, तोसली तथा सुवर्णगिरि प्रांतीय केंद्र थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Pataliputra",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Suvarnagiri literally means 'golden mountain' in Karnataka.",
+        "narration": "मौर्य साम्राज्य में पाँच प्रमुख राजनीतिक केंद्र थे। याद रखें, Suvarnagiri सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which provincial centre was famous for gold mines?",
+        "options": [
+          "Suvarnagiri",
+          "Tosali",
+          "Taxila"
+        ],
+        "answer": 0,
+        "explain": "Suvarnagiri literally means 'golden mountain' in Karnataka.",
+        "narration": "अब एक छोटा प्रश्न। पाटलिपुत्र राजधानी थी, और तक्षशिला, उज्जयिनी, तोसली तथा सुवर्णगिरि प्रांतीय केंद्र थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r3-dhamma",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Ashoka's Dhamma Mahamattas",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Kalinga 261 BCE",
+        "headline": "Ashoka's Dhamma Mahamattas",
+        "sub": "Conquest by morality, not just sword",
+        "narration": "कलिंग युद्ध के बाद अशोक ने धम्म का मार्ग चुना।"
+      },
+      {
+        "kind": "points",
+        "badge": "Dhamma",
+        "headline": "Dhamma: मुख्य बिंदु",
+        "points": [
+          "Respect for elders, generosity to Brahmanas & renouncers",
+          "Kindness to slaves & servants, religious tolerance",
+          "Dhamma Mahamattas appointed to spread the message"
+        ],
+        "narration": "बड़ों का सम्मान, दासों के प्रति दया और सभी धर्मों का आदर। इसके प्रचार के लिए धम्म महामात्र नियुक्त किए गए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Kalinga 261 BCE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Dhamma Mahamattas were special officers spreading moral harmony.",
+        "narration": "कलिंग युद्ध के बाद अशोक ने धम्म का मार्ग चुना। याद रखें, Dhamma Mahamattas सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which officers did Ashoka appoint to spread Dhamma?",
+        "options": [
+          "Dhamma Mahamattas",
+          "Gahapatis",
+          "Vellalar"
+        ],
+        "answer": 0,
+        "explain": "Dhamma Mahamattas were special officers spreading moral harmony.",
+        "narration": "अब एक छोटा प्रश्न। बड़ों का सम्मान, दासों के प्रति दया और सभी धर्मों का आदर। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r4-rural-society",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Gahapatis, Vellalar & Adimai",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Tamil Texts",
+        "headline": "Gahapatis, Vellalar & Adimai",
+        "sub": "Three rural classes in South India",
+        "narration": "संगम साहित्य में दक्षिण भारत के तीन ग्रामीण वर्गों का उल्लेख है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Rural Society",
+        "headline": "Rural Society: मुख्य बिंदु",
+        "points": [
+          "Vellalar were large landowners in Tamilakam",
+          "Uzhavar were ploughmen; Adimai were slaves",
+          "Gahapati meant head of a prosperous household in North"
+        ],
+        "narration": "वेल्लार बड़े ज़मींदार थे, उझावर हलवाहे और अडिमाई दास थे। उत्तर में संपन्न गृहस्वामी को गहपति कहते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Tamil Texts",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Sangam texts describe Vellalar, Uzhavar and Adimai (slaves).",
+        "narration": "संगम साहित्य में दक्षिण भारत के तीन ग्रामीण वर्गों का उल्लेख है। याद रखें, Slaves सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who were the 'Adimai' in early Tamil society?",
+        "options": [
+          "Slaves",
+          "Large landowners",
+          "Village priests"
+        ],
+        "answer": 0,
+        "explain": "Sangam texts describe Vellalar, Uzhavar and Adimai (slaves).",
+        "narration": "अब एक छोटा प्रश्न। वेल्लार बड़े ज़मींदार थे, उझावर हलवाहे और अडिमाई दास थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r5-land-grants",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Agrahara & Prabhavati Gupta",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Copper Plates",
+        "headline": "Agrahara & Prabhavati Gupta",
+        "sub": "Rare woman land donor of ancient India",
+        "narration": "प्राचीन भारत में भूमि दान ताम्रपत्रों पर दर्ज किए जाते थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Land Grants",
+        "headline": "Land Grants: मुख्य बिंदु",
+        "points": [
+          "Agrahara: tax-free land grant to Brahmanas",
+          "Prabhavati Gupta was daughter of Chandragupta II",
+          "Copper-plate inscriptions record grants & rights"
+        ],
+        "narration": "ब्राह्मणों को दिए कर-मुक्त दान को अग्रहार कहते थे। प्रभावती गुप्त ने नियमों से अलग जाकर स्वयं भूमि दान किया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Copper Plates",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Daughter of Chandragupta II, married into the Vakatakas.",
+        "narration": "प्राचीन भारत में भूमि दान ताम्रपत्रों पर दर्ज किए जाते थे। याद रखें, Gupta / Vakataka सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Prabhavati Gupta belonged to which ruling family?",
+        "options": [
+          "Gupta / Vakataka",
+          "Maurya",
+          "Kushana"
+        ],
+        "answer": 0,
+        "explain": "Daughter of Chandragupta II, married into the Vakatakas.",
+        "narration": "अब एक छोटा प्रश्न। ब्राह्मणों को दिए कर-मुक्त दान को अग्रहार कहते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r6-towns-craft",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Trade Routes, Shrenis & Cities",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Guilds (Shrenis)",
+        "headline": "Trade Routes, Shrenis & Cities",
+        "sub": "Craft guilds controlled trade & production",
+        "narration": "छठी शताब्दी ईसा पूर्व के बाद व्यापार और नगर तेज़ी से बढ़े।"
+      },
+      {
+        "kind": "points",
+        "badge": "Towns & Craft",
+        "headline": "Towns & Craft: मुख्य बिंदु",
+        "points": [
+          "Shrenis bought raw material, regulated & sold goods",
+          "Votive inscriptions at Sanchi name weavers & potters",
+          "Periplus of the Erythraean Sea lists Indian exports"
+        ],
+        "narration": "शिल्पकारों और व्यापारियों के संघ को श्रेणी कहते थे। वे कच्चा माल खरीदते और तैयार माल बेचते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Guilds (Shrenis)",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Shrenis regulated production and acted as early trade guilds.",
+        "narration": "छठी शताब्दी ईसा पूर्व के बाद व्यापार और नगर तेज़ी से बढ़े। याद रखें, Shrenis सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What were ancient craft and merchant guilds called?",
+        "options": [
+          "Shrenis",
+          "Samantas",
+          "Janapadas"
+        ],
+        "answer": 0,
+        "explain": "Shrenis regulated production and acted as early trade guilds.",
+        "narration": "अब एक छोटा प्रश्न। शिल्पकारों और व्यापारियों के संघ को श्रेणी कहते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r7-coins",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Punch-Marked to Gupta Gold Coins",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Numismatics",
+        "headline": "Punch-Marked to Gupta Gold Coins",
+        "sub": "Coins reveal kings, trade & economy",
+        "narration": "सिक्कों के अध्ययन को मुद्राशास्त्र कहते हैं।"
+      },
+      {
+        "kind": "points",
+        "badge": "Coins",
+        "headline": "Coins: मुख्य बिंदु",
+        "points": [
+          "Punch-marked silver/copper coins (c. 6th century BCE)",
+          "Indo-Greeks issued first coins with king portraits",
+          "Kushanas & Guptas issued purest gold coins"
+        ],
+        "narration": "सबसे पहले आहत सिक्के आए। इंडो-ग्रीक ने राजा के चित्र वाले सिक्के और गुप्त शासकों ने शानदार सोने के सिक्के चलाए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Numismatics",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Indo-Greeks introduced portrait coinage in India.",
+        "narration": "सिक्कों के अध्ययन को मुद्राशास्त्र कहते हैं। याद रखें, Indo-Greeks सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who issued the first coins with rulers' names and images?",
+        "options": [
+          "Indo-Greeks",
+          "Mauryas",
+          "Harappans"
+        ],
+        "answer": 0,
+        "explain": "Indo-Greeks introduced portrait coinage in India.",
+        "narration": "अब एक छोटा प्रश्न। सबसे पहले आहत सिक्के आए। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch2x-r8-limits",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 2: Kings, Farmers and Towns",
+    "title": "Limitations of Inscriptions",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 2 · History",
+        "big": "Epigraphy",
+        "headline": "Limitations of Inscriptions",
+        "sub": "What stone inscriptions cannot tell us",
+        "narration": "अभिलेख उपयोगी हैं, पर इनकी कुछ सीमाएँ भी होती हैं।"
+      },
+      {
+        "kind": "points",
+        "badge": "Limits",
+        "headline": "Limits: मुख्य बिंदु",
+        "points": [
+          "Letters can be faint, damaged or missing",
+          "Exact meaning of words is sometimes debated",
+          "Reflect elite views; daily life of peasants is absent"
+        ],
+        "narration": "अक्षर धुँधले या टूटे हो सकते हैं और इनमें आम किसानों या महिलाओं के रोज़मर्रा के विचार कम मिलते हैं।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Epigraphy",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Epigraphy is the study of inscriptions and ancient scripts.",
+        "narration": "अभिलेख उपयोगी हैं, पर इनकी कुछ सीमाएँ भी होती हैं। याद रखें, Epigraphy सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What is the study of inscriptions called?",
+        "options": [
+          "Epigraphy",
+          "Archaeology",
+          "Numismatics"
+        ],
+        "answer": 0,
+        "explain": "Epigraphy is the study of inscriptions and ancient scripts.",
+        "narration": "अब एक छोटा प्रश्न। अक्षर धुँधले या टूटे हो सकते हैं और इनमें आम किसानों या महिलाओं के रोज़मर्रा के विचार कम मिलते हैं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r1-critical-ed",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "V.S. Sukthankar & Mahabharata",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "47 Years",
+        "headline": "V.S. Sukthankar & Mahabharata",
+        "sub": "1919–1966 project compiled 13,000 pages",
+        "narration": "वी.एस. सुकथंकर ने महाभारत का समालोचनात्मक संस्करण तैयार किया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Critical Ed",
+        "headline": "Critical Ed: मुख्य बिंदु",
+        "points": [
+          "Team led by Sanskritist V.S. Sukthankar (1919)",
+          "Collected manuscripts from Kashmir to Kerala",
+          "Found both common core & regional variations"
+        ],
+        "narration": "सन् 1919 से शुरू होकर यह परियोजना 47 वर्षों तक चली। पूरे देश से पांडुलिपियाँ मिलाकर क्षेत्रीय अंतर भी दर्ज किए गए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "47 Years",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "V.S. Sukthankar headed the 47-year project at Pune.",
+        "narration": "वी.एस. सुकथंकर ने महाभारत का समालोचनात्मक संस्करण तैयार किया। याद रखें, V.S. Sukthankar सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who led the Critical Edition of the Mahabharata?",
+        "options": [
+          "V.S. Sukthankar",
+          "James Prinsep",
+          "B.B. Lal"
+        ],
+        "answer": 0,
+        "explain": "V.S. Sukthankar headed the 47-year project at Pune.",
+        "narration": "अब एक छोटा प्रश्न। सन् 1919 से शुरू होकर यह परियोजना 47 वर्षों तक चली। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r2-patriliny",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "Patriliny, Kula & Jnati",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "Succession",
+        "headline": "Patriliny, Kula & Jnati",
+        "sub": "Tracing descent from father to son",
+        "narration": "पितृवंश का अर्थ पिता से पुत्र को उत्तराधिकार मिलना था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Patriliny",
+        "headline": "Patriliny: मुख्य बिंदु",
+        "points": [
+          "Mahabharata battle fought over patrilineal claim",
+          "Exceptions existed: Prabhavati Gupta held power",
+          "Kula = family, Jnati = larger kin network"
+        ],
+        "narration": "महाभारत का युद्ध भी इसी अधिकार के लिए हुआ था। हालाँकि प्रभावती गुप्त जैसे अपवाद भी इतिहास में मिलते हैं।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Succession",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Patriliny traces lineage through the male line.",
+        "narration": "पितृवंश का अर्थ पिता से पुत्र को उत्तराधिकार मिलना था। याद रखें, Descent from father to son सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What does 'patriliny' mean?",
+        "options": [
+          "Descent from father to son",
+          "Descent from mother to daughter",
+          "Rule by priests"
+        ],
+        "answer": 0,
+        "explain": "Patriliny traces lineage through the male line.",
+        "narration": "अब एक छोटा प्रश्न। महाभारत का युद्ध भी इसी अधिकार के लिए हुआ था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r3-marriage",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "8 Forms of Marriage & Gotra",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "Exogamy",
+        "headline": "8 Forms of Marriage & Gotra",
+        "sub": "Dharmasutras listed rules for brides",
+        "narration": "धर्मसूत्रों में विवाह के आठ प्रकार और गोत्र नियम बताए गए थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Marriage",
+        "headline": "Marriage: मुख्य बिंदु",
+        "points": [
+          "Exogamy: marrying outside one's gotra/kin unit",
+          "Kanyadana was considered the highest religious duty",
+          "Satavahana queens often kept their father's gotra"
+        ],
+        "narration": "गोत्र से बाहर विवाह को बहिर्विवाह कहते थे। लेकिन सातवाहन रानियों ने विवाह के बाद भी पिता का गोत्र बनाए रखा।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Exogamy",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Exogamy bans marriage inside the same gotra or kin unit.",
+        "narration": "धर्मसूत्रों में विवाह के आठ प्रकार और गोत्र नियम बताए गए थे। याद रखें, Exogamy सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Marrying outside one's kin group is known as:",
+        "options": [
+          "Exogamy",
+          "Endogamy",
+          "Polygyny"
+        ],
+        "answer": 0,
+        "explain": "Exogamy bans marriage inside the same gotra or kin unit.",
+        "narration": "अब एक छोटा प्रश्न। गोत्र से बाहर विवाह को बहिर्विवाह कहते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r4-stridhana",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "Women's Access to Property",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "Stridhana",
+        "headline": "Women's Access to Property",
+        "sub": "Manusmriti restricted family estate share",
+        "narration": "मनुस्मृति के अनुसार पिता की संपत्ति पुत्रों में बाँटी जाती थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Stridhana",
+        "headline": "Stridhana: मुख्य बिंदु",
+        "points": [
+          "Men got parental estate (eldest got special share)",
+          "Women could keep gifts received at marriage (Stridhana)",
+          "Stridhana passed to children, not claimed by husband"
+        ],
+        "narration": "स्त्रियों को केवल विवाह में मिले उपहार, यानी स्त्रीधन पर अधिकार था। इसे पति बिना अनुमति खर्च नहीं कर सकता था।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Stridhana",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Manusmriti permitted women to hold Stridhana.",
+        "narration": "मनुस्मृति के अनुसार पिता की संपत्ति पुत्रों में बाँटी जाती थी। याद रखें, Stridhana सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Gifts received by a bride at marriage were called:",
+        "options": [
+          "Stridhana",
+          "Agrahara",
+          "Shreni"
+        ],
+        "answer": 0,
+        "explain": "Manusmriti permitted women to hold Stridhana.",
+        "narration": "अब एक छोटा प्रश्न। स्त्रियों को केवल विवाह में मिले उपहार, यानी स्त्रीधन पर अधिकार था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r5-non-kshatriya",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "Kings Who Weren't Kshatriyas",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "Shakas & Guptas",
+        "headline": "Kings Who Weren't Kshatriyas",
+        "sub": "Reality broke textbook Varna rules",
+        "narration": "धर्मशास्त्रों के अनुसार केवल क्षत्रिय राजा हो सकते थे, पर वास्तविकता अलग थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Non-Kshatriya",
+        "headline": "Non-Kshatriya: मुख्य बिंदु",
+        "points": [
+          "Shakas were called Mlechchhas (outsiders) yet ruled",
+          "Rudradaman rebuilt Sudarshana Lake (Girnar)",
+          "Satavahanas claimed to be unique Brahmanas"
+        ],
+        "narration": "शक शासकों को म्लेच्छ कहा गया, फिर भी रुद्रदामन ने संस्कृत अभिलेख खुदवाया और सुदर्शन झील की मरम्मत कराई।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Shakas & Guptas",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Rudradaman recorded the lake repair in Sanskrit.",
+        "narration": "धर्मशास्त्रों के अनुसार केवल क्षत्रिय राजा हो सकते थे, पर वास्तविकता अलग थी। याद रखें, Rudradaman सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which Shaka ruler repaired the Sudarshana Lake?",
+        "options": [
+          "Rudradaman",
+          "Ashoka",
+          "Kanishka"
+        ],
+        "answer": 0,
+        "explain": "Rudradaman recorded the lake repair in Sanskrit.",
+        "narration": "अब एक छोटा प्रश्न। शक शासकों को म्लेच्छ कहा गया, फिर भी रुद्रदामन ने संस्कृत अभिलेख खुदवाया और सुदर्शन झील की मरम्मत कराई। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r6-untouchables",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "Chandalas & Social Exclusion",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "Fa-Xian",
+        "headline": "Chandalas & Social Exclusion",
+        "sub": "Chinese pilgrim noted their harsh life",
+        "narration": "चांडालों को सामाजिक व्यवस्था से बाहर रखा जाता था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Untouchables",
+        "headline": "Untouchables: मुख्य बिंदु",
+        "points": [
+          "Assigned 'polluting' tasks: handling corpses & dead animals",
+          "Manusmriti forced them to live outside villages",
+          "Fa-Xian wrote they struck clappers entering towns"
+        ],
+        "narration": "चीनी यात्री फा-हियान ने लिखा कि नगर में प्रवेश करते समय उन्हें आवाज़ करनी पड़ती थी ताकि लोग उनसे बच सकें।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Fa-Xian",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Fa-Xian visited India in the 5th century CE.",
+        "narration": "चांडालों को सामाजिक व्यवस्था से बाहर रखा जाता था। याद रखें, Fa-Xian सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which pilgrim wrote that Chandalas struck clappers?",
+        "options": [
+          "Fa-Xian",
+          "Al-Biruni",
+          "Ibn Battuta"
+        ],
+        "answer": 0,
+        "explain": "Fa-Xian visited India in the 5th century CE.",
+        "narration": "अब एक छोटा प्रश्न। चीनी यात्री फा-हियान ने लिखा कि नगर में प्रवेश करते समय उन्हें आवाज़ करनी पड़ती थी ताकि लोग उनसे बच सकें। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r7-texts",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "How Historians Read the Mahabharata",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "Dynamic Text",
+        "headline": "How Historians Read the Mahabharata",
+        "sub": "Language, content, authors & dates",
+        "narration": "इतिहासकार महाभारत को भाषा, विषय-वस्तु और समय के आधार पर परखते हैं।"
+      },
+      {
+        "kind": "points",
+        "badge": "Texts",
+        "headline": "Texts: मुख्य बिंदु",
+        "points": [
+          "Look at language: simpler Sanskrit than Vedas",
+          "Separate narrative (story) from didactic (teachings)",
+          "B.B. Lal excavated Hastinapura (1951–52)"
+        ],
+        "narration": "इसमें आख्यान यानी कहानी और उपदेशात्मक भाग दोनों हैं। सन् 1951-52 में बी.बी. लाल ने हस्तिनापुर की खुदाई की।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Dynamic Text",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "B.B. Lal's excavation linked archaeology to the epic.",
+        "narration": "इतिहासकार महाभारत को भाषा, विषय-वस्तु और समय के आधार पर परखते हैं। याद रखें, B.B. Lal सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who excavated Hastinapura in 1951–52?",
+        "options": [
+          "B.B. Lal",
+          "John Marshall",
+          "R.D. Banerji"
+        ],
+        "answer": 0,
+        "explain": "B.B. Lal's excavation linked archaeology to the epic.",
+        "narration": "अब एक छोटा प्रश्न। इसमें आख्यान यानी कहानी और उपदेशात्मक भाग दोनों हैं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch3x-r8-polyandry",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 3: Kinship, Caste and Class",
+    "title": "Draupadi & Historian Debates",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 3 · History",
+        "big": "5 Pandavas",
+        "headline": "Draupadi & Historian Debates",
+        "sub": "Why the epic includes polyandry",
+        "narration": "द्रौपदी का पाँच पांडवों से विवाह बहुपति प्रथा का उदाहरण है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Polyandry",
+        "headline": "Polyandry: मुख्य बिंदु",
+        "points": [
+          "Multiple explanations: crisis, war shortage of women, or norm",
+          "Shows regional diversity across the Himalayan belt",
+          "Proves epics grew by absorbing varied traditions"
+        ],
+        "narration": "इतिहासकार मानते हैं कि महाभारत में कई क्षेत्रीय परंपराएँ शामिल हुईं, इसलिए इसमें समाज की विविधता दिखती है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "5 Pandavas",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Polyandry is a woman having more than one husband.",
+        "narration": "द्रौपदी का पाँच पांडवों से विवाह बहुपति प्रथा का उदाहरण है। याद रखें, Polyandry सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Draupadi's marriage to five brothers is an example of:",
+        "options": [
+          "Polyandry",
+          "Polygyny",
+          "Endogamy"
+        ],
+        "answer": 0,
+        "explain": "Polyandry is a woman having more than one husband.",
+        "narration": "अब एक छोटा प्रश्न। इतिहासकार मानते हैं कि महाभारत में कई क्षेत्रीय परंपराएँ शामिल हुईं, इसलिए इसमें समाज की विविधता दिखती है। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r1-begums",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "How Sanchi Survived Destruction",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "Bhopal Begums",
+        "headline": "How Sanchi Survived Destruction",
+        "sub": "Shahjehan & Sultan Jehan saved the stupa",
+        "narration": "साँची का स्तूप इसलिए बचा क्योंकि भोपाल की बेगमों ने इसकी रक्षा की।"
+      },
+      {
+        "kind": "points",
+        "badge": "Begums",
+        "headline": "Begums: मुख्य बिंदु",
+        "points": [
+          "French & British wanted to ship Sanchi gateways to Europe",
+          "Begums of Bhopal gave money & plaster-cast copies",
+          "Dedicated museum built at Sanchi by Sultan Jehan Begum"
+        ],
+        "narration": "शाहजहाँ बेगम और सुल्तान जहाँ बेगम ने तोरण द्वार बाहर जाने से रोके और वहाँ एक संग्रहालय बनवाया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Bhopal Begums",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Shahjehan Begum & Sultan Jehan Begum saved Sanchi.",
+        "narration": "साँची का स्तूप इसलिए बचा क्योंकि भोपाल की बेगमों ने इसकी रक्षा की। याद रखें, Begums of Bhopal सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who funded the preservation & museum at Sanchi?",
+        "options": [
+          "Begums of Bhopal",
+          "East India Company",
+          "French archaeologists"
+        ],
+        "answer": 0,
+        "explain": "Shahjehan Begum & Sultan Jehan Begum saved Sanchi.",
+        "narration": "अब एक छोटा प्रश्न। शाहजहाँ बेगम और सुल्तान जहाँ बेगम ने तोरण द्वार बाहर जाने से रोके और वहाँ एक संग्रहालय बनवाया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r2-sacrifices",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Vedic Sacrifices & Upanishads",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "6th Cent BCE",
+        "headline": "Vedic Sacrifices & Upanishads",
+        "sub": "Period of big philosophical debates",
+        "narration": "ईसा पूर्व छठी शताब्दी में अनेक नए दार्शनिक विचारों का उदय हुआ।"
+      },
+      {
+        "kind": "points",
+        "badge": "Sacrifices",
+        "headline": "Sacrifices: मुख्य बिंदु",
+        "points": [
+          "Rigveda hymns addressed Agni, Indra & Soma",
+          "Rajasuya & Ashvamedha were grand royal sacrifices",
+          "Upanishads questioned meaning of life & rebirth"
+        ],
+        "narration": "ऋग्वेद में अग्नि, इंद्र और सोम की स्तुति है। उपनिषदों ने जीवन के अर्थ और पुनर्जन्म पर गहरे प्रश्न उठाए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "6th Cent BCE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Rigveda (c. 1500–1000 BCE) formed early Vedic ritual.",
+        "narration": "ईसा पूर्व छठी शताब्दी में अनेक नए दार्शनिक विचारों का उदय हुआ। याद रखें, Rigveda सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which text contains hymns to Agni, Indra and Soma?",
+        "options": [
+          "Rigveda",
+          "Tripitaka",
+          "Tattvartha Sutra"
+        ],
+        "answer": 0,
+        "explain": "Rigveda (c. 1500–1000 BCE) formed early Vedic ritual.",
+        "narration": "अब एक छोटा प्रश्न। ऋग्वेद में अग्नि, इंद्र और सोम की स्तुति है। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r3-jainism",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "24 Tirthankaras & Ahimsa",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "Mahavira",
+        "headline": "24 Tirthankaras & Ahimsa",
+        "sub": "Every object in the world has a soul",
+        "narration": "जैन धर्म में अहिंसा सबसे बड़ा सिद्धांत है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Jainism",
+        "headline": "Jainism: मुख्य बिंदु",
+        "points": [
+          "Mahavira was the 24th Tirthankara",
+          "5 vows: Ahimsa, no stealing, no lying, celibacy, no property",
+          "Ahimsa (non-injury) is the central Jain principle"
+        ],
+        "narration": "महावीर चौबीसवें तीर्थंकर थे। जैन मान्यता के अनुसार पेड़, पत्थर और जल सहित संपूर्ण विश्व प्राणवान है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Mahavira",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Mahavira spread core Jain teachings in 6th century BCE.",
+        "narration": "जैन धर्म में अहिंसा सबसे बड़ा सिद्धांत है। याद रखें, Vardhamana Mahavira सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who was the 24th Tirthankara of Jainism?",
+        "options": [
+          "Vardhamana Mahavira",
+          "Rishabhanatha",
+          "Parshvanatha"
+        ],
+        "answer": 0,
+        "explain": "Mahavira spread core Jain teachings in 6th century BCE.",
+        "narration": "अब एक छोटा प्रश्न। महावीर चौबीसवें तीर्थंकर थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r4-buddha",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Siddhartha's Four Noble Truths",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "Middle Path",
+        "headline": "Siddhartha's Four Noble Truths",
+        "sub": "Balance between luxury and extreme penance",
+        "narration": "गौतम बुद्ध ने मध्यम मार्ग और चार आर्य सत्यों की शिक्षा दी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Buddha",
+        "headline": "Buddha: मुख्य बिंदु",
+        "points": [
+          "World is transient (anicca) and full of sorrow (dukkha)",
+          "Desire (tanha) causes suffering; end it for Nibbana",
+          "Sangha allowed men & later women (Bhikkhunis)"
+        ],
+        "narration": "संसार क्षणभंगुर और दुखों से भरा है। तृष्णा के त्याग से निर्वाण मिलता है। महापजापति गोतमी पहली भिक्खुनी बनीं।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Middle Path",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Buddha's foster mother Mahapajapati Gotami joined first.",
+        "narration": "गौतम बुद्ध ने मध्यम मार्ग और चार आर्य सत्यों की शिक्षा दी। याद रखें, Mahapajapati Gotami सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What was the first woman ordained as a Bhikkhuni?",
+        "options": [
+          "Mahapajapati Gotami",
+          "Sanghamitta",
+          "Gargi"
+        ],
+        "answer": 0,
+        "explain": "Buddha's foster mother Mahapajapati Gotami joined first.",
+        "narration": "अब एक छोटा प्रश्न। संसार क्षणभंगुर और दुखों से भरा है। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r5-stupa-parts",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Anatomy of a Buddhist Stupa",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "Anda & Harmika",
+        "headline": "Anatomy of a Buddhist Stupa",
+        "sub": "Sacred mound holding Buddha's relics",
+        "narration": "साँची स्तूप की संरचना का हर हिस्सा खास अर्थ रखता है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Stupa Parts",
+        "headline": "Stupa Parts: मुख्य बिंदु",
+        "points": [
+          "Anda: semicircular dome above relic chamber",
+          "Harmika: balcony-like abode of the gods",
+          "Yashti (mast) topped by Chhatri (umbrella)"
+        ],
+        "narration": "अर्धगोलाकार अंड के ऊपर हर्मिका होती है, जो देवताओं का घर मानी जाती है। उस पर यष्टि और छतरी लगी होती है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Anda & Harmika",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Harmika represents the sacred abode of the gods.",
+        "narration": "साँची स्तूप की संरचना का हर हिस्सा खास अर्थ रखता है। याद रखें, Harmika सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which balcony structure sits atop the Stupa's dome?",
+        "options": [
+          "Harmika",
+          "Torana",
+          "Garbhagriha"
+        ],
+        "answer": 0,
+        "explain": "Harmika represents the sacred abode of the gods.",
+        "narration": "अब एक छोटा प्रश्न। अर्धगोलाकार अंड के ऊपर हर्मिका होती है, जो देवताओं का घर मानी जाती है। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r6-symbols",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Early Buddhist Sculpture Symbols",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "No Statue?",
+        "headline": "Early Buddhist Sculpture Symbols",
+        "sub": "Early artists showed Buddha via symbols",
+        "narration": "प्रारंभिक मूर्तिकला में बुद्ध को मानव रूप में नहीं दिखाया जाता था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Symbols",
+        "headline": "Symbols: मुख्य बिंदु",
+        "points": [
+          "Empty seat = Buddha's meditation",
+          "Stupa = Mahaparinibbana (passing away)",
+          "Wheel (Chakra) = first sermon at Sarnath"
+        ],
+        "narration": "खाली आसन ध्यान का, स्तूप महापरिनिर्वाण का और चक्र सारनाथ में पहले उपदेश का प्रतीक था।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "No Statue?",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "The Dharma Chakra stands for the first sermon at Sarnath.",
+        "narration": "प्रारंभिक मूर्तिकला में बुद्ध को मानव रूप में नहीं दिखाया जाता था। याद रखें, First sermon at Sarnath सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "In early art, what does the 'wheel' symbol represent?",
+        "options": [
+          "First sermon at Sarnath",
+          "Great departure",
+          "Birth"
+        ],
+        "answer": 0,
+        "explain": "The Dharma Chakra stands for the first sermon at Sarnath.",
+        "narration": "अब एक छोटा प्रश्न। खाली आसन ध्यान का, स्तूप महापरिनिर्वाण का और चक्र सारनाथ में पहले उपदेश का प्रतीक था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r7-amaravati",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Why Amaravati Was Lost",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "1796–1850s",
+        "headline": "Why Amaravati Was Lost",
+        "sub": "Contrast between Sanchi & Amaravati",
+        "narration": "साँची सुरक्षित रहा लेकिन अमरावती का स्तूप समय के साथ बिखर गया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Amaravati",
+        "headline": "Amaravati: मुख्य बिंदु",
+        "points": [
+          "Amaravati slabs were carried off to London & Madras",
+          "Walter Elliot collected sculptures in 1854",
+          "H.H. Cole opposed looting & pushed in-situ preservation"
+        ],
+        "narration": "उसके पत्थर लंदन और मद्रास ले जाए गए। एच.एच. कोल ने कहा था कि कलाकृतियाँ अपने मूल स्थान पर ही रहनी चाहिए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1796–1850s",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "H.H. Cole argued originals belonged on-site, not in museums.",
+        "narration": "साँची सुरक्षित रहा लेकिन अमरावती का स्तूप समय के साथ बिखर गया। याद रखें, H.H. Cole सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who championed preserving monuments in their original place?",
+        "options": [
+          "H.H. Cole",
+          "Colin Mackenzie",
+          "James Fergusson"
+        ],
+        "answer": 0,
+        "explain": "H.H. Cole argued originals belonged on-site, not in museums.",
+        "narration": "अब एक छोटा प्रश्न। उसके पत्थर लंदन और मद्रास ले जाए गए। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch4x-r8-puranas",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 4: Thinkers, Beliefs and Buildings",
+    "title": "Temples, Garbhagriha & Kailashnatha",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 4 · History",
+        "big": "8th Cent CE",
+        "headline": "Temples, Garbhagriha & Kailashnatha",
+        "sub": "Rock-cut marvels & Vishnu avatars",
+        "narration": "पौराणिक हिंदू धर्म के साथ विष्णु, शिव और देवी के मंदिर बने।"
+      },
+      {
+        "kind": "points",
+        "badge": "Puranas",
+        "headline": "Puranas: मुख्य बिंदु",
+        "points": [
+          "Puranas promoted bhakti for Vishnu (10 avatars) & Shiva",
+          "Garbhagriha: small room housing main deity image",
+          "Kailashnatha Temple (Ellora) carved from ONE rock"
+        ],
+        "narration": "गर्भगृह में मुख्य मूर्ति रखी जाती थी। एलोरा का कैलाशनाथ मंदिर एक पूरी चट्टान को काटकर बनाया गया अजूबा है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "8th Cent CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Carved entirely out of a single cliff at Ellora.",
+        "narration": "पौराणिक हिंदू धर्म के साथ विष्णु, शिव और देवी के मंदिर बने। याद रखें, Ellora सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Where is the rock-cut Kailashnatha Temple located?",
+        "options": [
+          "Ellora",
+          "Ajanta",
+          "Sanchi"
+        ],
+        "answer": 0,
+        "explain": "Carved entirely out of a single cliff at Ellora.",
+        "narration": "अब एक छोटा प्रश्न। गर्भगृह में मुख्य मूर्ति रखी जाती थी। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r1-kitab-ul-hind",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Al-Biruni's 80 Chapters & Style",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "Arabic",
+        "headline": "Al-Biruni's 80 Chapters & Style",
+        "sub": "Systematic, mathematical book on India",
+        "narration": "अल-बिरूनी की किताब-उल-हिंद अरबी भाषा में अस्सी अध्यायों की पुस्तक है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Kitab-ul-Hind",
+        "headline": "Kitab-ul-Hind: मुख्य बिंदु",
+        "points": [
+          "Born in Khwarizm (Uzbekistan), reached Ghazni in 1017",
+          "Each chapter starts with a question, then Sanskrit view",
+          "Compared Indian society with Persian & Greek ideas"
+        ],
+        "narration": "हर अध्याय एक प्रश्न से शुरू होता था और फिर संस्कृत परंपरा व अन्य संस्कृतियों से तुलना की जाती थी।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Arabic",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Kitab-ul-Hind contains 80 chapters written in Arabic.",
+        "narration": "अल-बिरूनी की किताब-उल-हिंद अरबी भाषा में अस्सी अध्यायों की पुस्तक है। याद रखें, Arabic सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "In which language did Al-Biruni write Kitab-ul-Hind?",
+        "options": [
+          "Arabic",
+          "Persian",
+          "Sanskrit"
+        ],
+        "answer": 0,
+        "explain": "Kitab-ul-Hind contains 80 chapters written in Arabic.",
+        "narration": "अब एक छोटा प्रश्न। हर अध्याय एक प्रश्न से शुरू होता था और फिर संस्कृत परंपरा व अन्य संस्कृतियों से तुलना की जाती थी। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r2-3-barriers",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Al-Biruni's 3 Barriers to Understanding",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "Language Barrier",
+        "headline": "Al-Biruni's 3 Barriers to Understanding",
+        "sub": "Why outsiders misread India",
+        "narration": "अल-बिरूनी ने भारत को समझने में तीन बड़ी बाधाएँ बताईं।"
+      },
+      {
+        "kind": "points",
+        "badge": "3 Barriers",
+        "headline": "3 Barriers: मुख्य बिंदु",
+        "points": [
+          "Barrier 1: Difficult Sanskrit language & idioms",
+          "Barrier 2: Deep religious differences & beliefs",
+          "Barrier 3: Insularity (locals avoided sharing views)"
+        ],
+        "narration": "पहली संस्कृत भाषा की जटिलता, दूसरी धार्मिक विश्वासों में अंतर, और तीसरी स्थानीय समाज की अभिमानपूर्ण एकांतता।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Language Barrier",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Language, religion, and insularity were his three barriers.",
+        "narration": "अल-बिरूनी ने भारत को समझने में तीन बड़ी बाधाएँ बताईं। याद रखें, Three सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "How many barriers did Al-Biruni list for understanding India?",
+        "options": [
+          "Three",
+          "Five",
+          "Two"
+        ],
+        "answer": 0,
+        "explain": "Language, religion, and insularity were his three barriers.",
+        "narration": "अब एक छोटा प्रश्न। पहली संस्कृत भाषा की जटिलता, दूसरी धार्मिक विश्वासों में अंतर, और तीसरी स्थानीय समाज की अभिमानपूर्ण एकांतता। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r3-caste-view",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Al-Biruni on Varna & Pollution",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "Not Unique",
+        "headline": "Al-Biruni on Varna & Pollution",
+        "sub": "He rejected natural 'pollution'",
+        "narration": "अल-बिरूनी ने जाति व्यवस्था को समझने के लिए प्राचीन फारस से तुलना की।"
+      },
+      {
+        "kind": "points",
+        "badge": "Caste View",
+        "headline": "Caste View: मुख्य बिंदु",
+        "points": [
+          "Compared 4 Indian varnas with 4 ancient Persian classes",
+          "Argued social hierarchy existed everywhere in the world",
+          "Called the concept of 'pollution' contrary to nature"
+        ],
+        "narration": "उसने माना कि वर्गभेद हर समाज में था, लेकिन अपवित्रता की धारणा को उसने प्रकृति के नियमों के विरुद्ध बताया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Not Unique",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "He noted four similar social ranks in ancient Persia.",
+        "narration": "अल-बिरूनी ने जाति व्यवस्था को समझने के लिए प्राचीन फारस से तुलना की। याद रखें, Persia सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "With which ancient society did Al-Biruni compare varnas?",
+        "options": [
+          "Persia",
+          "Egypt",
+          "China"
+        ],
+        "answer": 0,
+        "explain": "He noted four similar social ranks in ancient Persia.",
+        "narration": "अब एक छोटा प्रश्न। उसने माना कि वर्गभेद हर समाज में था, लेकिन अपवित्रता की धारणा को उसने प्रकृति के नियमों के विरुद्ध बताया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r4-rihla",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Ibn Battuta's Adventures in India",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "1333 CE",
+        "headline": "Ibn Battuta's Adventures in India",
+        "sub": "Moroccan globe-trotter under Tughlaq",
+        "narration": "मोरक्को से आए इब्न बतूता को मुहम्मद बिन तुगलक ने दिल्ली का काजी बनाया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Rihla",
+        "headline": "Rihla: मुख्य बिंदु",
+        "points": [
+          "Reached Sind in 1333; appointed Qazi of Delhi",
+          "Wrote Rihla in Arabic, full of vivid urban stories",
+          "Amazed by coconut (looks like head) & paan leaf"
+        ],
+        "narration": "उसकी यात्रा पुस्तक रिहला में नारियल और पान के रोचक विवरण हैं जिन्हें उसने दुनिया के लिए अनोखा बताया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1333 CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Sultan Muhammad bin Tughlaq honoured his scholarship.",
+        "narration": "मोरक्को से आए इब्न बतूता को मुहम्मद बिन तुगलक ने दिल्ली का काजी बनाया। याद रखें, Muhammad bin Tughlaq सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who appointed Ibn Battuta as the Qazi of Delhi?",
+        "options": [
+          "Muhammad bin Tughlaq",
+          "Akbar",
+          "Alauddin Khalji"
+        ],
+        "answer": 0,
+        "explain": "Sultan Muhammad bin Tughlaq honoured his scholarship.",
+        "narration": "अब एक छोटा प्रश्न। उसकी यात्रा पुस्तक रिहला में नारियल और पान के रोचक विवरण हैं जिन्हें उसने दुनिया के लिए अनोखा बताया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r5-postal-system",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Ibn Battuta on Cities & Dak",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "Uluq & Dawa",
+        "headline": "Ibn Battuta on Cities & Dak",
+        "sub": "Superfast 5-day courier to Delhi",
+        "narration": "इब्न बतूता भारत की डाक व्यवस्था की रफ्तार देखकर हैरान रह गया था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Postal System",
+        "headline": "Postal System: मुख्य बिंदु",
+        "points": [
+          "Uluq: horse-post stationed every 4 miles",
+          "Dawa: foot-post with 3 stations per mile (bells!)",
+          "From Sind to Delhi in 5 days instead of 50"
+        ],
+        "narration": "उलुक घोड़े की डाक थी और दावा पैदल डाक, जिसमें हर मील पर तीन पड़ाव थे। इससे संदेश पाँच दिन में दिल्ली पहुँचते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Uluq & Dawa",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Dawa was faster than the horse-post Uluq.",
+        "narration": "इब्न बतूता भारत की डाक व्यवस्था की रफ्तार देखकर हैरान रह गया था। याद रखें, Dawa सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which Indian postal system used foot-runners with bells?",
+        "options": [
+          "Dawa",
+          "Uluq",
+          "Mansab"
+        ],
+        "answer": 0,
+        "explain": "Dawa was faster than the horse-post Uluq.",
+        "narration": "अब एक छोटा प्रश्न। उलुक घोड़े की डाक थी और दावा पैदल डाक, जिसमें हर मील पर तीन पड़ाव थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r6-bernier",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Bernier's Crown Ownership Myth",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "Europe First",
+        "headline": "Bernier's Crown Ownership Myth",
+        "sub": "French doctor compared India unfavourably",
+        "narration": "फ्रांसीसी डॉक्टर बर्नियर ने मुगल भारत की तुलना यूरोप से की।"
+      },
+      {
+        "kind": "points",
+        "badge": "Bernier",
+        "headline": "Bernier: मुख्य बिंदु",
+        "points": [
+          "Physician to Prince Dara Shukoh (1656–1668)",
+          "Claimed Mughal Emperor owned ALL land (no private property)",
+          "Said this ruined peasants & blocked a 'middle class'"
+        ],
+        "narration": "उसने दावा किया कि सारी भूमि का मालिक सम्राट है और निजी संपत्ति नहीं है, हालाँकि आधुनिक इतिहासकार इसे गलत मानते हैं।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Europe First",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Bernier served Dara Shukoh and travelled for 12 years.",
+        "narration": "फ्रांसीसी डॉक्टर बर्नियर ने मुगल भारत की तुलना यूरोप से की। याद रखें, Prince Dara Shukoh सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Whose physician was François Bernier in Mughal India?",
+        "options": [
+          "Prince Dara Shukoh",
+          "Jahangir",
+          "Shah Alam II"
+        ],
+        "answer": 0,
+        "explain": "Bernier served Dara Shukoh and travelled for 12 years.",
+        "narration": "अब एक छोटा प्रश्न। उसने दावा किया कि सारी भूमि का मालिक सम्राट है और निजी संपत्ति नहीं है, हालाँकि आधुनिक इतिहासकार इसे गलत मानते हैं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r7-women",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Travellers on Sati, Slaves & Labour",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "Beyond Elite",
+        "headline": "Travellers on Sati, Slaves & Labour",
+        "sub": "Women drove agriculture & craft trade",
+        "narration": "विदेशी यात्रियों ने भारतीय महिलाओं के जीवन पर भी लिखा।"
+      },
+      {
+        "kind": "points",
+        "badge": "Women",
+        "headline": "Women: मुख्य बिंदु",
+        "points": [
+          "Bernier wrote a grim account of a 12-year-old widow (sati)",
+          "Ibn Battuta noted women slaves used for spying & music",
+          "Women worked actively in markets & agricultural fields"
+        ],
+        "narration": "बर्नियर ने सती प्रथा का दुखद वर्णन किया, जबकि इब्न बतूता ने बताया कि महिला दासों का उपयोग संगीत और निगरानी में भी होता था।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Beyond Elite",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Female slaves served courts, music, and intelligence.",
+        "narration": "विदेशी यात्रियों ने भारतीय महिलाओं के जीवन पर भी लिखा। याद रखें, Watching nobles & music सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What did Ibn Battuta note slaves were sometimes used for?",
+        "options": [
+          "Watching nobles & music",
+          "Leading armies",
+          "Writing edicts"
+        ],
+        "answer": 0,
+        "explain": "Female slaves served courts, music, and intelligence.",
+        "narration": "अब एक छोटा प्रश्न। बर्नियर ने सती प्रथा का दुखद वर्णन किया, जबकि इब्न बतूता ने बताया कि महिला दासों का उपयोग संगीत और निगरानी में भी होता था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch5x-r8-orient",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 5: Through the Eyes of Travellers",
+    "title": "Oriental Despotism & Marx",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 5 · History",
+        "big": "Montesquieu",
+        "headline": "Oriental Despotism & Marx",
+        "sub": "How Bernier shaped European views",
+        "narration": "बर्नियर के विचारों ने यूरोप में भारत की छवि को लंबे समय तक प्रभावित किया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Orient",
+        "headline": "Orient: मुख्य बिंदु",
+        "points": [
+          "Montesquieu used Bernier to argue Asian kings were despots",
+          "Karl Marx built 'Asiatic Mode of Production' theory",
+          "Mughal records actually show rich peasants & village guilds"
+        ],
+        "narration": "मांटेस्क्यू ने निरंकुश राजतंत्र और कार्ल मार्क्स ने एशियाई उत्पादन प्रणाली का सिद्धांत इन्हीं वर्णनों पर आधारित किया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Montesquieu",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Montesquieu cited Bernier's claims about Asian monarchs.",
+        "narration": "बर्नियर के विचारों ने यूरोप में भारत की छवि को लंबे समय तक प्रभावित किया। याद रखें, Montesquieu सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which French thinker built 'Oriental despotism' from Bernier?",
+        "options": [
+          "Montesquieu",
+          "Rousseau",
+          "Voltaire"
+        ],
+        "answer": 0,
+        "explain": "Montesquieu cited Bernier's claims about Asian monarchs.",
+        "narration": "अब एक छोटा प्रश्न। मांटेस्क्यू ने निरंकुश राजतंत्र और कार्ल मार्क्स ने एशियाई उत्पादन प्रणाली का सिद्धांत इन्हीं वर्णनों पर आधारित किया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r1-great-little",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Integration of Cults & Goddesses",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "Jagannatha",
+        "headline": "Integration of Cults & Goddesses",
+        "sub": "Local tribal deity became Vishnu form",
+        "narration": "भक्ति युग में अनेक स्थानीय परंपराएँ मुख्य धारा से जुड़ गईं।"
+      },
+      {
+        "kind": "points",
+        "badge": "Great & Little",
+        "headline": "Great & Little: मुख्य बिंदु",
+        "points": [
+          "Jagannatha at Puri originally a local wooden deity",
+          "Tantric practices welcomed women & lower castes",
+          "Puranas blended local myths with Vedic gods"
+        ],
+        "narration": "पुरी के जगन्नाथ को विष्णु का रूप माना गया। तांत्रिक उपासना में स्त्रियों और निचली जातियों को भी स्थान मिला।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Jagannatha",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "A classic example of integrating local and Puranic cults.",
+        "narration": "भक्ति युग में अनेक स्थानीय परंपराएँ मुख्य धारा से जुड़ गईं। याद रखें, Vishnu सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Jagannatha at Puri is identified with which deity?",
+        "options": [
+          "Vishnu",
+          "Shiva",
+          "Indra"
+        ],
+        "answer": 0,
+        "explain": "A classic example of integrating local and Puranic cults.",
+        "narration": "अब एक छोटा प्रश्न। पुरी के जगन्नाथ को विष्णु का रूप माना गया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r2-alvars",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Alvars, Nayanars & Nalayira",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "Tamil Bhakti",
+        "headline": "Alvars, Nayanars & Nalayira",
+        "sub": "Devotion to Vishnu & Shiva (6th–9th c.)",
+        "narration": "तमिलनाडु में अलवार और नयनार संतों ने भक्ति आंदोलन को आगे बढ़ाया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Alvars",
+        "headline": "Alvars: मुख्य बिंदु",
+        "points": [
+          "Alvars worshipped Vishnu; Nayanars worshipped Shiva",
+          "Nalayira Divyaprabandham called the Tamil Veda",
+          "Andal (Vishnu) & Karaikkal Ammaiyar (Shiva) were women saints"
+        ],
+        "narration": "अलवारों के ग्रंथ नलयिर दिव्यप्रबंधम को तमिल वेद कहते हैं। अंडाल और कराईक्काल अम्मैयार प्रसिद्ध महिला संत थीं।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Tamil Bhakti",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Contains 4,000 hymns composed by the 12 Alvars.",
+        "narration": "तमिलनाडु में अलवार और नयनार संतों ने भक्ति आंदोलन को आगे बढ़ाया। याद रखें, Nalayira Divyaprabandham सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which Alvar anthology is called the 'Tamil Veda'?",
+        "options": [
+          "Nalayira Divyaprabandham",
+          "Tevaram",
+          "Bijak"
+        ],
+        "answer": 0,
+        "explain": "Contains 4,000 hymns composed by the 12 Alvars.",
+        "narration": "अब एक छोटा प्रश्न। अलवारों के ग्रंथ नलयिर दिव्यप्रबंधम को तमिल वेद कहते हैं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r3-virashaivas",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Basavanna & Lingayat Movement",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "12th Cent",
+        "headline": "Basavanna & Lingayat Movement",
+        "sub": "Karnataka movement challenged caste",
+        "narration": "बारहवीं सदी में कर्नाटक में बसवन्ना ने वीरशैव आंदोलन शुरू किया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Virashaivas",
+        "headline": "Virashaivas: मुख्य बिंदु",
+        "points": [
+          "Led by Basavanna, minister to Kalachuri king",
+          "Worshipped Shiva as a small linga worn on shoulder",
+          "Opposed caste, rebirth & supported widow remarriage"
+        ],
+        "narration": "लिंगायत जाति प्रथा और पुनर्जन्म को नहीं मानते थे और विधवा पुनर्विवाह तथा वयस्क विवाह का समर्थन करते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "12th Cent",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Basavanna's poems are called Vachanas in Kannada.",
+        "narration": "बारहवीं सदी में कर्नाटक में बसवन्ना ने वीरशैव आंदोलन शुरू किया। याद रखें, Basavanna सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who led the Virashaiva (Lingayat) movement in Karnataka?",
+        "options": [
+          "Basavanna",
+          "Ramananda",
+          "Shankara"
+        ],
+        "answer": 0,
+        "explain": "Basavanna's poems are called Vachanas in Kannada.",
+        "narration": "अब एक छोटा प्रश्न। लिंगायत जाति प्रथा और पुनर्जन्म को नहीं मानते थे और विधवा पुनर्विवाह तथा वयस्क विवाह का समर्थन करते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r4-islam-laws",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Sharia, Ulama & Islamic Practice",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "5 Pillars",
+        "headline": "Sharia, Ulama & Islamic Practice",
+        "sub": "Blending universal faith with local custom",
+        "narration": "इस्लाम के पाँच स्तंभ सभी को जोड़ते थे, लेकिन स्थानीय संस्कृतियाँ भी रच-बस गईं।"
+      },
+      {
+        "kind": "points",
+        "badge": "Islam Laws",
+        "headline": "Islam Laws: मुख्य बिंदु",
+        "points": [
+          "5 pillars: Shahada, Namaz, Zakat, Sawm, Hajj",
+          "Khojaki script & Ginans blended local & Islamic ideas",
+          "Matrilineal Muslims in Kerala adapted local norms"
+        ],
+        "narration": "केरल में मातृसत्तात्मक परंपरा अपनाई गई और खोजा समुदाय ने लोक भाषाओं में गिनान नामक भजन रचे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "5 Pillars",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Ginans are sung in Punjabi, Sindhi, Gujarati & Hindi.",
+        "narration": "इस्लाम के पाँच स्तंभ सभी को जोड़ते थे, लेकिन स्थानीय संस्कृतियाँ भी रच-बस गईं। याद रखें, Ginans सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What are the devotional songs of Khojahs called?",
+        "options": [
+          "Ginans",
+          "Vachanas",
+          "Abhangs"
+        ],
+        "answer": 0,
+        "explain": "Ginans are sung in Punjabi, Sindhi, Gujarati & Hindi.",
+        "narration": "अब एक छोटा प्रश्न। केरल में मातृसत्तात्मक परंपरा अपनाई गई और खोजा समुदाय ने लोक भाषाओं में गिनान नामक भजन रचे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r5-sufis",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Khanqah, Silsila & Ziyarat",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "Chishti",
+        "headline": "Khanqah, Silsila & Ziyarat",
+        "sub": "Spiritual hospices welcoming all faiths",
+        "narration": "सूफी संतों की खानकाह सभी धर्मों और जातियों के लोगों के लिए खुली रहती थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Sufis",
+        "headline": "Sufis: मुख्य बिंदु",
+        "points": [
+          "Khanqah: Sufi hospice run by Shaikh/Pir for disciples",
+          "Silsila: unbroken chain linking Shaikh to Prophet",
+          "Ziyarat: pilgrimage to Dargah; Qawwali music"
+        ],
+        "narration": "दरगाह की यात्रा को ज़ियारत और गुरु-शिष्य परंपरा को सिलसिला कहा जाता था। चिश्ती सिलसिले में कव्वाली बहुत लोकप्रिय हुई।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Chishti",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "People of all castes and faiths visited Khanqahs.",
+        "narration": "सूफी संतों की खानकाह सभी धर्मों और जातियों के लोगों के लिए खुली रहती थी। याद रखें, Khanqah सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What was a Sufi saint's spiritual hospice called?",
+        "options": [
+          "Khanqah",
+          "Shreni",
+          "Haveli"
+        ],
+        "answer": 0,
+        "explain": "People of all castes and faiths visited Khanqahs.",
+        "narration": "अब एक छोटा प्रश्न। दरगाह की यात्रा को ज़ियारत और गुरु-शिष्य परंपरा को सिलसिला कहा जाता था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r6-chishti",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Muinuddin, Nizamuddin & Amir Khusrau",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "Gharib Nawaz",
+        "headline": "Muinuddin, Nizamuddin & Amir Khusrau",
+        "sub": "Ajmer & Delhi became spiritual hubs",
+        "narration": "अजमेर के ख्वाजा मोइनुद्दीन चिश्ती को गरीब नवाज़ कहा जाता है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Chishti",
+        "headline": "Chishti: मुख्य बिंदु",
+        "points": [
+          "Khwaja Muinuddin Chishti (Ajmer) — 'Gharib Nawaz'",
+          "Shaikh Nizamuddin Auliya (Delhi) — refused Sultan visits",
+          "Amir Khusrau pioneered Qawwali (Qawl) & Hindavi verse"
+        ],
+        "narration": "दिल्ली के निजामुद्दीन औलिया के प्रिय शिष्य अमीर खुसरो ने कव्वाली और हिंदवी कविता को नई ऊँचाई दी।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Gharib Nawaz",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Amir Khusrau was the devoted disciple of Nizamuddin Auliya.",
+        "narration": "अजमेर के ख्वाजा मोइनुद्दीन चिश्ती को गरीब नवाज़ कहा जाता है। याद रखें, Amir Khusrau सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which poet-disciple introduced Qawl in Chishti sama?",
+        "options": [
+          "Amir Khusrau",
+          "Kabir",
+          "Tulsidas"
+        ],
+        "answer": 0,
+        "explain": "Amir Khusrau was the devoted disciple of Nizamuddin Auliya.",
+        "narration": "अब एक छोटा प्रश्न। दिल्ली के निजामुद्दीन औलिया के प्रिय शिष्य अमीर खुसरो ने कव्वाली और हिंदवी कविता को नई ऊँचाई दी। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r7-kabir",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Kabir's Three Textual Traditions",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "Nirguna",
+        "headline": "Kabir's Three Textual Traditions",
+        "sub": "Rejected idol worship & empty ritual",
+        "narration": "कबीर निर्गुण भक्ति के महान संत थे और बाहरी आडंबरों के विरुद्ध थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Kabir",
+        "headline": "Kabir: मुख्य बिंदु",
+        "points": [
+          "Kabir Bijak (Kabirpanth, Varanasi & UP)",
+          "Kabir Granthavali (Dadupanth, Rajasthan)",
+          "Verses preserved inside Guru Granth Sahib (Punjab)"
+        ],
+        "narration": "उनकी रचनाएँ तीन परंपराओं में मिलती हैं: कबीर बीजक, कबीर ग्रंथावली और गुरु ग्रंथ साहिब।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Nirguna",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Collected in Rajasthan by the Dadupanth community.",
+        "narration": "कबीर निर्गुण भक्ति के महान संत थे और बाहरी आडंबरों के विरुद्ध थे। याद रखें, Dadupanth सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which tradition preserves the Kabir Granthavali?",
+        "options": [
+          "Dadupanth",
+          "Kabirpanth",
+          "Nayanars"
+        ],
+        "answer": 0,
+        "explain": "Collected in Rajasthan by the Dadupanth community.",
+        "narration": "अब एक छोटा प्रश्न। उनकी रचनाएँ तीन परंपराओं में मिलती हैं: कबीर बीजक, कबीर ग्रंथावली और गुरु ग्रंथ साहिब। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch6x-r8-sikhism",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 6: Bhakti-Sufi Traditions",
+    "title": "Guru Nanak, Guru Granth & Khalsa",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 6 · History",
+        "big": "Ik Onkar",
+        "headline": "Guru Nanak, Guru Granth & Khalsa",
+        "sub": "Langar, equality & 10 Gurus",
+        "narration": "गुरु नानक देव जी ने एक ओंकार और लंगर जैसी समानता की परंपरा चलाई।"
+      },
+      {
+        "kind": "points",
+        "badge": "Sikhism",
+        "headline": "Sikhism: मुख्य बिंदु",
+        "points": [
+          "Guru Nanak rejected rituals; taught Nam Japna & Langar",
+          "Guru Arjan compiled Adi Granth (incl. Kabir & Farid)",
+          "Guru Gobind Singh founded Khalsa Panth (5 Ks)"
+        ],
+        "narration": "पाँचवें गुरु अर्जुन देव जी ने आदि ग्रंथ का संकलन किया और गुरु गोबिंद सिंह जी ने खालसा पंथ की स्थापना की।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Ik Onkar",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Fifth Sikh Guru compiled the Adi Granth in 1604.",
+        "narration": "गुरु नानक देव जी ने एक ओंकार और लंगर जैसी समानता की परंपरा चलाई। याद रखें, Guru Arjan Dev सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who compiled the Adi Granth including Kabir & Farid?",
+        "options": [
+          "Guru Arjan Dev",
+          "Guru Nanak Dev",
+          "Guru Tegh Bahadur"
+        ],
+        "answer": 0,
+        "explain": "Fifth Sikh Guru compiled the Adi Granth in 1604.",
+        "narration": "अब एक छोटा प्रश्न। पाँचवें गुरु अर्जुन देव जी ने आदि ग्रंथ का संकलन किया और गुरु गोबिंद सिंह जी ने खालसा पंथ की स्थापना की। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r1-discovery",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Colin Mackenzie & Hampi Ruins",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "1800 CE",
+        "headline": "Colin Mackenzie & Hampi Ruins",
+        "sub": "First survey map of the forgotten capital",
+        "narration": "विजयनगर के खंडहरों का पहला सर्वेक्षण नक्शा कर्नल कॉलिन मैकेंजी ने 1800 में बनाया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Discovery",
+        "headline": "Discovery: मुख्य बिंदु",
+        "points": [
+          "Ruins rediscovered by East India Co. engineer in 1800",
+          "Locally named Hampi after goddess Pampadevi",
+          "Used Virupaksha temple priests' oral memories"
+        ],
+        "narration": "स्थानीय लोग इसे पंपादेवी के नाम पर हम्पी कहते थे। उन्होंने मंदिर के पुजारियों से जानकारी जुटाई।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1800 CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Colin Mackenzie mapped Hampi in 1800.",
+        "narration": "विजयनगर के खंडहरों का पहला सर्वेक्षण नक्शा कर्नल कॉलिन मैकेंजी ने 1800 में बनाया। याद रखें, Colin Mackenzie सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who prepared the first survey map of Vijayanagara?",
+        "options": [
+          "Colin Mackenzie",
+          "John Marshall",
+          "Alexander Cunningham"
+        ],
+        "answer": 0,
+        "explain": "Colin Mackenzie mapped Hampi in 1800.",
+        "narration": "अब एक छोटा प्रश्न। स्थानीय लोग इसे पंपादेवी के नाम पर हम्पी कहते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r2-founding",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Harihara, Bukka & 4 Dynasties",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "1336 CE",
+        "headline": "Harihara, Bukka & 4 Dynasties",
+        "sub": "Founded on the banks of Tungabhadra",
+        "narration": "हरिहर और बुक्का ने सन् 1336 में विजयनगर की स्थापना की।"
+      },
+      {
+        "kind": "points",
+        "badge": "Founding",
+        "headline": "Founding: मुख्य बिंदु",
+        "points": [
+          "Sangama (first) → Saluva → Tuluva → Aravidu",
+          "Krishnadeva Raya belonged to the Tuluva dynasty",
+          "Rival kingdoms: Bahmani Sultanate & Gajapatis"
+        ],
+        "narration": "यहाँ चार राजवंशों ने शासन किया: संगम, सलुव, तुलुव और अरविदु। कृष्णदेव राय तुलुव वंश के थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1336 CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Krishnadeva Raya (1509–29) was the greatest Tuluva ruler.",
+        "narration": "हरिहर और बुक्का ने सन् 1336 में विजयनगर की स्थापना की। याद रखें, Tuluva सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which dynasty did Krishnadeva Raya belong to?",
+        "options": [
+          "Tuluva",
+          "Sangama",
+          "Aravidu"
+        ],
+        "answer": 0,
+        "explain": "Krishnadeva Raya (1509–29) was the greatest Tuluva ruler.",
+        "narration": "अब एक छोटा प्रश्न। यहाँ चार राजवंशों ने शासन किया: संगम, सलुव, तुलुव और अरविदु। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r3-water",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Kamalapuram Tank & Hiriya Canal",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "Water Engg",
+        "headline": "Kamalapuram Tank & Hiriya Canal",
+        "sub": "Smart irrigation in an arid rocky zone",
+        "narration": "चट्टानी इलाके में भी विजयनगर ने शानदार जल प्रबंधन किया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Water",
+        "headline": "Water: मुख्य बिंदु",
+        "points": [
+          "Tungabhadra river formed a natural basin",
+          "Kamalapuram tank irrigated fields & royal centre",
+          "Hiriya canal built by Sangama kings"
+        ],
+        "narration": "कमलापुरम जलाशय और संगम राजाओं द्वारा बनाई गई हिरिया नहर से खेतों और शाही महलों को पानी मिलता था।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Water Engg",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Hiriya canal drew water from the Tungabhadra dam.",
+        "narration": "चट्टानी इलाके में भी विजयनगर ने शानदार जल प्रबंधन किया। याद रखें, Hiriya canal सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which canal was built by the Sangama kings?",
+        "options": [
+          "Hiriya canal",
+          "Ganga canal",
+          "Suez canal"
+        ],
+        "answer": 0,
+        "explain": "Hiriya canal drew water from the Tungabhadra dam.",
+        "narration": "अब एक छोटा प्रश्न। कमलापुरम जलाशय और संगम राजाओं द्वारा बनाई गई हिरिया नहर से खेतों और शाही महलों को पानी मिलता था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r4-fortification",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Abdur Razzaq & 7 Fortress Walls",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "No Mortar",
+        "headline": "Abdur Razzaq & 7 Fortress Walls",
+        "sub": "Farms inside city walls prevented siege famine",
+        "narration": "फारसी दूत अब्दुर रज्जाक ने विजयनगर की सात किलेबंदी दीवारों की तारीफ की।"
+      },
+      {
+        "kind": "points",
+        "badge": "Fortification",
+        "headline": "Fortification: मुख्य बिंदु",
+        "points": [
+          "7 concentric fortification lines wrapped around city",
+          "Wedge-shaped granite blocks locked without mortar",
+          "Agricultural fields inside walls survived long sieges"
+        ],
+        "narration": "पत्थर बिना गारे के जोड़े गए थे और दीवारों के भीतर खेत भी थे ताकि घेराबंदी में अनाज की कमी न हो।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "No Mortar",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Abdur Razzaq visited Vijayanagara in the 1440s.",
+        "narration": "फारसी दूत अब्दुर रज्जाक ने विजयनगर की सात किलेबंदी दीवारों की तारीफ की। याद रखें, Abdur Razzaq सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which Persian ambassador praised the 7 walls of Hampi?",
+        "options": [
+          "Abdur Razzaq",
+          "Al-Biruni",
+          "Ibn Battuta"
+        ],
+        "answer": 0,
+        "explain": "Abdur Razzaq visited Vijayanagara in the 1440s.",
+        "narration": "अब एक छोटा प्रश्न। पत्थर बिना गारे के जोड़े गए थे और दीवारों के भीतर खेत भी थे ताकि घेराबंदी में अनाज की कमी न हो। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r5-mahanavami",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Mahanavami Dibba & Lotus Mahal",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "Royal Centre",
+        "headline": "Mahanavami Dibba & Lotus Mahal",
+        "sub": "Giant ceremonial platform for Dussehra",
+        "narration": "शाही केंद्र का महानवमी डिब्बा एक विशाल मंच था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Mahanavami",
+        "headline": "Mahanavami: मुख्य बिंदु",
+        "points": [
+          "Mahanavami Dibba: 11,000 sq ft high platform",
+          "Hosted wrestling, processions & tribute ceremonies",
+          "Lotus Mahal likely served as a council chamber"
+        ],
+        "narration": "दशहरा और नवरात्रि पर यहाँ कुश्ती, झांकियाँ और अधीन राजाओं के सम्मान समारोह होते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Royal Centre",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Hosted grand Mahanavami / Navaratri rituals.",
+        "narration": "शाही केंद्र का महानवमी डिब्बा एक विशाल मंच था। याद रखें, Festival ceremonies & parades सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Mahanavami Dibba was mainly used for:",
+        "options": [
+          "Festival ceremonies & parades",
+          "Grain storage",
+          "Water tank"
+        ],
+        "answer": 0,
+        "explain": "Hosted grand Mahanavami / Navaratri rituals.",
+        "narration": "अब एक छोटा प्रश्न। दशहरा और नवरात्रि पर यहाँ कुश्ती, झांकियाँ और अधीन राजाओं के सम्मान समारोह होते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r6-temples",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Virupaksha & Vitthala Temples",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "Gopuram",
+        "headline": "Virupaksha & Vitthala Temples",
+        "sub": "Towering gateways signalled royal power",
+        "narration": "विजयनगर के मंदिरों के ऊँचे गोपुरम राजा की शक्ति दिखाते थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Temples",
+        "headline": "Temples: मुख्य बिंदु",
+        "points": [
+          "Virupaksha: patron god; Raya styled himself deputy",
+          "Vitthala temple famous for stone chariot & musical pillars",
+          "Kalyana mandapas hosted divine marriage rituals"
+        ],
+        "narration": "विरुपाक्ष मुख्य देव थे और विट्ठल मंदिर अपने प्रसिद्ध पत्थर के रथ और संगीतमय स्तंभों के लिए मशहूर है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Gopuram",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Vitthala temple features granite musical pillars.",
+        "narration": "विजयनगर के मंदिरों के ऊँचे गोपुरम राजा की शक्ति दिखाते थे। याद रखें, Vitthala Temple सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which temple houses the iconic stone chariot?",
+        "options": [
+          "Vitthala Temple",
+          "Sanchi Stupa",
+          "Brihadisvara"
+        ],
+        "answer": 0,
+        "explain": "Vitthala temple features granite musical pillars.",
+        "narration": "अब एक छोटा प्रश्न। विरुपाक्ष मुख्य देव थे और विट्ठल मंदिर अपने प्रसिद्ध पत्थर के रथ और संगीतमय स्तंभों के लिए मशहूर है। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r7-amara-nayaka",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "Amara-Nayakas & Horse Trade",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "Kudirai Chettis",
+        "headline": "Amara-Nayakas & Horse Trade",
+        "sub": "Military commanders ruled provinces",
+        "narration": "अमर-नायक प्रणाली दिल्ली सल्तनत की इक्ता प्रणाली से मिलती थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Amara-Nayaka",
+        "headline": "Amara-Nayaka: मुख्य बिंदु",
+        "points": [
+          "Amara-Nayakas collected tax & maintained army",
+          "Sent annual tribute & gifts to the Raya",
+          "Arabian horses traded via Kudirai Chettis & Portuguese"
+        ],
+        "narration": "ये सेनापति कर वसूलते और सेना रखते थे। घोड़ों के व्यापार में स्थानीय कुदिरई चेट्टी और पुर्तगाली शामिल थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Kudirai Chettis",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Kudirai means horse in Tamil/Malayalam.",
+        "narration": "अमर-नायक प्रणाली दिल्ली सल्तनत की इक्ता प्रणाली से मिलती थी। याद रखें, Kudirai Chettis सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who were the local horse merchants in Vijayanagara?",
+        "options": [
+          "Kudirai Chettis",
+          "Gahapatis",
+          "Jotedars"
+        ],
+        "answer": 0,
+        "explain": "Kudirai means horse in Tamil/Malayalam.",
+        "narration": "अब एक छोटा प्रश्न। ये सेनापति कर वसूलते और सेना रखते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch7x-r8-decline",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 7: An Imperial Capital: Vijayanagara",
+    "title": "1565 Talikota Battle & Hampi Today",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 7 · History",
+        "big": "1565 CE",
+        "headline": "1565 Talikota Battle & Hampi Today",
+        "sub": "Deccan Sultanates defeated Rama Raya",
+        "narration": "सन् 1565 में तालीकोटा के युद्ध में विजयनगर की हार हुई।"
+      },
+      {
+        "kind": "points",
+        "badge": "Decline",
+        "headline": "Decline: मुख्य बिंदु",
+        "points": [
+          "Battle of Rakshasi-Tangadi (Talikota) in 1565",
+          "Bijapur, Ahmadnagar & Golconda united against Vijayanagara",
+          "Hampi declared UNESCO World Heritage Site (1986)"
+        ],
+        "narration": "बीजापुर, अहमदनगर और गोलकुंडा की संयुक्त सेना ने शहर को तबाह कर दिया। आज हम्पी यूनेस्को विश्व धरोहर है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1565 CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Joint Deccan forces sacked the capital in 1565.",
+        "narration": "सन् 1565 में तालीकोटा के युद्ध में विजयनगर की हार हुई। याद रखें, 1565 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "When was the Battle of Talikota (Rakshasi-Tangadi)?",
+        "options": [
+          "1565",
+          "1526",
+          "1757"
+        ],
+        "answer": 0,
+        "explain": "Joint Deccan forces sacked the capital in 1565.",
+        "narration": "अब एक छोटा प्रश्न। बीजापुर, अहमदनगर और गोलकुंडा की संयुक्त सेना ने शहर को तबाह कर दिया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r1-sources",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Ain-i-Akbari: Mughal Data Book",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "Abu'l Fazl",
+        "headline": "Ain-i-Akbari: Mughal Data Book",
+        "sub": "Completed 1598 in five structured books",
+        "narration": "अबुल फ़ज़ल द्वारा लिखित आइन-ए-अकबरी मुगल भारत का सबसे बड़ा आँकड़ा ग्रंथ है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Sources",
+        "headline": "Sources: मुख्य बिंदु",
+        "points": [
+          "Compiled by court historian Abu'l Fazl for Akbar",
+          "Records crops, revenue rates, prices, wages & castes",
+          "Gives top-down court view (rarely peasant voices)"
+        ],
+        "narration": "इसमें फसलों, कर दरों, कीमतों और वेतन का विस्तृत विवरण है, हालाँकि यह दरबार के दृष्टिकोण से लिखा गया है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Abu'l Fazl",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Part of the 3-volume Akbar Nama.",
+        "narration": "अबुल फ़ज़ल द्वारा लिखित आइन-ए-अकबरी मुगल भारत का सबसे बड़ा आँकड़ा ग्रंथ है। याद रखें, Abu'l Fazl सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who authored the Ain-i-Akbari?",
+        "options": [
+          "Abu'l Fazl",
+          "Badauni",
+          "Gulbadan Begum"
+        ],
+        "answer": 0,
+        "explain": "Part of the 3-volume Akbar Nama.",
+        "narration": "अब एक छोटा प्रश्न। इसमें फसलों, कर दरों, कीमतों और वेतन का विस्तृत विवरण है, हालाँकि यह दरबार के दृष्टिकोण से लिखा गया है। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r2-peasants",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Khud-Kashta vs Pahi-Kashta",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "2 Categories",
+        "headline": "Khud-Kashta vs Pahi-Kashta",
+        "sub": "Resident farmers vs non-resident tenants",
+        "narration": "मुगल काल में किसान दो प्रकार के होते थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Peasants",
+        "headline": "Peasants: मुख्य बिंदु",
+        "points": [
+          "Khud-kashta: farmed land in their own village",
+          "Pahi-kashta: moved to farm in other villages on contract",
+          "Often worked better terms due to abundant land"
+        ],
+        "narration": "खुद-काश्त अपने ही गाँव में खेती करते थे, जबकि पाही-काश्त दूसरे गाँवों में जाकर अनुबंध पर खेती करते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "2 Categories",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Pahi-kashta travelled from elsewhere on contract.",
+        "narration": "मुगल काल में किसान दो प्रकार के होते थे। याद रखें, Khud-kashta सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which peasants cultivated land in their own village?",
+        "options": [
+          "Khud-kashta",
+          "Pahi-kashta",
+          "Jotedars"
+        ],
+        "answer": 0,
+        "explain": "Pahi-kashta travelled from elsewhere on contract.",
+        "narration": "अब एक छोटा प्रश्न। खुद-काश्त अपने ही गाँव में खेती करते थे, जबकि पाही-काश्त दूसरे गाँवों में जाकर अनुबंध पर खेती करते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r3-crops",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Jins-i-Kamil: Cash Crops Boom",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "2 Seasons",
+        "headline": "Jins-i-Kamil: Cash Crops Boom",
+        "sub": "Kharif, Rabi & new crops from Americas",
+        "narration": "मुगल राज्य नकदी फसलों यानी जिंस-ए-कामिल को बढ़ावा देता था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Crops",
+        "headline": "Crops: मुख्य बिंदु",
+        "points": [
+          "Jins-i-kamil = perfect cash crops (cotton, sugarcane)",
+          "New imports via Africa/Spain: maize, potato, tomato, chilli",
+          "Tobacco reached Gujarat & spread rapidly under Akbar"
+        ],
+        "narration": "कपास और गन्ना प्रमुख थे। सत्रहवीं सदी में मक्का, आलू, टमाटर और मिर्च जैसे नए पौधे भारत पहुँचे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "2 Seasons",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Maize, tomato, potato & chilli arrived in 17th c.",
+        "narration": "मुगल राज्य नकदी फसलों यानी जिंस-ए-कामिल को बढ़ावा देता था। याद रखें, Maize / Potato सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which crop entered India from the Americas?",
+        "options": [
+          "Maize / Potato",
+          "Wheat",
+          "Barley"
+        ],
+        "answer": 0,
+        "explain": "Maize, tomato, potato & chilli arrived in 17th c.",
+        "narration": "अब एक छोटा प्रश्न। कपास और गन्ना प्रमुख थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r4-panchayat",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Village Panchayat & Muqaddam",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "Village Hub",
+        "headline": "Village Panchayat & Muqaddam",
+        "sub": "Collective body handled disputes & funds",
+        "narration": "गाँव की पंचायत में बुजुर्गों की बड़ी भूमिका होती थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Panchayat",
+        "headline": "Panchayat: मुख्य बिंदु",
+        "points": [
+          "Muqaddam (headman) chosen by village elders",
+          "Funded via common treasury for festivals & disasters",
+          "Jati panchayats enforced caste & marriage norms"
+        ],
+        "narration": "मुखिया या मुकद्दम गाँव का नेतृत्व करता था और साझा कोष से उत्सव व आपदाओं का खर्च चलता था।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Village Hub",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Muqaddam or Mandal collected village dues.",
+        "narration": "गाँव की पंचायत में बुजुर्गों की बड़ी भूमिका होती थी। याद रखें, Muqaddam सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who was the headman of a Mughal village panchayat?",
+        "options": [
+          "Muqaddam",
+          "Patwari",
+          "Amil-Guzar"
+        ],
+        "answer": 0,
+        "explain": "Muqaddam or Mandal collected village dues.",
+        "narration": "अब एक छोटा प्रश्न। मुखिया या मुकद्दम गाँव का नेतृत्व करता था और साझा कोष से उत्सव व आपदाओं का खर्च चलता था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r5-women",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Women in Agrarian Economy",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "Dual Labour",
+        "headline": "Women in Agrarian Economy",
+        "sub": "Active in farming, spinning & pots",
+        "narration": "मुगल ग्रामीण अर्थव्यवस्था में महिलाओं की बड़ी भागीदारी थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Women",
+        "headline": "Women: मुख्य बिंदु",
+        "points": [
+          "Sowed, weeded, threshed & spun yarn at home",
+          "Except ploughing/potter's wheel (taboo in some regions)",
+          "Widows in Punjab & Bengal could inherit/sell land"
+        ],
+        "narration": "वे बुवाई, निराई और सूत कातने का काम करती थीं। पंजाब और बंगाल में विधवाओं को ज़मीन का अधिकार भी मिलता था।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Dual Labour",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Records show women inherited & petitioned panchayats.",
+        "narration": "मुगल ग्रामीण अर्थव्यवस्था में महिलाओं की बड़ी भागीदारी थी। याद रखें, Yes, documented in records सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Could widows in Mughal Punjab inherit land?",
+        "options": [
+          "Yes, documented in records",
+          "Never",
+          "Only with royal edict"
+        ],
+        "answer": 0,
+        "explain": "Records show women inherited & petitioned panchayats.",
+        "narration": "अब एक छोटा प्रश्न। वे बुवाई, निराई और सूत कातने का काम करती थीं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r6-forests",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Jangli Tribes & Forest Produce",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "Elephants",
+        "headline": "Jangli Tribes & Forest Produce",
+        "sub": "Forests weren't empty — they gave revenue",
+        "narration": "जंगलों में रहने वाले लोगों को जंगली कहा जाता था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Forests",
+        "headline": "Forests: मुख्य बिंदु",
+        "points": [
+          "'Jangli' meant living off forest produce & hunting",
+          "Mughals needed forest elephants for army & royal hunts",
+          "Honey, beeswax & gum lac traded widely"
+        ],
+        "narration": "इसका अर्थ असभ्य नहीं बल्कि वन-उपज पर निर्भर होना था। मुगल सेना को जंगलों से ही हाथी मिलते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Elephants",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "It described livelihood, not lack of civilisation.",
+        "narration": "जंगलों में रहने वाले लोगों को जंगली कहा जाता था। याद रखें, Living off forest produce सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What did the term 'jangli' mean in Mughal texts?",
+        "options": [
+          "Living off forest produce",
+          "Criminal gang",
+          "Foreign trader"
+        ],
+        "answer": 0,
+        "explain": "It described livelihood, not lack of civilisation.",
+        "narration": "अब एक छोटा प्रश्न। इसका अर्थ असभ्य नहीं बल्कि वन-उपज पर निर्भर होना था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r7-zamindars",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Zamindars: Milkiyat & Revenue Role",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "Fortresses",
+        "headline": "Zamindars: Milkiyat & Revenue Role",
+        "sub": "Rural elites with forts & armed retainers",
+        "narration": "ज़मींदार ग्रामीण समाज के शक्तिशाली अभिजात वर्ग थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Zamindars",
+        "headline": "Zamindars: मुख्य बिंदु",
+        "points": [
+          "Held personal land called Milkiyat tilled by hired labour",
+          "Collected state revenue on commission",
+          "Owned fortresses (qilachas) & armed troops"
+        ],
+        "narration": "उनकी निजी भूमि को मिल्कियत कहते थे। वे कर वसूलते थे और सुरक्षा के लिए छोटे किले व सैनिक रखते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Fortresses",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Milkiyat could be sold or mortgaged freely.",
+        "narration": "ज़मींदार ग्रामीण समाज के शक्तिशाली अभिजात वर्ग थे। याद रखें, Milkiyat सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Personal land owned by a zamindar was called:",
+        "options": [
+          "Milkiyat",
+          "Agrahara",
+          "Jagir"
+        ],
+        "answer": 0,
+        "explain": "Milkiyat could be sold or mortgaged freely.",
+        "narration": "अब एक छोटा प्रश्न। उनकी निजी भूमि को मिल्कियत कहते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch8x-r8-silver-flow",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 8: Peasants, Zamindars and the State",
+    "title": "Silver Bullion & Revenue Assessment",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 8 · History",
+        "big": "Cash Tax",
+        "headline": "Silver Bullion & Revenue Assessment",
+        "sub": "Global trade brought American silver to India",
+        "narration": "भारत के कपड़ा निर्यात के कारण दुनिया भर की चाँदी यहाँ आने लगी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Silver Flow",
+        "headline": "Silver Flow: मुख्य बिंदु",
+        "points": [
+          "Jama = assessed revenue; Hasil = actually collected",
+          "Revenue collected by Amil-Guzar in cash where possible",
+          "Huge textile exports kept silver flowing into India"
+        ],
+        "narration": "कर निर्धारण को जमा और वास्तविक वसूली को हासिल कहा जाता था। इससे मुद्रा आधारित अर्थव्यवस्था मज़बूत हुई।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Cash Tax",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Jama was assessed; Hasil was collected.",
+        "narration": "भारत के कपड़ा निर्यात के कारण दुनिया भर की चाँदी यहाँ आने लगी। याद रखें, Actual tax collected सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What did 'Hasil' mean in Mughal revenue records?",
+        "options": [
+          "Actual tax collected",
+          "Assessed estimate",
+          "Village fine"
+        ],
+        "answer": 0,
+        "explain": "Jama was assessed; Hasil was collected.",
+        "narration": "अब एक छोटा प्रश्न। कर निर्धारण को जमा और वास्तविक वसूली को हासिल कहा जाता था। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r1-sunset-law",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "Why Zamindars Defaulted After 1793",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "Sunset Law",
+        "headline": "Why Zamindars Defaulted After 1793",
+        "sub": "Auction of estates if unpaid by sunset",
+        "narration": "सन् 1793 के इस्तमरारी बंदोबस्त में सूर्यास्त कानून बेहद कठोर था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Sunset Law",
+        "headline": "Sunset Law: मुख्य बिंदु",
+        "points": [
+          "Company fixed revenue very high in 1793",
+          "1790s saw depressed farm prices — peasants struggled",
+          "Unpaid estates auctioned off (e.g. Burdwan, 1797)"
+        ],
+        "narration": "यदि तय तारीख को सूरज डूबने से पहले कर न चुकाया जाए तो ज़मींदारी नीलाम कर दी जाती थी।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Sunset Law",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Failure meant instant auction of the zamindari.",
+        "narration": "सन् 1793 के इस्तमरारी बंदोबस्त में सूर्यास्त कानून बेहद कठोर था। याद रखें, Sunset on the due date सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Under the Sunset Law, when did payment expire?",
+        "options": [
+          "Sunset on the due date",
+          "End of the year",
+          "After 3 months"
+        ],
+        "answer": 0,
+        "explain": "Failure meant instant auction of the zamindari.",
+        "narration": "अब एक छोटा प्रश्न। यदि तय तारीख को सूरज डूबने से पहले कर न चुकाया जाए तो ज़मींदारी नीलाम कर दी जाती थी। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r2-jotedars",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "Rise of Rich Jotedars in North Bengal",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "Jotedars",
+        "headline": "Rise of Rich Jotedars in North Bengal",
+        "sub": "Village elites stronger than absentee zamindars",
+        "narration": "उत्तरी बंगाल में जोतदार बहुत शक्तिशाली हो गए थे।"
+      },
+      {
+        "kind": "points",
+        "badge": "Jotedars",
+        "headline": "Jotedars: मुख्य बिंदु",
+        "points": [
+          "Controlled huge acres & lent money to poor peasants",
+          "Lived inside villages; resisted zamindar power",
+          "Even bought auctioned estates of indebted zamindars"
+        ],
+        "narration": "वे गाँवों में ही रहते थे, गरीब किसानों को कर्ज़ देते थे और अक्सर ज़मींदारों की नीलाम हुई ज़मीनें खरीद लेते थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Jotedars",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Also known as haoladars, gantidars or mandals.",
+        "narration": "उत्तरी बंगाल में जोतदार बहुत शक्तिशाली हो गए थे। याद रखें, Jotedars सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who were the dominant village rich peasants in Bengal?",
+        "options": [
+          "Jotedars",
+          "Paharias",
+          "Sawar"
+        ],
+        "answer": 0,
+        "explain": "Also known as haoladars, gantidars or mandals.",
+        "narration": "अब एक छोटा प्रश्न। वे गाँवों में ही रहते थे, गरीब किसानों को कर्ज़ देते थे और अक्सर ज़मींदारों की नीलाम हुई ज़मीनें खरीद लेते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r3-fifth-report",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "The Fifth Report (1813) Debate",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "1002 Pages",
+        "headline": "The Fifth Report (1813) Debate",
+        "sub": "British Parliament's thick Bengal archive",
+        "narration": "पाँचवीं रिपोर्ट सन् 1813 में ब्रिटिश संसद में पेश की गई थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Fifth Report",
+        "headline": "Fifth Report: मुख्य बिंदु",
+        "points": [
+          "Submitted in 1813 about East India Co. governance",
+          "Included 800+ pages of appendices & petitions",
+          "Exaggerated collapse of old zamindars — read critically"
+        ],
+        "narration": "यह लगभग एक हजार पन्नों की थी, पर इतिहासकार मानते हैं कि इसमें ज़मींदारों के पतन को बढ़ा-चढ़ाकर दिखाया गया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1002 Pages",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "It shaped British policy against Company monopoly.",
+        "narration": "पाँचवीं रिपोर्ट सन् 1813 में ब्रिटिश संसद में पेश की गई थी। याद रखें, 1813 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "In which year was the Fifth Report submitted?",
+        "options": [
+          "1813",
+          "1793",
+          "1857"
+        ],
+        "answer": 0,
+        "explain": "It shaped British policy against Company monopoly.",
+        "narration": "अब एक छोटा प्रश्न। यह लगभग एक हजार पन्नों की थी, पर इतिहासकार मानते हैं कि इसमें ज़मींदारों के पतन को बढ़ा-चढ़ाकर दिखाया गया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r4-paharias",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "Paharias vs Santhals: Hoe & Plough",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "Rajmahal",
+        "headline": "Paharias vs Santhals: Hoe & Plough",
+        "sub": "Forest dwellers pushed back by British",
+        "narration": "राजमहल की पहाड़ियों में पहाड़िया और संथाल समुदायों के बीच संघर्ष हुआ।"
+      },
+      {
+        "kind": "points",
+        "badge": "Paharias",
+        "headline": "Paharias: मुख्य बिंदु",
+        "points": [
+          "Paharias practised shifting cultivation with the hoe",
+          "British brought Santhals with ploughs to clear forests",
+          "Buchanan toured Rajmahal hills recording this clash"
+        ],
+        "narration": "पहाड़िया कुदाल से झूम खेती करते थे, जबकि अंग्रेजों ने हल चलाने वाले संथालों को जंगल साफ करने के लिए बसाया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Rajmahal",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "The plough represented Santhal settled farming.",
+        "narration": "राजमहल की पहाड़ियों में पहाड़िया और संथाल समुदायों के बीच संघर्ष हुआ। याद रखें, The hoe सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which tool symbolised Paharia shifting cultivation?",
+        "options": [
+          "The hoe",
+          "The plough",
+          "Iron tractor"
+        ],
+        "answer": 0,
+        "explain": "The plough represented Santhal settled farming.",
+        "narration": "अब एक छोटा प्रश्न। पहाड़िया कुदाल से झूम खेती करते थे, जबकि अंग्रेजों ने हल चलाने वाले संथालों को जंगल साफ करने के लिए बसाया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r5-damin-i-koh",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "Santhal Hul (1855–56) Rebellion",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "Sidhu & Kanhu",
+        "headline": "Santhal Hul (1855–56) Rebellion",
+        "sub": "Revolt against moneylenders & British tax",
+        "narration": "सन् 1832 में संथालों को दामिन-ए-कोह इलाका दिया गया था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Damin-i-Koh",
+        "headline": "Damin-i-Koh: मुख्य बिंदु",
+        "points": [
+          "British gave Damin-i-Koh land to Santhals in 1832",
+          "Heavy taxes & dikus (moneylenders) trapped them in debt",
+          "Sidhu & Kanhu led massive 1855–56 revolt"
+        ],
+        "narration": "भारी लगान और साहूकारों के शोषण से तंग आकर सिधू और कान्हू के नेतृत्व में 1855 में संथाल विद्रोह हुआ।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Sidhu & Kanhu",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Santhals forced creation of Santhal Pargana.",
+        "narration": "सन् 1832 में संथालों को दामिन-ए-कोह इलाका दिया गया था। याद रखें, Sidhu and Kanhu सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who led the Santhal rebellion of 1855–56?",
+        "options": [
+          "Sidhu and Kanhu",
+          "Birsa Munda",
+          "Kunwar Singh"
+        ],
+        "answer": 0,
+        "explain": "Santhals forced creation of Santhal Pargana.",
+        "narration": "अब एक छोटा प्रश्न। भारी लगान और साहूकारों के शोषण से तंग आकर सिधू और कान्हू के नेतृत्व में 1855 में संथाल विद्रोह हुआ। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r6-ryotwari",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "Bombay Deccan Ryotwari System",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "Direct Tax",
+        "headline": "Bombay Deccan Ryotwari System",
+        "sub": "Tax collected directly from peasants (ryots)",
+        "narration": "बंबई दक्कन में रैयतवाड़ी व्यवस्था लागू की गई थी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Ryotwari",
+        "headline": "Ryotwari: मुख्य बिंदु",
+        "points": [
+          "Revenue revised every 30 years instead of permanently",
+          "1820s–30s high rates caused terrible peasant distress",
+          "Farmers forced to borrow heavily from sahukars"
+        ],
+        "narration": "इसमें अंग्रेज सीधे किसान से लगान लेते थे। ऊँची दरों के कारण किसान साहूकारों के कर्ज़ में डूबते गए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Direct Tax",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Introduced mainly in Bombay Deccan & Madras.",
+        "narration": "बंबई दक्कन में रैयतवाड़ी व्यवस्था लागू की गई थी। याद रखें, Peasant (ryot) directly सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Under Ryotwari, who paid revenue to the British?",
+        "options": [
+          "Peasant (ryot) directly",
+          "Zamindar",
+          "Village chief"
+        ],
+        "answer": 0,
+        "explain": "Introduced mainly in Bombay Deccan & Madras.",
+        "narration": "अब एक छोटा प्रश्न। इसमें अंग्रेज सीधे किसान से लगान लेते थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r7-cotton-boom",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "American Civil War & Cotton Bubble",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "1861–65",
+        "headline": "American Civil War & Cotton Bubble",
+        "sub": "Boom turned into crash & debt trap",
+        "narration": "सन् 1861 के अमेरिकी गृहयुद्ध से भारत में कपास की भारी माँग बढ़ी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Cotton Boom",
+        "headline": "Cotton Boom: मुख्य बिंदु",
+        "points": [
+          "1861: US Civil War cut Britain's cotton supply",
+          "Indian cotton prices soared; easy credit flooded Deccan",
+          "1865: US resumed supply — prices crashed, credit stopped"
+        ],
+        "narration": "पर 1865 में युद्ध खत्म होते ही कीमतें गिर गईं और कर्ज़ बंद होने से दक्कन के किसान संकट में आ गए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1861–65",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "After 1865, sudden credit freeze sparked Deccan riots.",
+        "narration": "सन् 1861 के अमेरिकी गृहयुद्ध से भारत में कपास की भारी माँग बढ़ी। याद रखें, American Civil War सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which event caused the 1860s Indian cotton boom?",
+        "options": [
+          "American Civil War",
+          "World War I",
+          "Crimean War"
+        ],
+        "answer": 0,
+        "explain": "After 1865, sudden credit freeze sparked Deccan riots.",
+        "narration": "अब एक छोटा प्रश्न। पर 1865 में युद्ध खत्म होते ही कीमतें गिर गईं और कर्ज़ बंद होने से दक्कन के किसान संकट में आ गए। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch9x-r8-deccan-riots",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 9: Colonialism and the Countryside",
+    "title": "1875 Deccan Riots & Limitation Law",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 9 · History",
+        "big": "Supa 1875",
+        "headline": "1875 Deccan Riots & Limitation Law",
+        "sub": "Peasants burnt account books, not people",
+        "narration": "मई 1875 में पूना के सूपा गाँव से दक्कन दंगे शुरू हुए।"
+      },
+      {
+        "kind": "points",
+        "badge": "Deccan Riots",
+        "headline": "Deccan Riots: मुख्य बिंदु",
+        "points": [
+          "Started at Supa village (Poona) in May 1875",
+          "Ryots destroyed bahi-khatas (debt bonds) of sahukars",
+          "Limitation Law (1859) capped bond validity at 3 years"
+        ],
+        "narration": "गुस्साए किसानों ने साहूकारों के बही-खाते और कर्ज़ के कागज़ जला दिए ताकि उनका कर्ज़ खत्म हो सके।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Supa 1875",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "They targeted the legal documents trapping them.",
+        "narration": "मई 1875 में पूना के सूपा गाँव से दक्कन दंगे शुरू हुए। याद रखें, Debt bonds (bahi-khatas) सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What did peasants mainly burn in the 1875 Deccan riots?",
+        "options": [
+          "Debt bonds (bahi-khatas)",
+          "Railways",
+          "Temples"
+        ],
+        "answer": 0,
+        "explain": "They targeted the legal documents trapping them.",
+        "narration": "अब एक छोटा प्रश्न। गुस्साए किसानों ने साहूकारों के बही-खाते और कर्ज़ के कागज़ जला दिए ताकि उनका कर्ज़ खत्म हो सके। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r1-start",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "10 May 1857: Meerut to Delhi",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "10 May 1857",
+        "headline": "10 May 1857: Meerut to Delhi",
+        "sub": "Sepoy mutiny turned into civil revolt",
+        "narration": "दस मई 1857 को मेरठ छावनी से विद्रोह की चिंगारी फूटी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Start",
+        "headline": "Start: मुख्य बिंदु",
+        "points": [
+          "Mutiny broke out at Meerut cantonment on 10 May 1857",
+          "Sepoys marched overnight to Delhi Red Fort",
+          "Bahadur Shah Zafar II reluctantly blessed the revolt"
+        ],
+        "narration": "सिपाही रातोंरात दिल्ली के लाल किले पहुँचे और बहादुर शाह ज़फ़र को अपना नेता घोषित किया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "10 May 1857",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Sepoys marched straight to Delhi the next morning.",
+        "narration": "दस मई 1857 को मेरठ छावनी से विद्रोह की चिंगारी फूटी। याद रखें, Meerut सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Where did the 1857 revolt begin on 10 May?",
+        "options": [
+          "Meerut",
+          "Kanpur",
+          "Jhansi"
+        ],
+        "answer": 0,
+        "explain": "Sepoys marched straight to Delhi the next morning.",
+        "narration": "अब एक छोटा प्रश्न। सिपाही रातोंरात दिल्ली के लाल किले पहुँचे और बहादुर शाह ज़फ़र को अपना नेता घोषित किया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r2-leaders",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Key Leaders & Centres of 1857",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "5 Centres",
+        "headline": "Key Leaders & Centres of 1857",
+        "sub": "Match centre to leader for guaranteed marks",
+        "narration": "परीक्षा में केंद्र और नेता की जोड़ी अक्सर पूछी जाती है।"
+      },
+      {
+        "kind": "points",
+        "badge": "Leaders",
+        "headline": "Leaders: मुख्य बिंदु",
+        "points": [
+          "Kanpur: Nana Sahib & Tantia Tope",
+          "Jhansi: Rani Lakshmibai; Arrah (Bihar): Kunwar Singh",
+          "Awadh: Begum Hazrat Mahal & Shah Mal (Barout)"
+        ],
+        "narration": "कानपुर में नाना साहिब, झाँसी में रानी लक्ष्मीबाई, बिहार के आरा में कुंवर सिंह और अवध में बेगम हज़रत महल नेता थे।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "5 Centres",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Local zamindar Kunwar Singh led rebels at age 80.",
+        "narration": "परीक्षा में केंद्र और नेता की जोड़ी अक्सर पूछी जाती है। याद रखें, Kunwar Singh सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who led the 1857 revolt in Arrah (Bihar)?",
+        "options": [
+          "Kunwar Singh",
+          "Nana Sahib",
+          "Birjis Qadr"
+        ],
+        "answer": 0,
+        "explain": "Local zamindar Kunwar Singh led rebels at age 80.",
+        "narration": "अब एक छोटा प्रश्न। कानपुर में नाना साहिब, झाँसी में रानी लक्ष्मीबाई, बिहार के आरा में कुंवर सिंह और अवध में बेगम हज़रत महल नेता थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r3-rumours",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Greased Cartridges & Bone-Dust Rumour",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "Enfield Rifle",
+        "headline": "Greased Cartridges & Bone-Dust Rumour",
+        "sub": "Why people believed British plotted conversion",
+        "narration": "एनफील्ड राइफल के कारतूसों की अफवाह ने सैनिकों को भड़का दिया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Rumours",
+        "headline": "Rumours: मुख्य बिंदु",
+        "points": [
+          "Cartridges rumoured greased with cow & pig fat",
+          "Rumour of bone dust mixed into market flour (atta)",
+          "Chapatis distributed village to village mysteriously"
+        ],
+        "narration": "यह भी फैला कि आटे में हड्डियों का चूरा मिलाया गया है और गाँवों में रहस्यमयी रोटियाँ बाँटी जाने लगीं।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Enfield Rifle",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Soldiers had to bite off the greased cartridge end.",
+        "narration": "एनफील्ड राइफल के कारतूसों की अफवाह ने सैनिकों को भड़का दिया। याद रखें, Enfield rifle सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "What new rifle sparked the cartridge controversy?",
+        "options": [
+          "Enfield rifle",
+          "AK-47",
+          "Musket 1757"
+        ],
+        "answer": 0,
+        "explain": "Soldiers had to bite off the greased cartridge end.",
+        "narration": "अब एक छोटा प्रश्न। यह भी फैला कि आटे में हड्डियों का चूरा मिलाया गया है और गाँवों में रहस्यमयी रोटियाँ बाँटी जाने लगीं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r4-awadh",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Annexation of Awadh (1856): 'Cherry'",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "1856 CE",
+        "headline": "Annexation of Awadh (1856): 'Cherry'",
+        "sub": "Dalhousie called it a ripe cherry",
+        "narration": "सन् 1856 में लॉर्ड डलहौज़ी ने अवध का विलय कर लिया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Awadh",
+        "headline": "Awadh: मुख्य बिंदु",
+        "points": [
+          "1851: Dalhousie called Awadh 'a cherry that will drop'",
+          "1856: Nawab Wajid Ali Shah deposed & exiled to Calcutta",
+          "Dispossessed taluqdars & peasant sepoys united in anger"
+        ],
+        "narration": "नवाब वाजिद अली शाह को कलकत्ता भेज दिया गया। इससे ताल्लुकदारों और सिपाहियों में गहरा आक्रोश फैला।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1856 CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "People wept openly when he left Lucknow.",
+        "narration": "सन् 1856 में लॉर्ड डलहौज़ी ने अवध का विलय कर लिया। याद रखें, Wajid Ali Shah सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who was the last Nawab of Awadh deposed in 1856?",
+        "options": [
+          "Wajid Ali Shah",
+          "Shuja-ud-Daula",
+          "Bahadur Shah"
+        ],
+        "answer": 0,
+        "explain": "People wept openly when he left Lucknow.",
+        "narration": "अब एक छोटा प्रश्न। नवाब वाजिद अली शाह को कलकत्ता भेज दिया गया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r5-reforms",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Why Reforms Deepened Fear",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "1829–1856",
+        "headline": "Why Reforms Deepened Fear",
+        "sub": "Modernisation felt like cultural attack",
+        "narration": "अंग्रेजों के सामाजिक सुधारों ने भी कई लोगों के मन में डर पैदा किया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Reforms",
+        "headline": "Reforms: मुख्य बिंदु",
+        "points": [
+          "1829: Sati abolished; 1856: Widow Remarriage Act",
+          "Western education & Christian missionaries expanded",
+          "Rebels felt their traditional faith was in danger"
+        ],
+        "narration": "सती प्रथा पर रोक और विधवा पुनर्विवाह जैसे कदमों को लोगों ने धर्म और परंपरा में हस्तक्षेप मान लिया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1829–1856",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Under Governor-General William Bentinck.",
+        "narration": "अंग्रेजों के सामाजिक सुधारों ने भी कई लोगों के मन में डर पैदा किया। याद रखें, 1829 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "In which year was Sati formally abolished?",
+        "options": [
+          "1829",
+          "1856",
+          "1793"
+        ],
+        "answer": 0,
+        "explain": "Under Governor-General William Bentinck.",
+        "narration": "अब एक छोटा प्रश्न। सती प्रथा पर रोक और विधवा पुनर्विवाह जैसे कदमों को लोगों ने धर्म और परंपरा में हस्तक्षेप मान लिया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r6-unity",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Azamgarh Proclamation & Unity",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "25 Aug 1857",
+        "headline": "Azamgarh Proclamation & Unity",
+        "sub": "Appeal to both Hindus and Muslims",
+        "narration": "पच्चीस अगस्त 1857 का आज़मगढ़ घोषणापत्र एकता का प्रतीक था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Unity",
+        "headline": "Unity: मुख्य बिंदु",
+        "points": [
+          "Ishtahars addressed all communities as 'brothers'",
+          "Guaranteed dignity to zamindars, merchants & artisans",
+          "Promised end to unfair British trade monopoly"
+        ],
+        "narration": "इसमें हिंदुओं और मुसलमानों दोनों से मिलकर ब्रिटिश शासन को हटाने और सभी वर्गों को सम्मान देने की अपील की गई।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "25 Aug 1857",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "A rare manifesto of rebel unity and aims.",
+        "narration": "पच्चीस अगस्त 1857 का आज़मगढ़ घोषणापत्र एकता का प्रतीक था। याद रखें, 25 August 1857 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "The Azamgarh Proclamation was issued on:",
+        "options": [
+          "25 August 1857",
+          "15 August 1947",
+          "10 May 1857"
+        ],
+        "answer": 0,
+        "explain": "A rare manifesto of rebel unity and aims.",
+        "narration": "अब एक छोटा प्रश्न। इसमें हिंदुओं और मुसलमानों दोनों से मिलकर ब्रिटिश शासन को हटाने और सभी वर्गों को सम्मान देने की अपील की गई। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r7-repression",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Brutal Suppression & Martial Law",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "1857–58",
+        "headline": "Brutal Suppression & Martial Law",
+        "sub": "British retook Delhi in September 1857",
+        "narration": "विद्रोह को दबाने के लिए अंग्रेजों ने मार्शल लॉ लागू कर दिया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Repression",
+        "headline": "Repression: मुख्य बिंदु",
+        "points": [
+          "Martial law suspended normal courts across North India",
+          "Massive troops brought from Britain; Delhi fell Sept 1857",
+          "Landlords got lands back if loyal; rebels hanged"
+        ],
+        "narration": "सितंबर 1857 में दिल्ली पर फिर कब्ज़ा हुआ और विद्रोहियों को कठोर से कठोर दंड दिए गए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1857–58",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Heavy fighting raged inside the city walls.",
+        "narration": "विद्रोह को दबाने के लिए अंग्रेजों ने मार्शल लॉ लागू कर दिया। याद रखें, September 1857 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "When did the British recapture Delhi?",
+        "options": [
+          "September 1857",
+          "May 1857",
+          "August 1858"
+        ],
+        "answer": 0,
+        "explain": "Heavy fighting raged inside the city walls.",
+        "narration": "अब एक छोटा प्रश्न। सितंबर 1857 में दिल्ली पर फिर कब्ज़ा हुआ और विद्रोहियों को कठोर से कठोर दंड दिए गए। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch10x-r8-images",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 10: Rebels and the Raj",
+    "title": "Visuals: Relief of Lucknow vs Subhadra",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 10 · History",
+        "big": "Art & Memory",
+        "headline": "Visuals: Relief of Lucknow vs Subhadra",
+        "sub": "Two rival stories painted on canvas",
+        "narration": "अंग्रेजी चित्रों ने इस विद्रोह को अलग रूप में दिखाया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Images",
+        "headline": "Images: मुख्य बिंदु",
+        "points": [
+          "'Relief of Lucknow' (T.J. Barker) glorified British heroes",
+          "'In Memoriam' (Paton) showed helpless British families",
+          "Subhadra Kumari Chauhan's poem celebrated Jhansi ki Rani"
+        ],
+        "narration": "रिलीफ ऑफ लखनऊ ने ब्रिटिश अफसरों को नायक बनाया, जबकि सुभद्रा कुमारी चौहान ने रानी लक्ष्मीबाई को अमर कर दिया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Art & Memory",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "British paintings shaped public demand for revenge.",
+        "narration": "अंग्रेजी चित्रों ने इस विद्रोह को अलग रूप में दिखाया। याद रखें, Thomas Jones Barker सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who painted 'Relief of Lucknow' in 1859?",
+        "options": [
+          "Thomas Jones Barker",
+          "Joseph Noel Paton",
+          "Raja Ravi Varma"
+        ],
+        "answer": 0,
+        "explain": "British paintings shaped public demand for revenge.",
+        "narration": "अब एक छोटा प्रश्न। रिलीफ ऑफ लखनऊ ने ब्रिटिश अफसरों को नायक बनाया, जबकि सुभद्रा कुमारी चौहान ने रानी लक्ष्मीबाई को अमर कर दिया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r1-early-3",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Champaran, Kheda & Ahmedabad (1917–18)",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "3 Struggles",
+        "headline": "Champaran, Kheda & Ahmedabad (1917–18)",
+        "sub": "Gandhi's Indian laboratory of Satyagraha",
+        "narration": "भारत लौटते ही गांधीजी ने तीन स्थानीय आंदोलनों का नेतृत्व किया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Early 3",
+        "headline": "Early 3: मुख्य बिंदु",
+        "points": [
+          "Champaran (1917): indigo farmers in Bihar",
+          "Kheda (1918): tax remission after crop failure",
+          "Ahmedabad (1918): textile mill workers' wage hike"
+        ],
+        "narration": "सन् 1917 में चंपारण के नील किसान, और 1918 में खेड़ा किसान व अहमदाबाद मिल मजदूरों का सफल सत्याग्रह।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "3 Struggles",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "First major Satyagraha on Indian soil.",
+        "narration": "भारत लौटते ही गांधीजी ने तीन स्थानीय आंदोलनों का नेतृत्व किया। याद रखें, Champaran सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "In which 1917 struggle did Gandhi fight for indigo farmers?",
+        "options": [
+          "Champaran",
+          "Kheda",
+          "Bardoli"
+        ],
+        "answer": 0,
+        "explain": "First major Satyagraha on Indian soil.",
+        "narration": "अब एक छोटा प्रश्न। सन् 1917 में चंपारण के नील किसान, और 1918 में खेड़ा किसान व अहमदाबाद मिल मजदूरों का सफल सत्याग्रह। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r2-rowlatt",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Rowlatt Act & Jallianwala Bagh (1919)",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "13 Apr 1919",
+        "headline": "Rowlatt Act & Jallianwala Bagh (1919)",
+        "sub": "Black act triggered nationwide hartal",
+        "narration": "रोलेट एक्ट बिना मुकदमे गिरफ्तारी का काला कानून था।"
+      },
+      {
+        "kind": "points",
+        "badge": "Rowlatt",
+        "headline": "Rowlatt: मुख्य बिंदु",
+        "points": [
+          "Rowlatt Act allowed detention without trial",
+          "13 April 1919: General Dyer fired at Amritsar gathering",
+          "400+ killed; led straight to Non-Cooperation"
+        ],
+        "narration": "तेरह अप्रैल 1919 को जलियाँवाला बाग में जनरल डायर की गोलीबारी ने पूरे देश को आंदोलित कर दिया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "13 Apr 1919",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Peaceful Baisakhi crowd trapped in walled garden.",
+        "narration": "रोलेट एक्ट बिना मुकदमे गिरफ्तारी का काला कानून था। याद रखें, General Dyer सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who ordered firing at Jallianwala Bagh?",
+        "options": [
+          "General Dyer",
+          "Lord Curzon",
+          "John Simon"
+        ],
+        "answer": 0,
+        "explain": "Peaceful Baisakhi crowd trapped in walled garden.",
+        "narration": "अब एक छोटा प्रश्न। तेरह अप्रैल 1919 को जलियाँवाला बाग में जनरल डायर की गोलीबारी ने पूरे देश को आंदोलित कर दिया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r3-ncm",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Non-Cooperation & Chauri Chaura",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "1920–22",
+        "headline": "Non-Cooperation & Chauri Chaura",
+        "sub": "First mass movement + Khilafat unity",
+        "narration": "सन् 1920 में असहयोग आंदोलन में स्कूलों, अदालतों और विदेशी कपड़ों का बहिष्कार हुआ।"
+      },
+      {
+        "kind": "points",
+        "badge": "NCM",
+        "headline": "NCM: मुख्य बिंदु",
+        "points": [
+          "Boycott of schools, courts, titles & foreign cloth",
+          "United Hindus & Muslims with Khilafat leaders",
+          "Feb 1922: Chauri Chaura violence — Gandhi withdrew NCM"
+        ],
+        "narration": "फरवरी 1922 में चौरी-चौरा की हिंसा के बाद गांधीजी ने आंदोलन वापस ले लिया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1920–22",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "A mob burnt a police station in Gorakhpur.",
+        "narration": "सन् 1920 में असहयोग आंदोलन में स्कूलों, अदालतों और विदेशी कपड़ों का बहिष्कार हुआ। याद रखें, Chauri Chaura violence सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Why did Gandhi call off Non-Cooperation in 1922?",
+        "options": [
+          "Chauri Chaura violence",
+          "Salt Tax repeal",
+          "World War I"
+        ],
+        "answer": 0,
+        "explain": "A mob burnt a police station in Gorakhpur.",
+        "narration": "अब एक छोटा प्रश्न। फरवरी 1922 में चौरी-चौरा की हिंसा के बाद गांधीजी ने आंदोलन वापस ले लिया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r4-dandi",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Salt March: 240 Miles in 24 Days",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "1930 CE",
+        "headline": "Salt March: 240 Miles in 24 Days",
+        "sub": "Turning a pinch of salt into mass revolt",
+        "narration": "बारह मार्च 1930 को साबरमती आश्रम से दांडी यात्रा शुरू हुई।"
+      },
+      {
+        "kind": "points",
+        "badge": "Dandi",
+        "headline": "Dandi: मुख्य बिंदु",
+        "points": [
+          "12 March 1930: Sabarmati to Dandi with 78 volunteers",
+          "6 April 1930: broke British salt monopoly",
+          "First major movement with massive women's participation"
+        ],
+        "narration": "छह अप्रैल को गांधीजी ने नमक कानून तोड़ा। इस आंदोलन में महिलाओं ने पहली बार बड़ी संख्या में भाग लिया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1930 CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "On 12 March 1930 with 78 followers.",
+        "narration": "बारह मार्च 1930 को साबरमती आश्रम से दांडी यात्रा शुरू हुई। याद रखें, Sabarmati Ashram सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "From which ashram did the Dandi March start?",
+        "options": [
+          "Sabarmati Ashram",
+          "Sevagram",
+          "Shantiniketan"
+        ],
+        "answer": 0,
+        "explain": "On 12 March 1930 with 78 followers.",
+        "narration": "अब एक छोटा प्रश्न। छह अप्रैल को गांधीजी ने नमक कानून तोड़ा। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r5-round-table",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Gandhi-Irwin Pact & 3 Round Tables",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "1931 CE",
+        "headline": "Gandhi-Irwin Pact & 3 Round Tables",
+        "sub": "Talks in London over India's future",
+        "narration": "सन् 1931 के गांधी-इरविन समझौते के बाद सविनय अवज्ञा स्थगित हुई।"
+      },
+      {
+        "kind": "points",
+        "badge": "Round Table",
+        "headline": "Round Table: मुख्य बिंदु",
+        "points": [
+          "Gandhi-Irwin Pact (Mar 1931): Civil Disobedience paused",
+          "2nd Round Table (1931): Gandhi represented Congress alone",
+          "Poona Pact (1932) settled separate electorate dispute"
+        ],
+        "narration": "लंदन के दूसरे गोलमेज सम्मेलन में गांधीजी शामिल हुए और 1932 में पूना पैक्ट हुआ।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "1931 CE",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Signed before the 2nd Round Table Conference.",
+        "narration": "सन् 1931 के गांधी-इरविन समझौते के बाद सविनय अवज्ञा स्थगित हुई। याद रखें, Gandhi-Irwin Pact सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which 1931 pact paused Civil Disobedience?",
+        "options": [
+          "Gandhi-Irwin Pact",
+          "Lucknow Pact",
+          "Shimla Pact"
+        ],
+        "answer": 0,
+        "explain": "Signed before the 2nd Round Table Conference.",
+        "narration": "अब एक छोटा प्रश्न। लंदन के दूसरे गोलमेज सम्मेलन में गांधीजी शामिल हुए और 1932 में पूना पैक्ट हुआ। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r6-1937-42",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "1935 Act, 1937 Ministries & Cripps",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "Cripps 1942",
+        "headline": "1935 Act, 1937 Ministries & Cripps",
+        "sub": "War crisis forced new British offers",
+        "narration": "सन् 1937 में ग्यारह में से आठ प्रांतों में कांग्रेस की सरकारें बनीं।"
+      },
+      {
+        "kind": "points",
+        "badge": "1937–42",
+        "headline": "1937–42: मुख्य बिंदु",
+        "points": [
+          "1937: Congress won ministries in 8 of 11 provinces",
+          "1939: Ministries resigned over WWII inclusion",
+          "1942: Cripps Mission failed — Gandhi called 'post-dated cheque'"
+        ],
+        "narration": "पर द्वितीय विश्वयुद्ध में बिना पूछे भारत को शामिल करने पर इस्तीफा दिया और 1942 का क्रिप्स मिशन भी असफल रहा।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Cripps 1942",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "They resigned in 1939 protesting unilateral war entry.",
+        "narration": "सन् 1937 में ग्यारह में से आठ प्रांतों में कांग्रेस की सरकारें बनीं। याद रखें, 8 of 11 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "In how many provinces did Congress form govt in 1937?",
+        "options": [
+          "8 of 11",
+          "3 of 11",
+          "All 11"
+        ],
+        "answer": 0,
+        "explain": "They resigned in 1939 protesting unilateral war entry.",
+        "narration": "अब एक छोटा प्रश्न। पर द्वितीय विश्वयुद्ध में बिना पूछे भारत को शामिल करने पर इस्तीफा दिया और 1942 का क्रिप्स मिशन भी असफल रहा। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r7-qim",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "Quit India Movement: 'Do or Die'",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "8 Aug 1942",
+        "headline": "Quit India Movement: 'Do or Die'",
+        "sub": "Mass upsurge with underground heroes",
+        "narration": "आठ अगस्त 1942 को गांधीजी ने करो या मरो का नारा दिया।"
+      },
+      {
+        "kind": "points",
+        "badge": "QIM",
+        "headline": "QIM: मुख्य बिंदु",
+        "points": [
+          "Launched on 8 August 1942 in Bombay",
+          "Top leaders jailed overnight; youth led underground",
+          "Parallel 'independent' governments in Satara & Medinipur"
+        ],
+        "narration": "नेताओं की गिरफ्तारी के बाद युवाओं ने भूमिगत आंदोलन चलाया और सतारा में समानांतर सरकार बनाई।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "8 Aug 1942",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Satara Prati Sarkar lasted until 1945.",
+        "narration": "आठ अगस्त 1942 को गांधीजी ने करो या मरो का नारा दिया। याद रखें, Satara सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Where was a famous parallel govt run during 1942?",
+        "options": [
+          "Satara",
+          "Lahore",
+          "Madras"
+        ],
+        "answer": 0,
+        "explain": "Satara Prati Sarkar lasted until 1945.",
+        "narration": "अब एक छोटा प्रश्न। नेताओं की गिरफ्तारी के बाद युवाओं ने भूमिगत आंदोलन चलाया और सतारा में समानांतर सरकार बनाई। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch11x-r8-sources",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 11: Mahatma Gandhi and the National Movement",
+    "title": "6 Sources to Study Gandhi",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 11 · History",
+        "big": "Archives",
+        "headline": "6 Sources to Study Gandhi",
+        "sub": "Public voice vs private letters",
+        "narration": "गांधीजी को जानने के लिए सार्वजनिक और निजी दोनों स्रोत उपयोगी हैं।"
+      },
+      {
+        "kind": "points",
+        "badge": "Sources",
+        "headline": "Sources: मुख्य बिंदु",
+        "points": [
+          "Public speeches & Harijan newspaper articles",
+          "Private letters (e.g. Bunch of Old Letters by Nehru)",
+          "British Fortnightly Police Reports & autobiographies"
+        ],
+        "narration": "हरिजन अखबार, नेहरू का पत्र संग्रह और ब्रिटिश पुलिस की पाक्षिक रिपोर्टें इतिहास को जीवंत बनाती हैं।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Archives",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Harijan carried Gandhi's views across India.",
+        "narration": "गांधीजी को जानने के लिए सार्वजनिक और निजी दोनों स्रोत उपयोगी हैं। याद रखें, Harijan सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which newspaper did Gandhi edit for social reform?",
+        "options": [
+          "Harijan",
+          "Young India (only)",
+          "Kesari"
+        ],
+        "answer": 0,
+        "explain": "Harijan carried Gandhi's views across India.",
+        "narration": "अब एक छोटा प्रश्न। हरिजन अखबार, नेहरू का पत्र संग्रह और ब्रिटिश पुलिस की पाक्षिक रिपोर्टें इतिहास को जीवंत बनाती हैं। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r1-assembly",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "How the Constituent Assembly Formed",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "299 Members",
+        "headline": "How the Constituent Assembly Formed",
+        "sub": "11 sessions, 165 days of intense debate",
+        "narration": "कैबिनेट मिशन योजना के तहत 1946 में संविधान सभा बनी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Assembly",
+        "headline": "Assembly: मुख्य बिंदु",
+        "points": [
+          "Set up under Cabinet Mission Plan (1946)",
+          "Drafting Committee chaired by Dr. B.R. Ambedkar",
+          "Adopted 26 Nov 1949; came into force 26 Jan 1950"
+        ],
+        "narration": "डॉ. राजेंद्र प्रसाद अध्यक्ष और डॉ. भीमराव अंबेडकर प्रारूप समिति के अध्यक्ष थे। ग्यारह सत्रों में संविधान बना।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "299 Members",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Rajendra Prasad was President of the Assembly.",
+        "narration": "कैबिनेट मिशन योजना के तहत 1946 में संविधान सभा बनी। याद रखें, Dr. B.R. Ambedkar सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who chaired the Drafting Committee?",
+        "options": [
+          "Dr. B.R. Ambedkar",
+          "Dr. Rajendra Prasad",
+          "J.L. Nehru"
+        ],
+        "answer": 0,
+        "explain": "Rajendra Prasad was President of the Assembly.",
+        "narration": "अब एक छोटा प्रश्न। डॉ. राजेंद्र प्रसाद अध्यक्ष और डॉ. भीमराव अंबेडकर प्रारूप समिति के अध्यक्ष थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r2-objectives",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "Objectives Resolution (13 Dec 1946)",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "13 Dec 1946",
+        "headline": "Objectives Resolution (13 Dec 1946)",
+        "sub": "Nehru's vision blueprint for free India",
+        "narration": "तेरह दिसंबर 1946 को जवाहरलाल नेहरू ने उद्देश्य प्रस्ताव पेश किया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Objectives",
+        "headline": "Objectives: मुख्य बिंदु",
+        "points": [
+          "Declared India an Independent Sovereign Republic",
+          "Guaranteed justice, equality & freedom of thought",
+          "Safeguards promised for minorities & backward classes"
+        ],
+        "narration": "इसमें स्वतंत्र गणराज्य, न्याय, समानता और अल्पसंख्यकों की सुरक्षा की गारंटी दी गई। यही प्रस्तावना का आधार बना।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "13 Dec 1946",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Later shaped the Preamble of our Constitution.",
+        "narration": "तेरह दिसंबर 1946 को जवाहरलाल नेहरू ने उद्देश्य प्रस्ताव पेश किया। याद रखें, Jawaharlal Nehru सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who moved the Objectives Resolution in Dec 1946?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Sardar Patel",
+          "B.R. Ambedkar"
+        ],
+        "answer": 0,
+        "explain": "Later shaped the Preamble of our Constitution.",
+        "narration": "अब एक छोटा प्रश्न। इसमें स्वतंत्र गणराज्य, न्याय, समानता और अल्पसंख्यकों की सुरक्षा की गारंटी दी गई। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r3-separate-elect",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "Separate Electorates Rejected",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "Unified Vote",
+        "headline": "Separate Electorates Rejected",
+        "sub": "Patel called them a 'poison' dividing India",
+        "narration": "संविधान सभा में पृथक निर्वाचिका पर गंभीर बहस हुई।"
+      },
+      {
+        "kind": "points",
+        "badge": "Separate Elect",
+        "headline": "Separate Elect: मुख्य बिंदु",
+        "points": [
+          "B. Pocker Bahadur asked for separate electorates",
+          "Govind Ballabh Pant warned it isolated minorities",
+          "Sardar Patel urged building a united citizen nation"
+        ],
+        "narration": "सरदार पटेल और गोविंद बल्लभ पंत ने कहा कि इससे अल्पसंख्यक मुख्यधारा से कट जाएँगे। अंततः संयुक्त मतदान अपनाया गया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Unified Vote",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Assembly voted decisively for joint electorates.",
+        "narration": "संविधान सभा में पृथक निर्वाचिका पर गंभीर बहस हुई। याद रखें, Sardar Vallabhbhai Patel सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who argued separate electorates acted like 'poison'?",
+        "options": [
+          "Sardar Vallabhbhai Patel",
+          "B. Pocker Bahadur",
+          "J.B. Kripalani"
+        ],
+        "answer": 0,
+        "explain": "Assembly voted decisively for joint electorates.",
+        "narration": "अब एक छोटा प्रश्न। सरदार पटेल और गोविंद बल्लभ पंत ने कहा कि इससे अल्पसंख्यक मुख्यधारा से कट जाएँगे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r4-depressed",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "Rights of Depressed Castes & Dalits",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "Art 17",
+        "headline": "Rights of Depressed Castes & Dalits",
+        "sub": "Ending untouchability by constitutional law",
+        "narration": "दबे-कुचले वर्गों के लिए समान अधिकार और आरक्षण पर सहमति बनी।"
+      },
+      {
+        "kind": "points",
+        "badge": "Depressed",
+        "headline": "Depressed: मुख्य बिंदु",
+        "points": [
+          "Dakshayani Velayudhan opposed separate electorates",
+          "N.G. Ranga urged protecting the 'poor peasant' majority",
+          "Ambedkar demanded abolition of untouchability (Art 17)"
+        ],
+        "narration": "दक्षायनी वेलायुधन ने नैतिक सुरक्षा पर बल दिया और अनुच्छेद 17 द्वारा अस्पृश्यता को समाप्त किया गया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Art 17",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Reservation in jobs & legislatures backed it up.",
+        "narration": "दबे-कुचले वर्गों के लिए समान अधिकार और आरक्षण पर सहमति बनी। याद रखें, Article 17 सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which article abolished untouchability in India?",
+        "options": [
+          "Article 17",
+          "Article 14",
+          "Article 21"
+        ],
+        "answer": 0,
+        "explain": "Reservation in jobs & legislatures backed it up.",
+        "narration": "अब एक छोटा प्रश्न। दक्षायनी वेलायुधन ने नैतिक सुरक्षा पर बल दिया और अनुच्छेद 17 द्वारा अस्पृश्यता को समाप्त किया गया। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r5-3-lists",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "Centre vs States: The 3 Lists",
+    "theme": "carnelian",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "3 Lists",
+        "headline": "Centre vs States: The 3 Lists",
+        "sub": "Strong Centre with clear state powers",
+        "narration": "केंद्र और राज्यों के बीच शक्तियों को तीन सूचियों में बाँटा गया।"
+      },
+      {
+        "kind": "points",
+        "badge": "3 Lists",
+        "headline": "3 Lists: मुख्य बिंदु",
+        "points": [
+          "Union List (defence, railways, currency)",
+          "State List (police, agriculture, health)",
+          "Concurrent List (education, forests — both legislate)"
+        ],
+        "narration": "संघ सूची में रक्षा और मुद्रा, राज्य सूची में कृषि व पुलिस, और समवर्ती सूची में शिक्षा व वन जैसे विषय रखे गए।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "3 Lists",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Ambedkar favoured a strong united Centre.",
+        "narration": "केंद्र और राज्यों के बीच शक्तियों को तीन सूचियों में बाँटा गया। याद रखें, Union List सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Under which list does 'Defence' fall?",
+        "options": [
+          "Union List",
+          "State List",
+          "Concurrent List"
+        ],
+        "answer": 0,
+        "explain": "Ambedkar favoured a strong united Centre.",
+        "narration": "अब एक छोटा प्रश्न। संघ सूची में रक्षा और मुद्रा, राज्य सूची में कृषि व पुलिस, और समवर्ती सूची में शिक्षा व वन जैसे विषय रखे गए। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r6-state-voice",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "K. Santhanam's Warning for States",
+    "theme": "terracotta",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "Fiscal Balance",
+        "headline": "K. Santhanam's Warning for States",
+        "sub": "Too weak states could break under strain",
+        "narration": "मद्रास के के. संथानम ने राज्यों को अधिक आर्थिक अधिकार देने की माँग की।"
+      },
+      {
+        "kind": "points",
+        "badge": "State Voice",
+        "headline": "State Voice: मुख्य बिंदु",
+        "points": [
+          "Santhanam warned Centre might break under excess burden",
+          "Demanded more tax powers for states",
+          "T.T. Krishnamachari & Gopalaswami backed strong Centre"
+        ],
+        "narration": "उन्होंने चेताया कि अगर केंद्र पर सारा बोझ डाल दिया गया तो व्यवस्था टूट सकती है।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Fiscal Balance",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Spoke passionately for stronger state finances.",
+        "narration": "मद्रास के के. संथानम ने राज्यों को अधिक आर्थिक अधिकार देने की माँग की। याद रखें, K. Santhanam सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who warned an overburdened Centre could break down?",
+        "options": [
+          "K. Santhanam",
+          "K.M. Munshi",
+          "R.V. Dhulekar"
+        ],
+        "answer": 0,
+        "explain": "Spoke passionately for stronger state finances.",
+        "narration": "अब एक छोटा प्रश्न। उन्होंने चेताया कि अगर केंद्र पर सारा बोझ डाल दिया गया तो व्यवस्था टूट सकती है। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r7-language",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "Hindi vs Hindustani Debate",
+    "theme": "sandstone",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "343(1)",
+        "headline": "Hindi vs Hindustani Debate",
+        "sub": "Compromise avoided linguistic rift",
+        "narration": "राष्ट्रभाषा के प्रश्न पर हिंदी और हिंदुस्तानी के बीच तीखी बहस हुई।"
+      },
+      {
+        "kind": "points",
+        "badge": "Language",
+        "headline": "Language: मुख्य बिंदु",
+        "points": [
+          "R.V. Dhulekar fiercely backed Hindi in Devanagari",
+          "Gandhi preferred Hindustani (Hindi + Urdu blend)",
+          "Compromise: Hindi official; English continued 15 years"
+        ],
+        "narration": "गांधीजी हिंदी-उर्दू के मेल हिंदुस्तानी के पक्ष में थे। अंततः देवनागरी हिंदी को राजभाषा और अंग्रेजी को सह-भाषा रखा गया।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "343(1)",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "A shared blend uniting North, South & faiths.",
+        "narration": "राष्ट्रभाषा के प्रश्न पर हिंदी और हिंदुस्तानी के बीच तीखी बहस हुई। याद रखें, Hindustani सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Which blend did Mahatma Gandhi favour as national language?",
+        "options": [
+          "Hindustani",
+          "Sanskrit only",
+          "English"
+        ],
+        "answer": 0,
+        "explain": "A shared blend uniting North, South & faiths.",
+        "narration": "अब एक छोटा प्रश्न। गांधीजी हिंदी-उर्दू के मेल हिंदुस्तानी के पक्ष में थे। सही उत्तर चुनिए।"
+      }
+    ]
+  },
+  {
+    "id": "his12-ch12x-r8-advisors",
+    "type": "reel",
+    "class_level": "12",
+    "subject": "History",
+    "chapter": "Ch 12: Framing the Constitution",
+    "title": "6 Unsung Heroes Behind the Text",
+    "theme": "maroon",
+    "duration_sec": 35,
+    "slides": [
+      {
+        "kind": "hook",
+        "badge": "Ch 12 · History",
+        "big": "Teamwork",
+        "headline": "6 Unsung Heroes Behind the Text",
+        "sub": "Not just politicians — brilliant legal minds",
+        "narration": "संविधान बनाने में कई विद्वानों ने पर्दे के पीछे बड़ा योगदान दिया।"
+      },
+      {
+        "kind": "points",
+        "badge": "Advisors",
+        "headline": "Advisors: मुख्य बिंदु",
+        "points": [
+          "B.N. Rau: Constitutional Advisor who prepared initial draft",
+          "S.N. Mukherjee: Chief Draftsman putting ideas into law",
+          "A.K. Aiyar & K.M. Munshi: Drafting Committee pillars"
+        ],
+        "narration": "बी.एन. राव संवैधानिक सलाहकार थे और एस.एन. मुखर्जी मुख्य प्रारूपकार थे जिन्होंने विचारों को कानूनी भाषा दी।"
+      },
+      {
+        "kind": "stat",
+        "badge": "Exam Key",
+        "big": "Teamwork",
+        "headline": "परीक्षा में क्या याद रखें",
+        "sub": "Studied constitutions worldwide for the draft.",
+        "narration": "संविधान बनाने में कई विद्वानों ने पर्दे के पीछे बड़ा योगदान दिया। याद रखें, B.N. Rau सही उत्तर से जुड़ा मुख्य तथ्य है।"
+      },
+      {
+        "kind": "quiz",
+        "badge": "Quick Recall",
+        "question": "Who served as the Constitutional Advisor to the Assembly?",
+        "options": [
+          "B.N. Rau",
+          "S.N. Mukherjee",
+          "C. Rajagopalachari"
+        ],
+        "answer": 0,
+        "explain": "Studied constitutions worldwide for the draft.",
+        "narration": "अब एक छोटा प्रश्न। बी.एन. राव संवैधानिक सलाहकार थे और एस.एन. मुखर्जी मुख्य प्रारूपकार थे जिन्होंने विचारों को कानूनी भाषा दी। सही उत्तर चुनिए।"
+      }
+    ]
+  }
+]
