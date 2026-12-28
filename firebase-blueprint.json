@@ -74,6 +74,10 @@
         "batchName": { "type": "string", "minLength": 1, "maxLength": 120 },
         "classLevel": { "type": "string", "maxLength": 20 },
         "optionLabel": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "parentPhone": { "type": "string", "maxLength": 30 },
+        "school": { "type": "string", "maxLength": 120 },
         "active": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
@@ -175,6 +179,43 @@
         "email": { "type": "string", "maxLength": 200 }
       },
       "required": ["email"]
+    },
+    "SmartboardDoc": {
+      "title": "SmartboardDoc",
+      "description": "Metadata for a teacher-authored smartboard PDF lesson, chapter board, or blank whiteboard deck.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerTeacherEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "ownerTeacherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "sourceType": { "type": "string", "enum": ["upload", "chapter_pdf", "blank"] },
+        "sourceUrl": { "type": "string", "maxLength": 600 },
+        "serverFileId": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 40 },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "chapterId": { "type": "string", "maxLength": 120 },
+        "chapterName": { "type": "string", "maxLength": 180 },
+        "batchId": { "type": "string", "maxLength": 80 },
+        "pageOrder": { "type": "array" },
+        "pageCount": { "type": "integer" },
+        "sharedWithStudents": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerTeacherEmail", "ownerTeacherName", "title", "sourceType", "pageOrder", "pageCount", "sharedWithStudents", "createdAt", "updatedAt"]
+    },
+    "SmartboardPage": {
+      "title": "SmartboardPage",
+      "description": "Per-page compact normalized vector annotation layer for a SmartboardDoc.",
+      "type": "object",
+      "properties": {
+        "pageKey": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectsJson": { "type": "string", "maxLength": 700000 },
+        "version": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pageKey", "objectsJson", "version", "updatedAt"]
     }
   },
   "firestore": {
@@ -217,6 +258,14 @@
     "/doubts/{doubtId}": {
       "schema": { "$ref": "#/entities/Doubt" },
       "description": "Student doubts and teacher/admin replies."
+    },
+    "/smartboardDocs/{docId}": {
+      "schema": { "$ref": "#/entities/SmartboardDoc" },
+      "description": "Smartboard PDF and whiteboard document metadata owned by teachers/admins; read-only for signed-in students when sharedWithStudents is true."
+    },
+    "/smartboardDocs/{docId}/pages/{pageKey}": {
+      "schema": { "$ref": "#/entities/SmartboardPage" },
+      "description": "Per-page vector annotations (strokes, shapes, mind map nodes/edges, text boxes, sticky notes)."
     }
   }
 }

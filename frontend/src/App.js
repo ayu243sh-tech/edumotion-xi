@@ -31,6 +31,7 @@ import Admin from "@/pages/Admin";
 import Profile from "@/pages/Profile";
 import TeacherPanel from "@/pages/TeacherPanel";
 import TeacherProfile from "@/pages/TeacherProfile";
+import BoardViewer from "@/pages/BoardViewer";
 import {
   PrivacyPolicy,
   TermsOfService,
@@ -58,6 +59,11 @@ function App() {
       <div className="App">
         <BrowserRouter>
           <Routes>
+            {/* Dedicated full-screen workspaces without student header/footer/FABs */}
+            <Route path="/teacher" element={<TeacherPanel />} />
+            <Route path="/teacher/*" element={<TeacherPanel />} />
+            <Route path="/board/:docId" element={<BoardViewer />} />
+
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
               <Route path="/search" element={<Search />} />
@@ -81,7 +87,6 @@ function App() {
               <Route path="/portal/test/:testId" element={<PortalTest />} />
               <Route path="/portal/:batchId" element={<PortalBatch />} />
               <Route path="/profile" element={<Profile />} />
-              <Route path="/teacher" element={<TeacherPanel />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms" element={<TermsOfService />} />

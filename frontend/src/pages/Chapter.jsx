@@ -6,8 +6,10 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Download, RotateCw, CheckCircle2, ArrowRight, FileText, Video, Clock } from "lucide-react";
+import { Download, RotateCw, CheckCircle2, ArrowRight, FileText, Video, Clock, PenTool } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/lib/useAuth";
+import { fetchSharedSmartboardDocsForChapter } from "@/lib/smartboardDb";
 
 function isPlaceholderUrl(url, kind) {
   const s = String(url || "").trim();
@@ -103,7 +105,9 @@ function StructuredNoteView({ note }) {
 
 export default function Chapter() {
   const { chapterId } = useParams();
+  const user = useAuth();
   const [chapter, setChapter] = useState(null);
+  const [sharedBoards, setSharedBoards] = useState([]);
   const [flipIdx, setFlipIdx] = useState(null);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [showQuizResult, setShowQuizResult] = useState(false);
@@ -112,6 +116,16 @@ export default function Chapter() {
   const [chapterProgress, setChapterProgress] = useState(0);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    if (!user || !chapterId) {
+      setSharedBoards([]);
+      return;
+    }
+    fetchSharedSmartboardDocsForChapter(chapterId)
+      .then((rows) => setSharedBoards(rows))
+      .catch(() => setSharedBoards([]));
+  }, [user, chapterId]);
 
   const refreshProgress = () => {
     try {
@@ -259,6 +273,33 @@ export default function Chapter() {
             </TabsContent>
 
             <TabsContent value="notes" className="mt-6 space-y-5">
+              {sharedBoards.length > 0 && (
+                <div className="bg-[#FDF2F2] rounded-[20px] border border-[#7B1E1E]/20 p-5 space-y-3" data-testid="chapter-shared-boards">
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-mono-em text-[#7B1E1E]">
+                    <PenTool className="w-3.5 h-3.5" /> Teacher Annotated Board Notes
+                  </div>
+                  <div className="space-y-2.5">
+                    {sharedBoards.map((b) => (
+                      <Link
+                        key={b.id}
+                        to={`/board/${b.id}`}
+                        className="flex items-center justify-between gap-3 bg-white rounded-xl border border-[#E7E5E4] hover:border-[#7B1E1E] px-4 py-3 transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-display font-bold text-sm text-[#292524] truncate">{b.title}</div>
+                          <div className="text-xs text-[#78716C] mt-0.5">
+                            By {b.ownerTeacherName || "Teacher"} · {b.pageCount || 1} page{(b.pageCount || 1) === 1 ? "" : "s"} · Read-only PDF
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-xs font-semibold text-[#7B1E1E] inline-flex items-center gap-1">
+                          View <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {hasStructuredNote && <StructuredNoteView note={chapter.structured_note} />}
 
               {hasValidPdf && !pdfMissing ? (

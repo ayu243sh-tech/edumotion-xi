@@ -29,6 +29,7 @@ import {
   generateActivationCode,
   makeStudentId,
   setTeacherActive,
+  syncAllBatchRosterContacts,
   updateEnrollmentDecision,
   upsertTeacher,
 } from "@/lib/firestoreDb";
@@ -568,6 +569,7 @@ export function TeachersTab() {
   const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [syncingContacts, setSyncingContacts] = useState(false);
   const [err, setErr] = useState("");
   const [okMsg, setOkMsg] = useState("");
   const [editing, setEditing] = useState(false);
@@ -695,14 +697,36 @@ export function TeachersTab() {
               {editing ? "Edit teacher access" : "Add a restricted teacher"}
             </div>
             <p className="text-xs text-[#78716C] mt-0.5">
-              Teachers can only manage assigned batches (classes, announcements, notes/HW, doubts, and Student Name + EMX ID). They never see emails, phone numbers, or payments.
+              Teachers only see their assigned batches, subjects, doubts, and enrolled students (with contact info for coordination — never payment records or other batches).
             </p>
           </div>
-          {editing && (
-            <button type="button" onClick={resetForm} className={BTN}>
-              Cancel edit
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={syncingContacts}
+              onClick={async () => {
+                setSyncingContacts(true);
+                setErr("");
+                setOkMsg("");
+                try {
+                  const count = await syncAllBatchRosterContacts();
+                  setOkMsg(`Synced contact info for ${count} batch roster student record(s).`);
+                } catch {
+                  setErr("Could not sync student contacts right now.");
+                } finally {
+                  setSyncingContacts(false);
+                }
+              }}
+              className={BTN}
+            >
+              {syncingContacts ? "Syncing…" : "Sync Student Contacts"}
             </button>
-          )}
+            {editing && (
+              <button type="button" onClick={resetForm} className={BTN}>
+                Cancel edit
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-3">

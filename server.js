@@ -1683,6 +1683,287 @@ api.delete("/portal/account", requireUser, (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- Smartboard PDF Storage & Safe External Proxy ----------
+const dnsPromises = require("dns").promises;
+const netMod = require("net");
+const SMARTBOARD_PDF_DIR = path.resolve(__dirname, "data", "teacher_pdfs");
+const SMARTBOARD_FILE_RE = /^sb_[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.pdf$/;
+const SMARTBOARD_MAX_BYTES = 25 * 1024 * 1024;
+const ALLOWED_PDF_HOSTS = new Set([
+  "drive.google.com",
+  "docs.google.com",
+  "ncert.nic.in",
+  "epathshala.nic.in",
+  "storage.googleapis.com",
+]);
+
+function ensureSmartboardDir() {
+  if (!fs.existsSync(SMARTBOARD_PDF_DIR)) {
+    fs.mkdirSync(SMARTBOARD_PDF_DIR, { recursive: true });
+  }
+}
+ensureSmartboardDir();
+
+function safeSmartboardPath(fileName) {
+  const resolved = path.resolve(SMARTBOARD_PDF_DIR, fileName);
+  if (!resolved.startsWith(SMARTBOARD_PDF_DIR + path.sep)) return null;
+  return resolved;
+}
+
+function getFirebaseConfigSafe() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, "firebase-applet-config.json"), "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+function toTeacherDocKey(email) {
+  return String(email || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
+}
+
+async function isAuthorizedTeacherOrAdmin(req) {
+  if (!req.user) return false;
+  if (isAdminUser(req.user)) return true;
+  if (!req.user.email || !req.user.email_verified || !req.headers.authorization) return false;
+  const cfg = getFirebaseConfigSafe();
+  const projectId = process.env.FIREBASE_PROJECT_ID || cfg.projectId || "";
+  const databaseId = cfg.firestoreDatabaseId || "(default)";
+  if (!projectId) return false;
+  const tKey = toTeacherDocKey(req.user.email);
+  if (!tKey) return false;
+  try {
+    const restUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/${encodeURIComponent(databaseId)}/documents/teachers/${encodeURIComponent(tKey)}`;
+    const r = await fetch(restUrl, {
+      headers: { Authorization: req.headers.authorization },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) return false;
+    const doc = await r.json();
+    const active = Boolean(doc?.fields?.active?.booleanValue);
+    const email = String(doc?.fields?.email?.stringValue || "").toLowerCase();
+    return active && email === String(req.user.email).toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+function isPrivateOrReservedIp(ip) {
+  const family = netMod.isIP(ip);
+  if (family === 4) {
+    const p = ip.split(".").map(Number);
+    if (p[0] === 0 || p[0] === 10 || p[0] === 127) return true;
+    if (p[0] === 169 && p[1] === 254) return true;
+    if (p[0] === 172 && p[1] >= 16 && p[1] <= 31) return true;
+    if (p[0] === 192 && p[1] === 168) return true;
+    if (p[0] >= 224) return true;
+    return false;
+  }
+  if (family === 6) {
+    const low = ip.toLowerCase();
+    if (low === "::1" || low === "::" || low.startsWith("fc") || low.startsWith("fd") || low.startsWith("fe80")) return true;
+    if (low.startsWith("::ffff:")) return isPrivateOrReservedIp(low.slice(7));
+    return false;
+  }
+  return true;
+}
+
+function isAllowedPdfHost(hostname) {
+  const h = String(hostname || "").toLowerCase();
+  return ALLOWED_PDF_HOSTS.has(h) || h.endsWith(".googleusercontent.com");
+}
+
+function normalizeDrivePdfUrl(rawUrl) {
+  let u;
+  try {
+    u = new URL(String(rawUrl || "").trim());
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:") return null;
+  if (!isAllowedPdfHost(u.hostname)) return null;
+  if (u.hostname === "drive.google.com") {
+    const m = u.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (m) {
+      return new URL(`https://drive.google.com/uc?export=download&id=${encodeURIComponent(m[1])}`);
+    }
+    const idParam = u.searchParams.get("id");
+    if (idParam && /^[a-zA-Z0-9_-]+$/.test(idParam) && u.pathname.startsWith("/open")) {
+      return new URL(`https://drive.google.com/uc?export=download&id=${encodeURIComponent(idParam)}`);
+    }
+  }
+  return u;
+}
+
+function looksLikePdf(buf) {
+  return Buffer.isBuffer(buf) && buf.length >= 5 && buf.subarray(0, 5).toString("ascii") === "%PDF-";
+}
+
+api.post(
+  "/smartboard/pdfs/upload",
+  requireUser,
+  rateLimit({ keyPrefix: "sb_upload", max: 30, windowMs: 60 * 1000 }),
+  express.raw({ type: ["application/pdf", "application/octet-stream"], limit: "25mb" }),
+  async (req, res) => {
+    try {
+      const allowed = await isAuthorizedTeacherOrAdmin(req);
+      if (!allowed) {
+        return res.status(403).json({ detail: "Only active teachers or admins can upload Smartboard PDFs." });
+      }
+      const buf = req.body;
+      if (!Buffer.isBuffer(buf) || buf.length < 10 || buf.length > SMARTBOARD_MAX_BYTES) {
+        return res.status(400).json({ detail: "PDF file must be between 10 bytes and 25 MB." });
+      }
+      if (!looksLikePdf(buf)) {
+        return res.status(400).json({ detail: "Invalid PDF file. Please upload a genuine .pdf document." });
+      }
+      ensureSmartboardDir();
+      const fileId = `sb_${crypto.randomUUID()}.pdf`;
+      const pdfPath = safeSmartboardPath(fileId);
+      const metaPath = safeSmartboardPath(`${fileId}.meta.json`);
+      if (!pdfPath || !metaPath) {
+        return res.status(400).json({ detail: "Could not prepare storage path." });
+      }
+      await fs.promises.writeFile(pdfPath, buf);
+      await fs.promises.writeFile(
+        metaPath,
+        JSON.stringify({
+          fileId,
+          ownerUid: req.user.uid,
+          ownerEmail: req.user.email || "",
+          size: buf.length,
+          uploadedAt: new Date().toISOString(),
+        }),
+        "utf8"
+      );
+      return res.json({ fileId, size: buf.length, mime: "application/pdf" });
+    } catch {
+      return res.status(500).json({ detail: "Failed to save PDF. Please try again." });
+    }
+  }
+);
+
+api.get(
+  "/smartboard/pdfs/:fileId",
+  requireUser,
+  rateLimit({ keyPrefix: "sb_read", max: 180, windowMs: 60 * 1000 }),
+  (req, res) => {
+    const fileId = String(req.params.fileId || "");
+    if (!SMARTBOARD_FILE_RE.test(fileId)) {
+      return res.status(400).json({ detail: "Invalid PDF identifier." });
+    }
+    const pdfPath = safeSmartboardPath(fileId);
+    if (!pdfPath || !fs.existsSync(pdfPath)) {
+      return res.status(404).json({ detail: "PDF file not found." });
+    }
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Cache-Control", "private, max-age=3600");
+    res.sendFile(pdfPath);
+  }
+);
+
+api.delete(
+  "/smartboard/pdfs/:fileId",
+  requireUser,
+  rateLimit({ keyPrefix: "sb_del", max: 40, windowMs: 60 * 1000 }),
+  async (req, res) => {
+    const fileId = String(req.params.fileId || "");
+    if (!SMARTBOARD_FILE_RE.test(fileId)) {
+      return res.status(400).json({ detail: "Invalid PDF identifier." });
+    }
+    const pdfPath = safeSmartboardPath(fileId);
+    const metaPath = safeSmartboardPath(`${fileId}.meta.json`);
+    if (!pdfPath || !metaPath) {
+      return res.status(400).json({ detail: "Invalid PDF path." });
+    }
+    let ownerUid = "";
+    if (fs.existsSync(metaPath)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+        ownerUid = meta.ownerUid || "";
+      } catch { /* ignore */ }
+    }
+    if (!isAdminUser(req.user) && (!ownerUid || ownerUid !== req.user.uid)) {
+      return res.status(403).json({ detail: "You do not have permission to delete this PDF." });
+    }
+    try {
+      if (fs.existsSync(pdfPath)) await fs.promises.unlink(pdfPath);
+      if (fs.existsSync(metaPath)) await fs.promises.unlink(metaPath);
+      return res.json({ ok: true });
+    } catch {
+      return res.status(500).json({ detail: "Could not delete PDF." });
+    }
+  }
+);
+
+api.get(
+  "/smartboard/proxy-pdf",
+  requireUser,
+  rateLimit({ keyPrefix: "sb_proxy", max: 40, windowMs: 60 * 1000 }),
+  async (req, res) => {
+    const targetUrl = normalizeDrivePdfUrl(req.query.url);
+    if (!targetUrl) {
+      return res.status(400).json({ detail: "Only supported HTTPS PDF links (Google Drive / NCERT) can be fetched directly. You can also upload the PDF from your device." });
+    }
+    try {
+      const resolved = await dnsPromises.lookup(targetUrl.hostname, { all: true });
+      if (!resolved.length || resolved.some((r) => isPrivateOrReservedIp(r.address))) {
+        return res.status(403).json({ detail: "This link cannot be fetched." });
+      }
+    } catch {
+      return res.status(422).json({ detail: "Could not resolve the PDF link host." });
+    }
+    try {
+      let currentUrl = targetUrl;
+      let resp = null;
+      for (let hops = 0; hops < 4; hops++) {
+        resp = await fetch(currentUrl.toString(), {
+          redirect: "manual",
+          signal: AbortSignal.timeout(15000),
+          headers: { "User-Agent": "EduMotionXI-Smartboard/1.0" },
+        });
+        if ([301, 302, 303, 307, 308].includes(resp.status)) {
+          const loc = resp.headers.get("location");
+          if (!loc) break;
+          const nextU = new URL(loc, currentUrl);
+          if (nextU.protocol !== "https:" || !isAllowedPdfHost(nextU.hostname)) {
+            return res.status(422).json({ detail: "PDF link redirected to an unsupported host. Please upload the PDF directly from your device." });
+          }
+          const nextAddrs = await dnsPromises.lookup(nextU.hostname, { all: true });
+          if (!nextAddrs.length || nextAddrs.some((r) => isPrivateOrReservedIp(r.address))) {
+            return res.status(403).json({ detail: "Redirect target blocked." });
+          }
+          currentUrl = nextU;
+          continue;
+        }
+        break;
+      }
+      if (!resp || !resp.ok) {
+        return res.status(422).json({ detail: "External PDF could not be loaded automatically. Please download it and upload directly to Smartboard." });
+      }
+      const lenHeader = Number(resp.headers.get("content-length") || 0);
+      if (lenHeader > SMARTBOARD_MAX_BYTES) {
+        return res.status(413).json({ detail: "PDF exceeds the 25 MB limit." });
+      }
+      const arr = await resp.arrayBuffer();
+      const buf = Buffer.from(arr);
+      if (buf.length > SMARTBOARD_MAX_BYTES) {
+        return res.status(413).json({ detail: "PDF exceeds the 25 MB limit." });
+      }
+      if (!looksLikePdf(buf)) {
+        return res.status(422).json({ detail: "Google Drive blocked direct PDF access for this file. Please upload the PDF from your device to annotate it smoothly." });
+      }
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      res.setHeader("Cache-Control", "private, max-age=1800");
+      return res.send(buf);
+    } catch {
+      return res.status(422).json({ detail: "Could not fetch external PDF. Please upload the PDF from your device instead." });
+    }
+  }
+);
+
 app.use("/api", api);
 
 // Serve built React frontend

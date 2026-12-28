@@ -346,23 +346,41 @@ export async function fetchMyEnrollments(uid) {
   return [];
 }
 
-export async function syncBatchRosterFromEnrollment(row, active) {
+export async function syncBatchRosterFromEnrollment(row, active, studentProfile = null) {
   if (!row?.uid || !row?.batchId) return;
   const rosterId = `${row.uid}_${row.batchId}`;
   const path = `batchRosters/${rosterId}`;
   try {
+    let profile = studentProfile;
+    if (!profile) {
+      try {
+        const sSnap = await getDoc(doc(db, "students", row.uid));
+        if (sSnap.exists()) profile = sSnap.data();
+      } catch {
+        profile = null;
+      }
+    }
     const ref = doc(db, "batchRosters", rosterId);
     const snap = await getDoc(ref);
-    const studentId = clamp(row.studentId || makeStudentId(row.uid), 32);
+    const studentId = clamp(row.studentId || profile?.studentId || makeStudentId(row.uid), 32);
+    const email = clamp(row.email || profile?.email || "", 200);
+    const phone = clamp(row.phone || profile?.phone || "", 30);
+    const parentPhone = clamp(profile?.parentPhone || "", 30);
+    const school = clamp(profile?.school || "", 120);
+
     if (!snap.exists()) {
       await setDoc(ref, {
         uid: row.uid,
         studentId,
-        studentName: clamp(row.studentName || "Student", 120),
+        studentName: clamp(row.studentName || profile?.name || "Student", 120),
         batchId: clamp(row.batchId, 80),
         batchName: clamp(row.batchName || row.batchId, 120),
-        classLevel: clamp(row.classLevel || "", 20),
+        classLevel: clamp(row.classLevel || profile?.classLevel || "", 20),
         optionLabel: clamp(row.optionLabel || "", 80),
+        email,
+        phone,
+        parentPhone,
+        school,
         active: Boolean(active),
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -370,10 +388,14 @@ export async function syncBatchRosterFromEnrollment(row, active) {
     } else {
       await updateDoc(ref, {
         studentId,
-        studentName: clamp(row.studentName || "Student", 120),
+        studentName: clamp(row.studentName || profile?.name || "Student", 120),
         batchName: clamp(row.batchName || row.batchId, 120),
-        classLevel: clamp(row.classLevel || "", 20),
+        classLevel: clamp(row.classLevel || profile?.classLevel || "", 20),
         optionLabel: clamp(row.optionLabel || "", 80),
+        email,
+        phone,
+        parentPhone,
+        school,
         active: Boolean(active),
         updatedAt: serverTimestamp(),
       });
@@ -381,6 +403,81 @@ export async function syncBatchRosterFromEnrollment(row, active) {
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
+}
+
+export async function syncAllBatchRosterContacts() {
+  const [enrSnap, stuSnap, rosSnap] = await Promise.all([
+    getDocs(query(collection(db, "enrollments"), limit(300))),
+    getDocs(query(collection(db, "students"), limit(300))),
+    getDocs(query(collection(db, "batchRosters"), limit(300))),
+  ]);
+  const stuMap = new Map();
+  stuSnap.docs.forEach((d) => stuMap.set(d.id, d.data()));
+  const enrMap = new Map();
+  enrSnap.docs.forEach((d) => {
+    const r = d.data();
+    if (r?.uid && r?.batchId) enrMap.set(`${r.uid}_${r.batchId}`, r);
+  });
+
+  let updated = 0;
+  for (const d of rosSnap.docs) {
+    const r = d.data();
+    const key = d.id;
+    const stu = stuMap.get(r.uid) || {};
+    const enr = enrMap.get(key) || {};
+    const patch = {
+      studentId: clamp(r.studentId || stu.studentId || enr.studentId || makeStudentId(r.uid), 32),
+      studentName: clamp(r.studentName || stu.name || enr.studentName || "Student", 120),
+      batchName: clamp(r.batchName || enr.batchName || r.batchId, 120),
+      classLevel: clamp(r.classLevel || stu.classLevel || enr.classLevel || "", 20),
+      optionLabel: clamp(r.optionLabel || enr.optionLabel || "", 80),
+      email: clamp(enr.email || stu.email || r.email || "", 200),
+      phone: clamp(enr.phone || stu.phone || r.phone || "", 30),
+      parentPhone: clamp(stu.parentPhone || r.parentPhone || "", 30),
+      school: clamp(stu.school || r.school || "", 120),
+      active: r.active !== false,
+      updatedAt: serverTimestamp(),
+    };
+    await updateDoc(doc(db, "batchRosters", d.id), patch);
+    updated++;
+  }
+  // Ensure accepted enrollments have a roster entry even if created earlier
+  for (const d of enrSnap.docs) {
+    const r = d.data();
+    if (r.status === "accepted" && r.uid && r.batchId) {
+      const rid = `${r.uid}_${r.batchId}`;
+      const already = rosSnap.docs.some((x) => x.id === rid);
+      if (!already) {
+        await syncBatchRosterFromEnrollment(r, true, stuMap.get(r.uid) || null);
+        updated++;
+      }
+    }
+  }
+  return updated;
+}
+
+export async function fetchTeacherCockpitData(batchIds = []) {
+  const uniqueIds = [...new Set((batchIds || []).filter(Boolean))].slice(0, 15);
+  if (uniqueIds.length === 0) return { classes: [], openDoubts: [], rosters: [] };
+
+  const [clsRes, dbtRes, rosRes] = await Promise.all([
+    Promise.allSettled(uniqueIds.map((bid) => fetchBatchClasses(bid))),
+    Promise.allSettled(uniqueIds.map((bid) => fetchBatchDoubts(bid))),
+    Promise.allSettled(uniqueIds.map((bid) => fetchBatchRoster(bid))),
+  ]);
+
+  const classes = clsRes
+    .filter((r) => r.status === "fulfilled")
+    .flatMap((r) => r.value || []);
+  const allDoubts = dbtRes
+    .filter((r) => r.status === "fulfilled")
+    .flatMap((r) => r.value || []);
+  const rosters = rosRes
+    .filter((r) => r.status === "fulfilled")
+    .flatMap((r) => r.value || []);
+
+  const openDoubts = sortByCreatedDesc(allDoubts.filter((d) => d.status === "open"));
+  return { classes, openDoubts, rosters };
 }
 
 export async function fetchBatchRoster(batchId) {

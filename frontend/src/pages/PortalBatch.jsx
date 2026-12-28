@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowRight, Check, ClipboardList, Clock, FileText, Megaphone } from "lucide-react";
+import { ArrowRight, Check, ClipboardList, Clock, FileText, Megaphone, PenTool } from "lucide-react";
 import { useAuth } from "@/lib/useAuth";
 import { InlineLogin } from "@/components/DoubtBox";
 import StatusPill from "@/components/StatusPill";
 import { fmtDate, fmtDateTime } from "@/lib/liveTime";
 import { errText, ppost, useLoad } from "@/lib/portalApi";
+import { fetchSharedSmartboardDocsForBatch } from "@/lib/smartboardDb";
 
 const CARD = "bg-white rounded-[20px] border border-[#E7E5E4] bento-shadow";
 const TABS = [["overview", "Overview"], ["classes", "Classes"], ["materials", "Study material"], ["homework", "Homework"], ["tests", "Tests"]];
@@ -131,31 +132,68 @@ function ClassesTab({ user, batchId }) {
 function MaterialsTab({ user, batchId }) {
   const { data, loading, error } = useLoad(user, `/portal/batch/${batchId}/resources`);
   const [subj, setSubj] = useState("all");
+  const [boards, setBoards] = useState([]);
+
+  useEffect(() => {
+    if (!user || !batchId) return;
+    fetchSharedSmartboardDocsForBatch(batchId)
+      .then((rows) => setBoards(rows))
+      .catch(() => setBoards([]));
+  }, [user, batchId]);
+
   if (loading) return null;
   if (error) return <Empty>{error}</Empty>;
   const items = data.filter((r) => subj === "all" || r.subject === subj);
   return (
-    <>
-      <Chips items={[...new Set(data.map((r) => r.subject))]} value={subj} onChange={setSubj} />
-      {items.length === 0 ? <Empty>Slides and notes will appear here after each class.</Empty> : (
-        <div className="grid md:grid-cols-2 gap-4">
-          {items.map((r) => (
-            <div key={r.id} className={`${CARD} p-5`}>
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#78716C]">
-                <FileText className="w-3.5 h-3.5" /> {KIND[r.kind] || "Material"} · {r.subject}{r.chapter ? ` · ${r.chapter}` : ""}
-              </div>
-              <div className="font-display font-semibold mt-2">{r.title}</div>
-              {r.description && <div className="text-sm text-[#57534E] mt-1">{r.description}</div>}
-              {r.url && (
-                <a href={r.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-[#7B1E1E]">
-                  Open <ArrowRight className="w-4 h-4" />
-                </a>
-              )}
-            </div>
-          ))}
+    <div className="space-y-6">
+      {boards.length > 0 && (
+        <div className="space-y-3" data-testid="batch-shared-boards">
+          <div className="flex items-center gap-2 text-[11px] font-mono-em uppercase tracking-[0.16em] text-[#7B1E1E]">
+            <PenTool className="w-3.5 h-3.5" /> Teacher Annotated Smartboard PDFs
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            {boards.map((b) => (
+              <Link
+                key={b.id}
+                to={`/board/${b.id}`}
+                className={`${CARD} border-[#7B1E1E]/25 hover:border-[#7B1E1E] p-5 transition-colors block`}
+              >
+                <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7B1E1E]">
+                  Annotated PDF · Read-only · {b.pageCount || 1} pg
+                </div>
+                <div className="font-display font-semibold mt-1.5 text-[#292524]">{b.title}</div>
+                <div className="text-xs text-[#78716C] mt-1">By {b.ownerTeacherName || "Teacher"}</div>
+                <span className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-[#7B1E1E]">
+                  Open Board Notes <ArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       )}
-    </>
+
+      <div>
+        <Chips items={[...new Set(data.map((r) => r.subject))]} value={subj} onChange={setSubj} />
+        {items.length === 0 ? <Empty>Slides and notes will appear here after each class.</Empty> : (
+          <div className="grid md:grid-cols-2 gap-4">
+            {items.map((r) => (
+              <div key={r.id} className={`${CARD} p-5`}>
+                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#78716C]">
+                  <FileText className="w-3.5 h-3.5" /> {KIND[r.kind] || "Material"} · {r.subject}{r.chapter ? ` · ${r.chapter}` : ""}
+                </div>
+                <div className="font-display font-semibold mt-2">{r.title}</div>
+                {r.description && <div className="text-sm text-[#57534E] mt-1">{r.description}</div>}
+                {r.url && (
+                  <a href={r.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-[#7B1E1E]">
+                    Open <ArrowRight className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 

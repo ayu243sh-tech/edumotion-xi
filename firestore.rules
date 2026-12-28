@@ -44,12 +44,16 @@ service cloud.firestore {
       );
     }
 
-    function isTeacherForBatch(batchId) {
+    function isActiveTeacher() {
       return hasVerifiedEmail()
-        && isValidId(batchId)
         && exists(/databases/$(database)/documents/teachers/$(teacherKey(request.auth.token.email)))
         && get(/databases/$(database)/documents/teachers/$(teacherKey(request.auth.token.email))).data.active == true
-        && get(/databases/$(database)/documents/teachers/$(teacherKey(request.auth.token.email))).data.email == request.auth.token.email.lower()
+        && get(/databases/$(database)/documents/teachers/$(teacherKey(request.auth.token.email))).data.email == request.auth.token.email.lower();
+    }
+
+    function isTeacherForBatch(batchId) {
+      return isActiveTeacher()
+        && isValidId(batchId)
         && batchId in get(/databases/$(database)/documents/teachers/$(teacherKey(request.auth.token.email))).data.batchIds;
     }
 
@@ -136,7 +140,7 @@ service cloud.firestore {
 
     function isValidRosterEntry(data) {
       return data.keys().hasAll(['uid', 'studentName', 'batchId', 'batchName', 'active', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'studentId', 'studentName', 'batchId', 'batchName', 'classLevel', 'optionLabel', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'studentId', 'studentName', 'batchId', 'batchName', 'classLevel', 'optionLabel', 'email', 'phone', 'parentPhone', 'school', 'active', 'createdAt', 'updatedAt'])
         && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && isValidId(data.uid)
         && isOptStr(data, 'studentId', 32)
         && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
@@ -144,6 +148,10 @@ service cloud.firestore {
         && data.batchName is string && data.batchName.size() >= 1 && data.batchName.size() <= 120
         && isOptStr(data, 'classLevel', 20)
         && isOptStr(data, 'optionLabel', 80)
+        && isOptStr(data, 'email', 200)
+        && isOptStr(data, 'phone', 30)
+        && isOptStr(data, 'parentPhone', 30)
+        && isOptStr(data, 'school', 120)
         && data.active is bool
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -218,6 +226,37 @@ service cloud.firestore {
         && isOptStr(data, 'answeredBy', 120)
         && data.status in ['open', 'answered']
         && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSmartboardDoc(data) {
+      return data.keys().hasAll(['ownerUid', 'ownerTeacherEmail', 'ownerTeacherName', 'title', 'sourceType', 'pageOrder', 'pageCount', 'sharedWithStudents', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'ownerTeacherEmail', 'ownerTeacherName', 'title', 'sourceType', 'sourceUrl', 'serverFileId', 'classId', 'subjectId', 'chapterId', 'chapterName', 'batchId', 'pageOrder', 'pageCount', 'sharedWithStudents', 'createdAt', 'updatedAt'])
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.ownerTeacherEmail is string && data.ownerTeacherEmail.size() >= 3 && data.ownerTeacherEmail.size() <= 200
+        && data.ownerTeacherName is string && data.ownerTeacherName.size() >= 1 && data.ownerTeacherName.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.sourceType in ['upload', 'chapter_pdf', 'blank']
+        && (!('sourceUrl' in data) || (data.sourceUrl.size() <= 600 && isSafeHttpUrl(data.sourceUrl)))
+        && isOptStr(data, 'serverFileId', 120)
+        && isOptStr(data, 'classId', 40)
+        && isOptStr(data, 'subjectId', 80)
+        && isOptStr(data, 'chapterId', 120)
+        && isOptStr(data, 'chapterName', 180)
+        && isOptStr(data, 'batchId', 80)
+        && data.pageOrder is list && data.pageOrder.size() >= 1 && data.pageOrder.size() <= 300
+        && data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 300
+        && data.sharedWithStudents is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSmartboardPage(data, pageKey) {
+      return data.keys().hasAll(['pageKey', 'objectsJson', 'version', 'updatedAt'])
+        && data.keys().hasOnly(['pageKey', 'objectsJson', 'version', 'updatedAt'])
+        && data.pageKey is string && data.pageKey == pageKey && isValidId(data.pageKey)
+        && data.objectsJson is string && data.objectsJson.size() <= 700000
+        && data.version is int && data.version >= 1 && data.version <= 1000000
         && data.updatedAt is timestamp;
     }
 
@@ -369,7 +408,7 @@ service cloud.firestore {
         && incoming().batchId == existing().batchId
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['studentId', 'studentName', 'batchName', 'classLevel', 'optionLabel', 'active', 'updatedAt']);
+        && incoming().diff(existing()).affectedKeys().hasOnly(['studentId', 'studentName', 'batchName', 'classLevel', 'optionLabel', 'email', 'phone', 'parentPhone', 'school', 'active', 'updatedAt']);
 
       allow delete: if isSignedIn() && isValidId(rosterId) && (isAdmin() || existing().uid == request.auth.uid);
     }
@@ -456,6 +495,62 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly(['answer', 'answeredBy', 'status', 'updatedAt']);
 
       allow delete: if isSignedIn() && isValidId(doubtId) && (isAdmin() || existing().uid == request.auth.uid);
+    }
+
+    // ---------- Smartboard PDF Docs (Teacher/Admin edits; signed-in Students read-only when shared) ----------
+    match /smartboardDocs/{docId} {
+      allow get: if isSignedIn() && isValidId(docId) && (
+        isAdmin()
+        || existing().sharedWithStudents == true
+        || (isActiveTeacher() && existing().ownerUid == request.auth.uid)
+      );
+      allow list: if isSignedIn() && (
+        isAdmin()
+        || resource.data.sharedWithStudents == true
+        || (isActiveTeacher() && resource.data.ownerUid == request.auth.uid)
+      );
+
+      allow create: if isSignedIn()
+        && isValidId(docId)
+        && (isAdmin() || isActiveTeacher())
+        && isValidSmartboardDoc(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(docId)
+        && (isAdmin() || (isActiveTeacher() && existing().ownerUid == request.auth.uid))
+        && isValidSmartboardDoc(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().ownerTeacherEmail == existing().ownerTeacherEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'sourceUrl', 'serverFileId', 'classId', 'subjectId', 'chapterId', 'chapterName', 'batchId', 'pageOrder', 'pageCount', 'sharedWithStudents', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(docId) && (isAdmin() || (isActiveTeacher() && existing().ownerUid == request.auth.uid));
+
+      match /pages/{pageKey} {
+        allow get, list: if isSignedIn()
+          && isValidId(docId)
+          && (
+            isAdmin()
+            || get(/databases/$(database)/documents/smartboardDocs/$(docId)).data.sharedWithStudents == true
+            || (isActiveTeacher() && get(/databases/$(database)/documents/smartboardDocs/$(docId)).data.ownerUid == request.auth.uid)
+          );
+
+        allow create, update: if isSignedIn()
+          && isValidId(docId)
+          && isValidId(pageKey)
+          && (isAdmin() || (isActiveTeacher() && get(/databases/$(database)/documents/smartboardDocs/$(docId)).data.ownerUid == request.auth.uid))
+          && isValidSmartboardPage(incoming(), pageKey)
+          && incoming().updatedAt == request.time;
+
+        allow delete: if isSignedIn()
+          && isValidId(docId)
+          && isValidId(pageKey)
+          && (isAdmin() || (isActiveTeacher() && get(/databases/$(database)/documents/smartboardDocs/$(docId)).data.ownerUid == request.auth.uid));
+      }
     }
   }
 }
