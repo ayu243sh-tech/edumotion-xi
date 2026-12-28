@@ -157,6 +157,39 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidCode(code) {
+      return code is string && code.size() == 8 && code.matches('^[A-Z0-9]{8}$');
+    }
+
+    function isValidBatchInvite(data, code) {
+      return data.keys().hasAll(['code', 'email', 'batchId', 'batchName', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['code', 'email', 'studentName', 'phone', 'batchId', 'batchName', 'classLevel', 'optionLabel', 'status', 'redeemedBy', 'createdAt', 'updatedAt'])
+        && data.code is string && data.code == code && isValidCode(data.code)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.email == data.email.lower()
+        && isOptStr(data, 'studentName', 120)
+        && isOptStr(data, 'phone', 30)
+        && data.batchId is string && data.batchId.size() >= 1 && data.batchId.size() <= 80 && isValidId(data.batchId)
+        && data.batchName is string && data.batchName.size() >= 1 && data.batchName.size() <= 120
+        && isOptStr(data, 'classLevel', 20)
+        && isOptStr(data, 'optionLabel', 80)
+        && data.status in ['active', 'redeemed', 'revoked']
+        && isOptStr(data, 'redeemedBy', 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function hasValidInviteForEnrollment(enr) {
+      return hasVerifiedEmail()
+        && isValidCode(enr.activationCode)
+        && exists(/databases/$(database)/documents/batchInvites/$(enr.activationCode))
+        && get(/databases/$(database)/documents/batchInvites/$(enr.activationCode)).data.status == 'active'
+        && get(/databases/$(database)/documents/batchInvites/$(enr.activationCode)).data.email == request.auth.token.email.lower()
+        && get(/databases/$(database)/documents/batchInvites/$(enr.activationCode)).data.batchId == enr.batchId
+        && getAfter(/databases/$(database)/documents/batchInvites/$(enr.activationCode)).data.status == 'redeemed'
+        && getAfter(/databases/$(database)/documents/batchInvites/$(enr.activationCode)).data.redeemedBy == request.auth.uid;
+    }
+
     function isValidTeacher(data) {
       return data.keys().hasAll(['email', 'name', 'batchIds', 'subjects', 'active', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['email', 'name', 'batchIds', 'subjects', 'active', 'createdAt', 'updatedAt'])
@@ -210,9 +243,42 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidBatchPoll(data, batchId) {
+      return data.keys().hasAll(['batchId', 'kind', 'question', 'options', 'correctIndex', 'status', 'revealAnswer', 'teacherEmail', 'teacherName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['batchId', 'classId', 'kind', 'question', 'options', 'correctIndex', 'explanation', 'status', 'revealAnswer', 'teacherEmail', 'teacherName', 'createdAt', 'updatedAt'])
+        && data.batchId is string && data.batchId == batchId && isValidId(data.batchId)
+        && isOptStr(data, 'classId', 80)
+        && data.kind in ['poll', 'quiz']
+        && data.question is string && data.question.size() >= 1 && data.question.size() <= 300
+        && data.options is list && data.options.size() >= 2 && data.options.size() <= 6
+        && data.options[0] is string && data.options[0].size() >= 1 && data.options[0].size() <= 120
+        && data.options[1] is string && data.options[1].size() >= 1 && data.options[1].size() <= 120
+        && data.correctIndex is int && data.correctIndex >= -1 && data.correctIndex < data.options.size()
+        && isOptStr(data, 'explanation', 500)
+        && data.status in ['live', 'closed']
+        && data.revealAnswer is bool
+        && data.teacherEmail is string && data.teacherEmail.size() <= 200
+        && data.teacherName is string && data.teacherName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPollResponse(data, uid) {
+      return data.keys().hasAll(['uid', 'studentName', 'optionIndex', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'studentName', 'optionIndex', 'createdAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.optionIndex is int && data.optionIndex >= 0 && data.optionIndex <= 5
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDoubtImageId(val) {
+      return val is string && (val == '' || val.matches('^di_[0-9a-f\\-]{36}\\.(png|jpg|webp)$'));
+    }
+
     function isValidDoubt(data) {
       return data.keys().hasAll(['uid', 'studentName', 'email', 'question', 'status', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'studentId', 'studentName', 'email', 'batchId', 'subject', 'chapterId', 'chapterName', 'question', 'answer', 'answeredBy', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'studentId', 'studentName', 'email', 'batchId', 'subject', 'chapterId', 'chapterName', 'question', 'questionImageId', 'answer', 'answerImageId', 'answeredBy', 'status', 'createdAt', 'updatedAt'])
         && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && isValidId(data.uid)
         && isOptStr(data, 'studentId', 32)
         && data.studentName is string && data.studentName.size() <= 120
@@ -222,11 +288,44 @@ service cloud.firestore {
         && isOptStr(data, 'chapterId', 120)
         && isOptStr(data, 'chapterName', 160)
         && data.question is string && data.question.size() >= 1 && data.question.size() <= 1000
+        && (!('questionImageId' in data) || isValidDoubtImageId(data.questionImageId))
         && isOptStr(data, 'answer', 2000)
+        && (!('answerImageId' in data) || isValidDoubtImageId(data.answerImageId))
         && isOptStr(data, 'answeredBy', 120)
         && data.status in ['open', 'answered']
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isValidDoubtMessage(data, doubtId) {
+      return data.keys().hasAll(['doubtId', 'senderUid', 'senderRole', 'senderName', 'createdAt'])
+        && data.keys().hasOnly(['doubtId', 'senderUid', 'senderRole', 'senderName', 'text', 'imageId', 'createdAt'])
+        && data.doubtId is string && data.doubtId == doubtId && isValidId(data.doubtId)
+        && data.senderUid is string && data.senderUid == request.auth.uid && isValidId(data.senderUid)
+        && data.senderRole in ['student', 'teacher', 'admin']
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 120
+        && isOptStr(data, 'text', 2000)
+        && (!('imageId' in data) || isValidDoubtImageId(data.imageId))
+        && (
+          (('text' in data) && data.text.size() >= 1)
+          || (('imageId' in data) && data.imageId != '')
+        )
+        && data.createdAt is timestamp;
+    }
+
+    function canAccessDoubt(doubtId) {
+      return isSignedIn()
+        && isValidId(doubtId)
+        && exists(/databases/$(database)/documents/doubts/$(doubtId))
+        && (
+          isAdmin()
+          || get(/databases/$(database)/documents/doubts/$(doubtId)).data.uid == request.auth.uid
+          || (
+            ('batchId' in get(/databases/$(database)/documents/doubts/$(doubtId)).data)
+            && get(/databases/$(database)/documents/doubts/$(doubtId)).data.batchId != ''
+            && isTeacherForBatch(get(/databases/$(database)/documents/doubts/$(doubtId)).data.batchId)
+          )
+        );
     }
 
     function isValidSmartboardDoc(data) {
@@ -366,12 +465,24 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && isValidId(enrollmentId)
         && isValidEnrollment(incoming())
-        && incoming().uid == request.auth.uid
-        && incoming().status == 'pending'
-        && (!('activationCode' in incoming()) || incoming().activationCode == '')
-        && (!('adminNote' in incoming()) || incoming().adminNote == '')
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().status in ['pending', 'accepted'])
+          || (
+            incoming().uid == request.auth.uid
+            && incoming().status == 'pending'
+            && (!('activationCode' in incoming()) || incoming().activationCode == '')
+            && (!('adminNote' in incoming()) || incoming().adminNote == '')
+          )
+          || (
+            incoming().uid == request.auth.uid
+            && enrollmentId == (request.auth.uid + '_' + incoming().batchId)
+            && incoming().status == 'accepted'
+            && ('activationCode' in incoming())
+            && hasValidInviteForEnrollment(incoming())
+          )
+        );
 
       allow update: if isSignedIn()
         && isValidId(enrollmentId)
@@ -385,7 +496,45 @@ service cloud.firestore {
       allow delete: if isSignedIn() && isValidId(enrollmentId) && (isAdmin() || existing().uid == request.auth.uid);
     }
 
-    // ---------- Batch Rosters (PII-free limited list for teachers) ----------
+    // ---------- Batch Invites (Admin-issued 8-char email-bound codes) ----------
+    match /batchInvites/{code} {
+      allow get: if isSignedIn() && isValidCode(code) && (
+        isAdmin() || (hasVerifiedEmail() && existing().email == request.auth.token.email.lower())
+      );
+      allow list: if isAdmin() || (hasVerifiedEmail() && resource.data.email == request.auth.token.email.lower());
+
+      allow create: if isAdmin()
+        && isValidCode(code)
+        && isValidBatchInvite(incoming(), code)
+        && incoming().status == 'active'
+        && (!('redeemedBy' in incoming()) || incoming().redeemedBy == '')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidCode(code)
+        && isValidBatchInvite(incoming(), code)
+        && incoming().code == existing().code
+        && incoming().email == existing().email
+        && incoming().batchId == existing().batchId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'studentName', 'phone', 'updatedAt']))
+          || (
+            hasVerifiedEmail()
+            && existing().status == 'active'
+            && existing().email == request.auth.token.email.lower()
+            && incoming().status == 'redeemed'
+            && incoming().redeemedBy == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'redeemedBy', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidCode(code);
+    }
+
+    // ---------- Batch Rosters (limited list for teachers; no payment info) ----------
     match /batchRosters/{rosterId} {
       allow get: if isSignedIn() && isValidId(rosterId) && (
         isAdmin() || existing().uid == request.auth.uid || isTeacherForBatch(existing().batchId)
@@ -394,12 +543,21 @@ service cloud.firestore {
         || (isSignedIn() && resource.data.uid == request.auth.uid)
         || (hasVerifiedEmail() && isTeacherForBatch(resource.data.batchId));
 
-      allow create: if isAdmin()
+      allow create: if isSignedIn()
         && isValidId(rosterId)
         && isValidRosterEntry(incoming())
         && rosterId == (incoming().uid + '_' + incoming().batchId)
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            incoming().uid == request.auth.uid
+            && incoming().active == true
+            && existsAfter(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + incoming().batchId))
+            && getAfter(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + incoming().batchId)).data.status == 'accepted'
+          )
+        );
 
       allow update: if isAdmin()
         && isValidId(rosterId)
@@ -461,6 +619,46 @@ service cloud.firestore {
       allow delete: if canManageBatch(batchId) && isValidId(batchId) && isValidId(matId);
     }
 
+    // ---------- Per-Batch Live Polls & Instant Quizzes ----------
+    match /batches/{batchId}/polls/{pollId} {
+      allow get: if isSignedIn() && isValidId(batchId) && isValidId(pollId) && canReadBatch(batchId);
+      allow list: if canReadBatch(batchId);
+
+      allow create: if canManageBatch(batchId)
+        && isValidId(batchId) && isValidId(pollId)
+        && isValidBatchPoll(incoming(), batchId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if canManageBatch(batchId)
+        && isValidId(batchId) && isValidId(pollId)
+        && isValidBatchPoll(incoming(), batchId)
+        && incoming().batchId == existing().batchId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'revealAnswer', 'explanation', 'updatedAt']);
+
+      allow delete: if canManageBatch(batchId) && isValidId(batchId) && isValidId(pollId);
+
+      match /responses/{uid} {
+        allow get: if isSignedIn() && isValidId(batchId) && isValidId(pollId) && isValidId(uid) && canReadBatch(batchId);
+        allow list: if canReadBatch(batchId);
+
+        allow create: if isSignedIn()
+          && isValidId(batchId) && isValidId(pollId) && isValidId(uid)
+          && uid == request.auth.uid
+          && canReadBatch(batchId)
+          && isValidPollResponse(incoming(), uid)
+          && exists(/databases/$(database)/documents/batches/$(batchId)/polls/$(pollId))
+          && get(/databases/$(database)/documents/batches/$(batchId)/polls/$(pollId)).data.status == 'live'
+          && incoming().optionIndex < get(/databases/$(database)/documents/batches/$(batchId)/polls/$(pollId)).data.options.size()
+          && incoming().createdAt == request.time;
+
+        allow update: if false;
+        allow delete: if canManageBatch(batchId) && isValidId(batchId) && isValidId(pollId) && isValidId(uid);
+      }
+    }
+
     // ---------- Doubts (Student creates; assigned Teacher or Admin replies) ----------
     match /doubts/{doubtId} {
       allow get: if isSignedIn() && isValidId(doubtId) && (
@@ -492,9 +690,40 @@ service cloud.firestore {
           isAdmin()
           || (('batchId' in existing()) && existing().batchId != '' && isTeacherForBatch(existing().batchId))
         )
-        && incoming().diff(existing()).affectedKeys().hasOnly(['answer', 'answeredBy', 'status', 'updatedAt']);
+        && incoming().diff(existing()).affectedKeys().hasOnly(['answer', 'answerImageId', 'answeredBy', 'status', 'updatedAt']);
 
       allow delete: if isSignedIn() && isValidId(doubtId) && (isAdmin() || existing().uid == request.auth.uid);
+
+      match /messages/{msgId} {
+        allow get: if canAccessDoubt(doubtId) && isValidId(msgId);
+        allow list: if canAccessDoubt(doubtId);
+
+        allow create: if canAccessDoubt(doubtId)
+          && isValidId(msgId)
+          && isValidDoubtMessage(incoming(), doubtId)
+          && incoming().createdAt == request.time
+          && (
+            (incoming().senderRole == 'admin' && isAdmin())
+            || (
+              incoming().senderRole == 'teacher'
+              && (
+                isAdmin()
+                || (
+                  ('batchId' in get(/databases/$(database)/documents/doubts/$(doubtId)).data)
+                  && get(/databases/$(database)/documents/doubts/$(doubtId)).data.batchId != ''
+                  && isTeacherForBatch(get(/databases/$(database)/documents/doubts/$(doubtId)).data.batchId)
+                )
+              )
+            )
+            || (
+              incoming().senderRole == 'student'
+              && get(/databases/$(database)/documents/doubts/$(doubtId)).data.uid == request.auth.uid
+            )
+          );
+
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(doubtId) && isValidId(msgId) && (isAdmin() || existing().senderUid == request.auth.uid);
+      }
     }
 
     // ---------- Smartboard PDF Docs (Teacher/Admin edits; signed-in Students read-only when shared) ----------

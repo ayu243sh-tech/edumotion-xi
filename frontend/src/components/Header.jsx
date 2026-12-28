@@ -23,7 +23,7 @@ export default function Header() {
       ? { to: "/teacher", label: "Teacher Panel" }
       : activeRole === "admin"
       ? { to: "/admin", label: "Admin" }
-      : { to: "/portal", label: "My Batch" },
+      : { to: "/portal", label: "My Batches" },
   ];
 
   return (

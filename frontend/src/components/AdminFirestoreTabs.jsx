@@ -20,6 +20,8 @@ import {
   answerDoubtRecord,
   deleteDoubtRecord,
   deleteTeacher,
+  directEnrollOrInviteStudent,
+  fetchAllBatchInvites,
   fetchAllDoubts,
   fetchAllEnrollments,
   fetchAllStudents,
@@ -28,6 +30,7 @@ import {
   fmtTs,
   generateActivationCode,
   makeStudentId,
+  revokeBatchInvite,
   setTeacherActive,
   syncAllBatchRosterContacts,
   updateEnrollmentDecision,
@@ -298,17 +301,42 @@ export function ActivityTab() {
 
 export function FirestoreEnrollmentsTab() {
   const [rows, setRows] = useState([]);
+  const [invites, setInvites] = useState([]);
+  const [batches, setBatches] = useState([]);
+  const [students, setStudents] = useState([]);
   const [filter, setFilter] = useState("pending");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(null);
   const [copied, setCopied] = useState(null);
   const [err, setErr] = useState("");
 
+  // Direct Enroll / 8-Char Code form
+  const [formEmail, setFormEmail] = useState("");
+  const [formName, setFormName] = useState("");
+  const [formPhone, setFormPhone] = useState("");
+  const [formBatchId, setFormBatchId] = useState("c12-humanities");
+  const [formOption, setFormOption] = useState("");
+  const [formBusy, setFormBusy] = useState(false);
+  const [formResult, setFormResult] = useState(null);
+  const [formErr, setFormErr] = useState("");
+
   const load = useCallback(async () => {
     setLoading(true);
     setErr("");
     try {
-      setRows(await fetchAllEnrollments(150));
+      const [enrRes, invRes, stuRes, batRes] = await Promise.allSettled([
+        fetchAllEnrollments(150),
+        fetchAllBatchInvites(150),
+        fetchAllStudents(300),
+        api.get("/live/batches"),
+      ]);
+      setRows(enrRes.status === "fulfilled" ? enrRes.value : []);
+      setInvites(invRes.status === "fulfilled" ? invRes.value : []);
+      setStudents(stuRes.status === "fulfilled" ? stuRes.value : []);
+      if (batRes.status === "fulfilled") {
+        const list = batRes.value?.data?.items || batRes.value?.data || [];
+        setBatches(Array.isArray(list) ? list : []);
+      }
     } catch {
       setErr("Could not load enrolments.");
     } finally {
@@ -318,11 +346,55 @@ export function FirestoreEnrollmentsTab() {
 
   useEffect(() => { load(); }, [load]);
 
+  const selectedBatch = useMemo(
+    () => batches.find((b) => b.id === formBatchId) || null,
+    [batches, formBatchId]
+  );
+
   const counts = useMemo(
     () => rows.reduce((a, r) => ({ ...a, [r.status]: (a[r.status] || 0) + 1 }), {}),
     [rows]
   );
+  const activeInvitesCount = useMemo(
+    () => invites.filter((i) => i.status === "active").length,
+    [invites]
+  );
   const shown = rows.filter((r) => filter === "all" || r.status === filter);
+
+  const handleDirectEnroll = async (e) => {
+    e.preventDefault();
+    setFormErr("");
+    setFormResult(null);
+    const chosen = selectedBatch || {
+      id: formBatchId,
+      name: formBatchId === "c12-humanities" ? "Humanities Board Batch 2027" : formBatchId,
+      class_level: formBatchId === "c12-humanities" ? "12" : "",
+    };
+    setFormBusy(true);
+    try {
+      const res = await directEnrollOrInviteStudent({
+        email: formEmail,
+        studentName: formName,
+        phone: formPhone,
+        batchId: chosen.id,
+        batchName: chosen.name,
+        classLevel: chosen.class_level ? `Class ${chosen.class_level}` : "",
+        optionLabel: formOption,
+        existingEnrollments: rows,
+        existingStudents: students,
+      });
+      setFormResult(res);
+      setFormEmail("");
+      setFormName("");
+      setFormPhone("");
+      setFormOption("");
+      await load();
+    } catch (error) {
+      setFormErr(error?.message || "Could not create enrolment or invite code.");
+    } finally {
+      setFormBusy(false);
+    }
+  };
 
   const decide = async (row, status) => {
     setBusy(row.id);
@@ -341,14 +413,38 @@ export function FirestoreEnrollmentsTab() {
     }
   };
 
-  const copyMsg = async (r) => {
-    const text = `Hi ${r.studentName}, your enrolment in ${r.batchName}${r.optionLabel ? ` (${r.optionLabel})` : ""} is confirmed!\n\n1. Open ${window.location.origin}/portal\n2. Log in with ${r.email}\n3. Your activation code: ${r.activationCode || "Active"}`;
+  const handleRevokeInvite = async (code) => {
+    setBusy(code);
+    setErr("");
+    try {
+      await revokeBatchInvite(code);
+      await load();
+    } catch {
+      setErr("Could not revoke invite code.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const copyText = async (id, text) => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(r.id);
+      setCopied(id);
       setTimeout(() => setCopied(null), 1800);
     } catch { /* ignore */ }
   };
+
+  const copyMsg = (r) =>
+    copyText(
+      r.id,
+      `Hi ${r.studentName}, your enrolment in ${r.batchName}${r.optionLabel ? ` (${r.optionLabel})` : ""} is confirmed!\n\n1. Open ${window.location.origin}/portal\n2. Log in with ${r.email}\n3. Your activation code: ${r.activationCode || "Active"}`
+    );
+
+  const copyInviteMsg = (inv) =>
+    copyText(
+      `inv_${inv.code}`,
+      `Hi ${inv.studentName || "Student"}, you're invited to join ${inv.batchName} on Edumotion XI!\n\n1. Open ${window.location.origin}/portal\n2. Sign in with Google using ${inv.email}\n3. Enter your 8-character code: ${inv.code}`
+    );
 
   return (
     <div className="space-y-4">
@@ -356,8 +452,8 @@ export function FirestoreEnrollmentsTab() {
         {[
           ["Pending", counts.pending || 0],
           ["Accepted", counts.accepted || 0],
-          ["Rejected", counts.rejected || 0],
-          ["Total", rows.length],
+          ["Active Codes", activeInvitesCount],
+          ["Total Enrols", rows.length],
         ].map(([l, n]) => (
           <div key={l} className={`${CARD} p-4 text-center`}>
             <div className="font-display text-2xl font-bold text-[#7B1E1E]">{n}</div>
@@ -366,11 +462,124 @@ export function FirestoreEnrollmentsTab() {
         ))}
       </div>
 
+      {/* Direct Enroll / Generate 8-Character Code */}
+      <form onSubmit={handleDirectEnroll} className={`${CARD} p-5 space-y-3`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-display font-bold text-base text-[#292524]">
+              Direct Enrol &amp; Generate 8-Character Code
+            </h3>
+            <p className="text-xs text-[#78716C] mt-0.5">
+              Agar student already logged in hai toh turant batch me enrol ho jayega; warna email-bound 8-character invite code ban jayega.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <input
+            type="email"
+            required
+            value={formEmail}
+            onChange={(e) => setFormEmail(e.target.value)}
+            placeholder="Student email (e.g. mamta12tr@gmail.com)"
+            className="border border-[#E7E5E4] rounded-xl px-3.5 py-2 text-xs outline-none focus:border-[#7B1E1E] bg-white"
+          />
+          <input
+            type="text"
+            value={formName}
+            onChange={(e) => setFormName(e.target.value)}
+            placeholder="Student name (optional)"
+            className="border border-[#E7E5E4] rounded-xl px-3.5 py-2 text-xs outline-none focus:border-[#7B1E1E] bg-white"
+          />
+          <input
+            type="tel"
+            value={formPhone}
+            onChange={(e) => setFormPhone(e.target.value)}
+            placeholder="Phone number (optional)"
+            className="border border-[#E7E5E4] rounded-xl px-3.5 py-2 text-xs outline-none focus:border-[#7B1E1E] bg-white"
+          />
+          <select
+            required
+            value={formBatchId}
+            onChange={(e) => {
+              setFormBatchId(e.target.value);
+              setFormOption("");
+            }}
+            className="border border-[#E7E5E4] rounded-xl px-3.5 py-2 text-xs outline-none focus:border-[#7B1E1E] bg-white"
+          >
+            {batches.length === 0 ? (
+              <option value="c12-humanities">Class 12 · Humanities Board Batch 2027</option>
+            ) : (
+              batches.map((b) => (
+                <option key={b.id} value={b.id}>
+                  Class {b.class_level} · {b.name}
+                </option>
+              ))
+            )}
+          </select>
+        </div>
+
+        {selectedBatch?.options?.length > 0 && (
+          <div className="max-w-xs">
+            <select
+              value={formOption}
+              onChange={(e) => setFormOption(e.target.value)}
+              className="w-full border border-[#E7E5E4] rounded-xl px-3.5 py-2 text-xs outline-none focus:border-[#7B1E1E] bg-white"
+            >
+              <option value="">Select teacher option (optional)</option>
+              {selectedBatch.options.map((o) => (
+                <option key={o.id} value={o.label}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="submit" disabled={formBusy} className={BTN_ON}>
+            {formBusy ? "Generating..." : "Generate 8-Char Code & Enrol"}
+          </button>
+          {formErr && <span className="text-xs text-[#B91C1C]">{formErr}</span>}
+        </div>
+
+        {formResult && (
+          <div className="rounded-2xl border border-[#0F766E]/30 bg-[#CCFBF1]/30 p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs text-[#1C1917] space-y-0.5">
+              <div className="font-semibold text-[#0F766E]">
+                {formResult.mode === "enrolled"
+                  ? "Enrolled immediately in batch!"
+                  : "Pre-enrol invite code created (student hasn't logged in yet)"}
+              </div>
+              <div>
+                <b>{formResult.email}</b> → {formResult.batchName} · Code:{" "}
+                <span className="font-mono-em font-bold tracking-widest bg-white px-2 py-0.5 rounded-lg border border-[#0F766E]/30">
+                  {formResult.code}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                copyInviteMsg({
+                  code: formResult.code,
+                  email: formResult.email,
+                  studentName: formResult.studentName,
+                  batchName: formResult.batchName,
+                })
+              }
+              className="inline-flex items-center gap-1 text-xs font-semibold rounded-full px-3.5 py-1.5 bg-white border border-[#0F766E]/40 text-[#0F766E]"
+            >
+              {copied === `inv_${formResult.code}` ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied === `inv_${formResult.code}` ? "Copied" : "Copy message"}
+            </button>
+          </div>
+        )}
+      </form>
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
-          {["pending", "accepted", "rejected", "revoked", "all"].map((s) => (
+          {["pending", "accepted", "invites", "rejected", "revoked", "all"].map((s) => (
             <button key={s} onClick={() => setFilter(s)} className={filter === s ? BTN_ON : BTN}>
-              {s[0].toUpperCase() + s.slice(1)}
+              {s === "invites" ? `Invite Codes (${invites.length})` : s[0].toUpperCase() + s.slice(1)}
             </button>
           ))}
         </div>
@@ -382,6 +591,44 @@ export function FirestoreEnrollmentsTab() {
       {err && <div className="text-sm text-[#B91C1C]">{err}</div>}
       {loading ? (
         <div className={`${CARD} p-8 text-center text-sm text-[#78716C]`}>Loading enrolments...</div>
+      ) : filter === "invites" ? (
+        invites.length === 0 ? (
+          <div className={`${CARD} p-8 text-center text-sm text-[#78716C]`}>No email invite codes created yet.</div>
+        ) : (
+          <div className="space-y-3">
+            {invites.map((inv) => (
+              <div key={inv.code} className={`${CARD} p-5 flex flex-wrap items-start justify-between gap-3`}>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono-em font-bold tracking-widest text-sm px-2.5 py-1 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] text-[#7B1E1E]">
+                      {inv.code}
+                    </span>
+                    <span className="font-semibold text-sm text-[#292524]">{inv.studentName || inv.email}</span>
+                  </div>
+                  <div className="text-xs text-[#57534E] mt-1">{inv.email}{inv.phone ? ` · ${inv.phone}` : ""}</div>
+                  <div className="text-xs text-[#78716C] mt-0.5">{inv.batchName}{inv.optionLabel ? ` · ${inv.optionLabel}` : ""}</div>
+                  <div className="text-[11px] text-[#78716C] mt-1">Created: {fmtTs(inv.createdAt)}</div>
+                </div>
+                <div className="flex flex-col items-end gap-2">
+                  <span className={`text-[10px] font-semibold uppercase px-2.5 py-1 rounded-full ${inv.status === "active" ? "bg-[#FDE68A]/70 text-[#92400E]" : inv.status === "redeemed" ? "bg-[#CCFBF1] text-[#0F766E]" : "bg-[#F5F5F4] text-[#57534E]"}`}>
+                    {inv.status}
+                  </span>
+                  {inv.status === "active" && (
+                    <div className="flex gap-2">
+                      <button onClick={() => copyInviteMsg(inv)} className="inline-flex items-center gap-1 text-xs font-semibold rounded-full px-3 py-1 border border-[#0F766E]/40 text-[#0F766E]">
+                        {copied === `inv_${inv.code}` ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        {copied === `inv_${inv.code}` ? "Copied" : "Copy"}
+                      </button>
+                      <button disabled={busy === inv.code} onClick={() => handleRevokeInvite(inv.code)} className={BTN}>
+                        Revoke
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )
       ) : shown.length === 0 ? (
         <div className={`${CARD} p-8 text-center text-sm text-[#78716C]`}>No enrolments in this filter yet.</div>
       ) : (

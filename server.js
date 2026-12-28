@@ -1964,6 +1964,152 @@ api.get(
   }
 );
 
+// ---------- Doubt Photo & Annotated Smartboard Snippet Storage ----------
+const DOUBT_IMG_DIR = path.resolve(__dirname, "data", "doubt_images");
+const DOUBT_IMG_MAX_BYTES = 6 * 1024 * 1024;
+const DOUBT_IMG_RE = /^di_[0-9a-f-]{36}\.(png|jpg|webp)$/;
+
+function ensureDoubtImgDir() {
+  if (!fs.existsSync(DOUBT_IMG_DIR)) {
+    fs.mkdirSync(DOUBT_IMG_DIR, { recursive: true });
+  }
+}
+
+function safeDoubtImgPath(filename) {
+  const clean = String(filename || "");
+  if (!clean || clean.includes("/") || clean.includes("\\") || clean.includes("..")) return null;
+  const resolved = path.resolve(DOUBT_IMG_DIR, clean);
+  if (!resolved.startsWith(DOUBT_IMG_DIR + path.sep)) return null;
+  return resolved;
+}
+
+function detectImageType(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 16) return null;
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a
+  ) {
+    return { ext: "png", mime: "image/png" };
+  }
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return { ext: "jpg", mime: "image/jpeg" };
+  }
+  // WebP: RIFF....WEBP
+  if (
+    buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buf.subarray(8, 12).toString("ascii") === "WEBP"
+  ) {
+    return { ext: "webp", mime: "image/webp" };
+  }
+  return null;
+}
+
+function mimeFromExt(filename) {
+  if (filename.endsWith(".png")) return "image/png";
+  if (filename.endsWith(".webp")) return "image/webp";
+  return "image/jpeg";
+}
+
+api.post(
+  "/doubts/images/upload",
+  requireUser,
+  rateLimit({ keyPrefix: "dbt_img_up", max: 40, windowMs: 60 * 1000 }),
+  express.raw({
+    type: ["image/png", "image/jpeg", "image/webp", "application/octet-stream"],
+    limit: "6mb",
+  }),
+  async (req, res) => {
+    try {
+      const buf = req.body;
+      if (!Buffer.isBuffer(buf) || buf.length < 16 || buf.length > DOUBT_IMG_MAX_BYTES) {
+        return res.status(400).json({ detail: "Image must be between 16 bytes and 6 MB." });
+      }
+      const detected = detectImageType(buf);
+      if (!detected) {
+        return res.status(400).json({ detail: "Only genuine PNG, JPG, or WebP images are supported." });
+      }
+      ensureDoubtImgDir();
+      const imageId = `di_${crypto.randomUUID()}.${detected.ext}`;
+      const imgPath = safeDoubtImgPath(imageId);
+      const metaPath = safeDoubtImgPath(`${imageId}.meta.json`);
+      if (!imgPath || !metaPath) {
+        return res.status(400).json({ detail: "Could not prepare image storage path." });
+      }
+      await fs.promises.writeFile(imgPath, buf);
+      await fs.promises.writeFile(
+        metaPath,
+        JSON.stringify({
+          imageId,
+          ownerUid: req.user.uid,
+          mime: detected.mime,
+          size: buf.length,
+          uploadedAt: new Date().toISOString(),
+        }),
+        "utf8"
+      );
+      return res.json({ imageId, mime: detected.mime, size: buf.length });
+    } catch {
+      return res.status(500).json({ detail: "Failed to upload image. Please try again." });
+    }
+  }
+);
+
+api.get(
+  "/doubts/images/:imageId",
+  requireUser,
+  rateLimit({ keyPrefix: "dbt_img_rd", max: 240, windowMs: 60 * 1000 }),
+  (req, res) => {
+    const imageId = String(req.params.imageId || "");
+    if (!DOUBT_IMG_RE.test(imageId)) {
+      return res.status(400).json({ detail: "Invalid image identifier." });
+    }
+    const imgPath = safeDoubtImgPath(imageId);
+    if (!imgPath || !fs.existsSync(imgPath)) {
+      return res.status(404).json({ detail: "Image not found." });
+    }
+    res.setHeader("Content-Type", mimeFromExt(imageId));
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Cache-Control", "private, max-age=86400");
+    return res.sendFile(imgPath);
+  }
+);
+
+api.delete(
+  "/doubts/images/:imageId",
+  requireUser,
+  rateLimit({ keyPrefix: "dbt_img_dl", max: 40, windowMs: 60 * 1000 }),
+  async (req, res) => {
+    const imageId = String(req.params.imageId || "");
+    if (!DOUBT_IMG_RE.test(imageId)) {
+      return res.status(400).json({ detail: "Invalid image identifier." });
+    }
+    const imgPath = safeDoubtImgPath(imageId);
+    const metaPath = safeDoubtImgPath(`${imageId}.meta.json`);
+    if (!imgPath || !metaPath) {
+      return res.status(400).json({ detail: "Invalid image path." });
+    }
+    let ownerUid = "";
+    try {
+      const meta = JSON.parse(await fs.promises.readFile(metaPath, "utf8"));
+      ownerUid = String(meta?.ownerUid || "");
+    } catch { /* ignore */ }
+    if (!isAdminUser(req.user) && (!ownerUid || ownerUid !== req.user.uid)) {
+      return res.status(403).json({ detail: "You cannot delete another user's image." });
+    }
+    await fs.promises.unlink(imgPath).catch(() => {});
+    await fs.promises.unlink(metaPath).catch(() => {});
+    return res.json({ ok: true });
+  }
+);
+
 app.use("/api", api);
 
 // Serve built React frontend

@@ -2,9 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
+  BarChart3,
   Bell,
   BookOpen,
   CalendarClock,
+  Camera,
   Check,
   Clock,
   Copy,
@@ -32,6 +34,9 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/useAuth";
 import { InlineLogin } from "@/components/DoubtBox";
 import SmartboardAnnotator from "@/components/SmartboardAnnotator";
+import { TeacherLivePollsPanel } from "@/components/BatchLivePolls";
+import DoubtThread from "@/components/DoubtThread";
+import { isValidDoubtImageId } from "@/lib/doubtThreadDb";
 import {
   answerDoubtRecord,
   checkIsAdmin,
@@ -749,6 +754,7 @@ export default function TeacherPanel() {
 
   const BATCH_TABS = [
     ["classes", "Classes", CalendarClock],
+    ["polls", "Live Polls", BarChart3],
     ["doubts", `Doubts (${batchOpenDoubts})`, MessageSquare],
     ["announcements", "Notices", Bell],
     ["materials", "Notes & HW", FileText],
@@ -1132,6 +1138,19 @@ export default function TeacherPanel() {
                           </span>
                         </div>
                         <p className="text-sm text-[#292524] leading-snug line-clamp-2">{d.question}</p>
+                        {isValidDoubtImageId(d.questionImageId) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setBatchId(d.batchId);
+                              setBatchSubTab("doubts");
+                              switchTab("batches");
+                            }}
+                            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#7B1E1E] hover:underline"
+                          >
+                            <Camera className="w-3.5 h-3.5" /> Notebook photo attached — Open &amp; annotate →
+                          </button>
+                        )}
                         <div className="flex items-center gap-2">
                           <input
                             value={homeReplyDrafts[d.id] || ""}
@@ -1601,6 +1620,10 @@ export default function TeacherPanel() {
                   </div>
                 )}
 
+                {batchSubTab === "polls" && (
+                  <TeacherLivePollsPanel batchId={batchId} user={user} classes={classes} />
+                )}
+
                 {batchSubTab === "doubts" && (
                   <div className="space-y-4">
                     <div className="flex gap-2">
@@ -1619,37 +1642,17 @@ export default function TeacherPanel() {
                       <div className={`${CARD} p-8 text-center text-sm text-[#78716C]`}>No doubts in this batch right now.</div>
                     ) : (
                       shownDoubts.map((d) => (
-                        <div key={d.id} className={`${CARD} p-5 space-y-3`}>
-                          <div className="text-xs text-[#78716C]">
-                            <b className="text-[#292524]">{d.studentName}</b>
-                            {d.studentId ? ` (${d.studentId})` : ""} · {d.subject || "General"} · {fmtTs(d.createdAt)}
-                          </div>
-                          <div className="text-sm font-medium text-[#292524]">{d.question}</div>
-                          {d.answer && (
-                            <div className="bg-[#FDF2F2] rounded-xl p-3 text-sm text-[#292524]">
-                              <span className="text-[10px] font-semibold text-[#7B1E1E] uppercase block mb-0.5">
-                                Reply by {d.answeredBy || "Teacher"}
-                              </span>
-                              {d.answer}
-                            </div>
-                          )}
-                          <div className="flex flex-col sm:flex-row gap-2">
-                            <input
-                              className={INPUT}
-                              placeholder={d.answer ? "Update your reply…" : "Write a clear answer…"}
-                              value={drafts[d.id] || ""}
-                              onChange={(e) => setDrafts((p) => ({ ...p, [d.id]: e.target.value }))}
-                            />
-                            <button
-                              type="button"
-                              onClick={() => replyBatchDoubt(d.id)}
-                              disabled={!(drafts[d.id] || "").trim()}
-                              className={BTN_PRIMARY}
-                            >
-                              Send Reply
-                            </button>
-                          </div>
-                        </div>
+                        <DoubtThread
+                          key={d.id}
+                          doubt={d}
+                          user={user}
+                          mode="teacher"
+                          senderName={teacherName}
+                          onStatusChange={() => {
+                            loadCockpit();
+                            loadBatchData();
+                          }}
+                        />
                       ))
                     )}
                   </div>

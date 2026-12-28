@@ -4,12 +4,11 @@ import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import SaarthiTracker from "@/components/SaarthiTracker";
-import { SAARTHI } from "@/lib/saarthiStats";
+import MyBatchHeroCard from "@/components/MyBatchHeroCard";
 import {
   BookOpen, Video, ClipboardList, FileText, CalendarDays, Bot, Search as SearchIcon,
   Play, ArrowRight, Quote, Star, Sparkles, FlaskConical, Sigma, Globe2, Languages, Cpu,
-  Library, GraduationCap, Box, Gamepad2, Radio, Users, Clapperboard, UserRound,
+  Library, GraduationCap, Box, Clapperboard,
 } from "lucide-react";
 
 const QUICK_ACCESS = [
@@ -18,11 +17,7 @@ const QUICK_ACCESS = [
   { id: "library", label: "Digital Library", icon: Library, accent: "#5B21B6", bg: "#EDE9FE" },
   { id: "resources", label: "Study Resources", icon: GraduationCap, accent: "#B45309", bg: "#FDE68A" },
   { id: "models3d", label: "3D Models", icon: Box, accent: "#3730A3", bg: "#E0E7FF" },
-  { id: "games", label: "Game Break", icon: Gamepad2, accent: "#0F766E", bg: "#CCFBF1" },
-  { id: "live", label: "Live Classes", icon: Radio, accent: "#B91C1C", bg: "#FEE2E2" },
-  { id: "batches", label: "Batches", icon: Users, accent: "#1E40AF", bg: "#DBEAFE" },
   { id: "shorts", label: "Shorts", icon: Clapperboard, accent: "#B91C1C", bg: "#FEE2E2" },
-  { id: "teachers", label: "About Teachers", icon: UserRound, accent: "#7B1E1E", bg: "#FDE68A" },
 ];
 
 const SUBJECT_ICONS = { science: FlaskConical, mathematics: Sigma, "social-science": Globe2, english: BookOpen, hindi: Languages, computer: Cpu };
@@ -134,13 +129,12 @@ const openQuickAccess = (id) => {
             </div>
           </div>
 
-          {/* Illustration block */}
+          {/* My Batch Classroom Card */}
           <div className="md:col-span-5 fade-up">
             <div className="relative">
-              <div className="absolute -inset-4 bg-[#FDE68A]/40 rounded-[40px] -rotate-2" />
-              <div className="relative bg-white rounded-[28px] overflow-hidden border border-[#E7E5E4] bento-shadow">
-                <img src="/2dec2096-364a-47ab-8395-e440dd298f92.jpg" alt="Saarthi Handwritten Notes" className="w-full h-[420px] object-cover bg-[#FAF9F6]" />
-                <SaarthiTracker data={SAARTHI} />
+              <div className="absolute -inset-3.5 bg-[#FDE68A]/35 rounded-[36px] -rotate-1" />
+              <div className="relative">
+                <MyBatchHeroCard />
               </div>
             </div>
           </div>
@@ -229,7 +223,7 @@ const openQuickAccess = (id) => {
 
       {/* REVIEWS */}
       <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C]">06 — Student Reviews</div>
+        <div className="text-xs uppercase tracking-[0.2em] font-mono-em text-[#78716C]">04 — Student Reviews</div>
         <h2 className="font-display text-3xl md:text-4xl font-bold mt-2 mb-8">Learners, in their own words.</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {reviews.map((r) => (

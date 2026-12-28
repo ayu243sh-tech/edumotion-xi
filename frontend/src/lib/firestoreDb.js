@@ -12,6 +12,7 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from "firebase/firestore";
 import { signOut } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
@@ -496,7 +497,7 @@ export async function fetchBatchRoster(batchId) {
 }
 
 // ---------- Doubts ----------
-export async function createDoubtRecord(user, { batchId, subject, chapterId, chapterName, question }) {
+export async function createDoubtRecord(user, { batchId, subject, chapterId, chapterName, question, questionImageId }) {
   if (!user?.uid) return null;
   const id = makeId("dbt");
   const path = `doubts/${id}`;
@@ -511,7 +512,9 @@ export async function createDoubtRecord(user, { batchId, subject, chapterId, cha
       chapterId: clamp(chapterId || "", 120),
       chapterName: clamp(chapterName || "", 160),
       question: clamp(question, 1000),
+      questionImageId: clamp(questionImageId || "", 80),
       answer: "",
+      answerImageId: "",
       answeredBy: "",
       status: "open",
       createdAt: serverTimestamp(),
@@ -548,15 +551,19 @@ export async function fetchBatchDoubts(batchId) {
   return [];
 }
 
-export async function answerDoubtRecord(id, { answer, answeredBy }) {
+export async function answerDoubtRecord(id, { answer, answeredBy, answerImageId }) {
   const path = `doubts/${id}`;
   try {
-    await updateDoc(doc(db, "doubts", id), {
-      answer: clamp(answer, 2000),
+    const payload = {
+      answer: clamp(answer || "", 2000),
       answeredBy: clamp(answeredBy || "Teacher", 120),
       status: "answered",
       updatedAt: serverTimestamp(),
-    });
+    };
+    if (answerImageId !== undefined) {
+      payload.answerImageId = clamp(answerImageId || "", 80);
+    }
+    await updateDoc(doc(db, "doubts", id), payload);
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
@@ -887,6 +894,265 @@ export async function deleteStudentAccountData(uid) {
   } catch (error) {
     console.warn("Cleanup skipped for students:", error);
   }
+}
+
+export async function fetchAllBatchInvites(maxCount = 150) {
+  const path = "batchInvites";
+  try {
+    const q = query(collection(db, path), orderBy("createdAt", "desc"), limit(maxCount));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+  return [];
+}
+
+export async function revokeBatchInvite(code) {
+  const cleanCode = String(code || "").toUpperCase().trim();
+  const path = `batchInvites/${cleanCode}`;
+  try {
+    await updateDoc(doc(db, "batchInvites", cleanCode), {
+      status: "revoked",
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function directEnrollOrInviteStudent({
+  email,
+  studentName = "",
+  phone = "",
+  batchId,
+  batchName,
+  classLevel = "",
+  optionLabel = "",
+  existingEnrollments = [],
+  existingStudents = [],
+}) {
+  const cleanEmail = clamp(email, 200).toLowerCase();
+  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error("Please enter a valid student email address.");
+  }
+  if (!batchId || !batchName) {
+    throw new Error("Please choose a batch.");
+  }
+
+  let stu = (existingStudents || []).find(
+    (s) => String(s.email || "").trim().toLowerCase() === cleanEmail
+  );
+  if (!stu) {
+    try {
+      const snap = await getDocs(query(collection(db, "students"), limit(300)));
+      const hit = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .find((s) => String(s.email || "").trim().toLowerCase() === cleanEmail);
+      if (hit) stu = hit;
+    } catch {
+      /* proceed to invite if students lookup unavailable */
+    }
+  }
+
+  let code = await generateActivationCode();
+  for (let i = 0; i < 4; i++) {
+    try {
+      const existingInvite = await getDoc(doc(db, "batchInvites", code));
+      if (!existingInvite.exists()) break;
+    } catch {
+      break;
+    }
+    code = await generateActivationCode();
+  }
+
+  if (stu?.uid) {
+    const existingEnr = (existingEnrollments || []).find(
+      (r) => r.uid === stu.uid && r.batchId === batchId
+    );
+    const finalCode =
+      existingEnr?.activationCode && existingEnr.activationCode.length === 8
+        ? existingEnr.activationCode
+        : code;
+    const finalName = clamp(studentName || stu.name || cleanEmail.split("@")[0], 120);
+    const finalPhone = clamp(phone || stu.phone || "", 30);
+    const finalStudentId = clamp(stu.studentId || makeStudentId(stu.uid), 32);
+
+    if (existingEnr?.id) {
+      await updateEnrollmentDecision(
+        {
+          ...existingEnr,
+          studentName: finalName,
+          email: cleanEmail,
+          phone: finalPhone,
+          studentId: finalStudentId,
+          batchId,
+          batchName,
+          classLevel: clamp(classLevel || existingEnr.classLevel || stu.classLevel || "", 20),
+          optionLabel: clamp(optionLabel || existingEnr.optionLabel || "", 80),
+        },
+        {
+          status: "accepted",
+          activationCode: finalCode,
+          adminNote: "Direct enrolled by Admin",
+        }
+      );
+    } else {
+      const enrId = `${stu.uid}_${batchId}`;
+      const payload = {
+        uid: stu.uid,
+        studentId: finalStudentId,
+        studentName: finalName,
+        email: cleanEmail,
+        phone: finalPhone,
+        batchId: clamp(batchId, 80),
+        batchName: clamp(batchName, 120),
+        classLevel: clamp(classLevel || stu.classLevel || "", 20),
+        optionLabel: clamp(optionLabel || "", 80),
+        status: "accepted",
+        utr: "",
+        activationCode: finalCode,
+        adminNote: "Direct enrolled by Admin",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      try {
+        await setDoc(doc(db, "enrollments", enrId), payload);
+        await syncBatchRosterFromEnrollment(payload, true, stu);
+      } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, `enrollments/${enrId}`);
+      }
+    }
+
+    return {
+      mode: "enrolled",
+      code: finalCode,
+      studentName: finalName,
+      email: cleanEmail,
+      batchName,
+      batchId,
+      studentId: finalStudentId,
+    };
+  }
+
+  const invitePath = `batchInvites/${code}`;
+  const cleanName = clamp(studentName || cleanEmail.split("@")[0], 120);
+  try {
+    await setDoc(doc(db, "batchInvites", code), {
+      code,
+      email: cleanEmail,
+      studentName: cleanName,
+      phone: clamp(phone || "", 30),
+      batchId: clamp(batchId, 80),
+      batchName: clamp(batchName, 120),
+      classLevel: clamp(classLevel || "", 20),
+      optionLabel: clamp(optionLabel || "", 80),
+      status: "active",
+      redeemedBy: "",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, invitePath);
+  }
+
+  return {
+    mode: "invited",
+    code,
+    studentName: cleanName,
+    email: cleanEmail,
+    batchName,
+    batchId,
+  };
+}
+
+export async function redeemBatchInvite(user, rawCode) {
+  const code = String(rawCode || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  if (code.length !== 8) {
+    throw new Error("Enter the 8-character code you were given.");
+  }
+  const inviteRef = doc(db, "batchInvites", code);
+  let snap;
+  try {
+    snap = await getDoc(inviteRef);
+  } catch {
+    throw new Error("That code is not valid for your email account.");
+  }
+  if (!snap.exists()) {
+    throw new Error("CODE_NOT_FOUND");
+  }
+  const invite = snap.data();
+  if (invite.status !== "active") {
+    throw new Error("This code has already been used or revoked.");
+  }
+  const myEmail = String(user?.email || "").trim().toLowerCase();
+  if (invite.email && myEmail && invite.email !== myEmail) {
+    throw new Error(`This code is reserved for ${invite.email}.`);
+  }
+
+  let stu = null;
+  try {
+    const stuSnap = await getDoc(doc(db, "students", user.uid));
+    if (stuSnap.exists()) stu = stuSnap.data();
+  } catch { /* ignore */ }
+
+  const studentId = clamp(stu?.studentId || makeStudentId(user.uid), 32);
+  const studentName = clamp(
+    stu?.name || invite.studentName || user.displayName || myEmail.split("@")[0] || "Student",
+    120
+  );
+  const phone = clamp(stu?.phone || invite.phone || "", 30);
+  const parentPhone = clamp(stu?.parentPhone || "", 30);
+  const school = clamp(stu?.school || "", 120);
+  const enrId = `${user.uid}_${invite.batchId}`;
+  const rosterId = `${user.uid}_${invite.batchId}`;
+
+  const batch = writeBatch(db);
+  batch.update(inviteRef, {
+    status: "redeemed",
+    redeemedBy: user.uid,
+    updatedAt: serverTimestamp(),
+  });
+  batch.set(doc(db, "enrollments", enrId), {
+    uid: user.uid,
+    studentId,
+    studentName,
+    email: myEmail,
+    phone,
+    batchId: clamp(invite.batchId, 80),
+    batchName: clamp(invite.batchName, 120),
+    classLevel: clamp(invite.classLevel || stu?.classLevel || "", 20),
+    optionLabel: clamp(invite.optionLabel || "", 80),
+    status: "accepted",
+    utr: "",
+    activationCode: code,
+    adminNote: "Activated with invite code",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  batch.set(doc(db, "batchRosters", rosterId), {
+    uid: user.uid,
+    studentId,
+    studentName,
+    batchId: clamp(invite.batchId, 80),
+    batchName: clamp(invite.batchName, 120),
+    classLevel: clamp(invite.classLevel || stu?.classLevel || "", 20),
+    optionLabel: clamp(invite.optionLabel || "", 80),
+    email: myEmail,
+    phone,
+    parentPhone,
+    school,
+    active: true,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+
+  try {
+    await batch.commit();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, `batchInvites/${code}`);
+  }
+  return { batchId: invite.batchId, batchName: invite.batchName };
 }
 
 export function fmtTs(ts) {

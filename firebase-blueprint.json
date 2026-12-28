@@ -163,13 +163,30 @@
         "chapterId": { "type": "string", "maxLength": 120 },
         "chapterName": { "type": "string", "maxLength": 160 },
         "question": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "questionImageId": { "type": "string", "maxLength": 120 },
         "answer": { "type": "string", "maxLength": 2000 },
+        "answerImageId": { "type": "string", "maxLength": 120 },
         "answeredBy": { "type": "string", "maxLength": 120 },
         "status": { "type": "string", "enum": ["open", "answered"] },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "studentName", "email", "question", "status", "createdAt", "updatedAt"]
+    },
+    "DoubtMessage": {
+      "title": "DoubtMessage",
+      "description": "Threaded follow-up message with optional student notebook photo or teacher annotated smartboard snippet.",
+      "type": "object",
+      "properties": {
+        "doubtId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "imageId": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doubtId", "senderUid", "senderRole", "senderName", "createdAt"]
     },
     "AdminRecord": {
       "title": "AdminRecord",
@@ -216,6 +233,59 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["pageKey", "objectsJson", "version", "updatedAt"]
+    },
+    "BatchInvite": {
+      "title": "BatchInvite",
+      "description": "Admin-issued 8-character email-bound invite code for direct or pre-enrolment into a batch.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 8, "maxLength": 8, "pattern": "^[A-Z0-9]{8}$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "batchName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classLevel": { "type": "string", "maxLength": 20 },
+        "optionLabel": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "redeemed", "revoked"] },
+        "redeemedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "email", "batchId", "batchName", "status", "createdAt", "updatedAt"]
+    },
+    "BatchPoll": {
+      "title": "BatchPoll",
+      "description": "Real-time live poll or instant quiz launched by a teacher inside a batch or live class.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["poll", "quiz"] },
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["live", "closed"] },
+        "revealAnswer": { "type": "boolean" },
+        "teacherEmail": { "type": "string", "maxLength": 200 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "kind", "question", "options", "correctIndex", "status", "revealAnswer", "teacherEmail", "teacherName", "createdAt", "updatedAt"]
+    },
+    "BatchPollResponse": {
+      "title": "BatchPollResponse",
+      "description": "Single immutable student vote/answer per live poll or quiz (document ID equals voter UID).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "optionIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studentName", "optionIndex", "createdAt"]
     }
   },
   "firestore": {
@@ -259,6 +329,10 @@
       "schema": { "$ref": "#/entities/Doubt" },
       "description": "Student doubts and teacher/admin replies."
     },
+    "/doubts/{doubtId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DoubtMessage" },
+      "description": "Real-time threaded replies inside a doubt with optional notebook photos or annotated smartboard snippets."
+    },
     "/smartboardDocs/{docId}": {
       "schema": { "$ref": "#/entities/SmartboardDoc" },
       "description": "Smartboard PDF and whiteboard document metadata owned by teachers/admins; read-only for signed-in students when sharedWithStudents is true."
@@ -266,6 +340,18 @@
     "/smartboardDocs/{docId}/pages/{pageKey}": {
       "schema": { "$ref": "#/entities/SmartboardPage" },
       "description": "Per-page vector annotations (strokes, shapes, mind map nodes/edges, text boxes, sticky notes)."
+    },
+    "/batchInvites/{code}": {
+      "schema": { "$ref": "#/entities/BatchInvite" },
+      "description": "Admin-issued 8-character email-bound invite codes for direct batch enrolment."
+    },
+    "/batches/{batchId}/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/BatchPoll" },
+      "description": "Real-time live polls and instant quizzes launched during batch classes."
+    },
+    "/batches/{batchId}/polls/{pollId}/responses/{uid}": {
+      "schema": { "$ref": "#/entities/BatchPollResponse" },
+      "description": "Immutable per-student vote/answer document inside a batch poll or quiz."
     }
   }
 }
