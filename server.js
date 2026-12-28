@@ -26,17 +26,23 @@ const app = express();
 app.use(express.json({ limit: "2mb" }));
 
 // CORS — restrict to ALLOWED_ORIGINS in production, allow same-origin and localhost dev
+const DEFAULT_PROD_ORIGINS = [
+  "https://edumotion-xi-9dcb.vercel.app",
+];
 const allowedOrigins = new Set(
-  String(process.env.ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((o) => o.trim())
+  [
+    ...DEFAULT_PROD_ORIGINS,
+    ...String(process.env.ALLOWED_ORIGINS || "").split(","),
+  ]
+    .map((o) => o.trim().replace(/\/+$/, ""))
     .filter(Boolean)
 );
 app.use((req, res, next) => {
   const origin = req.headers.origin;
+  const normalizedOrigin = origin ? origin.replace(/\/+$/, "") : "";
   const host = req.headers.host || "";
   const isSameOrigin = origin && (origin.endsWith(`//${host}`) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
-  if (origin && (isSameOrigin || allowedOrigins.has(origin))) {
+  if (origin && (isSameOrigin || allowedOrigins.has(normalizedOrigin))) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Access-Control-Allow-Credentials", "true");
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");

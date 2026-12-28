@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: edumotion-xi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://edumotion-xi-9dcb.vercel.app
+      - key: ADMIN_EMAILS
+        value: ayu243sh@gmail.com
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: EDUMOTION_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false

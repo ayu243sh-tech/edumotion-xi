@@ -124,7 +124,7 @@ export async function deleteSmartboardPdfFile(user, fileId) {
   if (!fileId) return;
   try {
     const headers = await getBearerHeaders(user);
-    await fetch(`${API_BASE}/smartboard/pdfs/${encodeURIComponent(fileId)}`, {
+    await fetch(`${API}/smartboard/pdfs/${encodeURIComponent(fileId)}`, {
       method: "DELETE",
       headers,
     });
