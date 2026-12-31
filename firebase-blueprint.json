@@ -286,6 +286,120 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "studentName", "optionIndex", "createdAt"]
+    },
+    "BatchTest": {
+      "title": "BatchTest",
+      "description": "CBSE/board-style question paper organized into Sections A (MCQs), B (VSA), C (SA), and D (LA) for a specific batch.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "chapterName": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "instructions": { "type": "string", "maxLength": 2500 },
+        "durationMin": { "type": "integer" },
+        "totalMarks": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sectionACount": { "type": "integer" },
+        "sectionBCount": { "type": "integer" },
+        "sectionCCount": { "type": "integer" },
+        "sectionDCount": { "type": "integer" },
+        "sectionsJson": { "type": "string", "maxLength": 250000 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "questionVersion": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "batchName", "subject", "title", "durationMin", "totalMarks", "status", "sectionACount", "sectionBCount", "sectionCCount", "sectionDCount", "sectionsJson", "createdByUid", "createdByName", "questionVersion", "createdAt", "updatedAt"]
+    },
+    "BatchTestAnswerKey": {
+      "title": "BatchTestAnswerKey",
+      "description": "Teacher/admin-only private answer key and marking scheme for a batch test paper.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mcqAnswersJson": { "type": "string", "maxLength": 20000 },
+        "modelAnswersJson": { "type": "string", "maxLength": 120000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "mcqAnswersJson", "modelAnswersJson", "updatedAt"]
+    },
+    "BatchTestAttempt": {
+      "title": "BatchTestAttempt",
+      "description": "Single student submission per test paper (ID: testId_uid) graded by assigned batch teachers/admins.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "testTitle": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "answersJson": { "type": "string", "maxLength": 250000 },
+        "answerImagesJson": { "type": "string", "maxLength": 16000 },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "sectionScoresJson": { "type": "string", "maxLength": 500 },
+        "questionMarksJson": { "type": "string", "maxLength": 16000 },
+        "questionRemarksJson": { "type": "string", "maxLength": 50000 },
+        "revealedMcqAnswersJson": { "type": "string", "maxLength": 16000 },
+        "totalScore": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "teacherNote": { "type": "string", "maxLength": 2000 },
+        "gradedBy": { "type": "string", "maxLength": 120 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "gradedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "batchId", "uid", "studentName", "answersJson", "status", "totalScore", "maxMarks", "submittedAt", "updatedAt"]
+    },
+    "LiveChatMessage": {
+      "title": "LiveChatMessage",
+      "description": "Real-time chat message sent inside an enrolled batch live classroom.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "classId", "senderUid", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "LiveHand": {
+      "title": "LiveHand",
+      "description": "Per-student raise-hand state inside a live classroom session.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["raised", "lowered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "classId", "uid", "studentName", "status", "createdAt", "updatedAt"]
+    },
+    "LiveAttendance": {
+      "title": "LiveAttendance",
+      "description": "Per-student attendance record logged when entering a live classroom.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "classId", "uid", "studentName", "joinedAt", "lastSeenAt"]
     }
   },
   "firestore": {
@@ -352,6 +466,30 @@
     "/batches/{batchId}/polls/{pollId}/responses/{uid}": {
       "schema": { "$ref": "#/entities/BatchPollResponse" },
       "description": "Immutable per-student vote/answer document inside a batch poll or quiz."
+    },
+    "/batchTests/{testId}": {
+      "schema": { "$ref": "#/entities/BatchTest" },
+      "description": "Board-style Section A/B/C/D test papers scoped to enrolled batch students and assigned teachers/admins."
+    },
+    "/batchTests/{testId}/answerKey/{keyId}": {
+      "schema": { "$ref": "#/entities/BatchTestAnswerKey" },
+      "description": "Teacher/admin-only private answer key and marking scheme for a batch test paper."
+    },
+    "/batchTestAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/BatchTestAttempt" },
+      "description": "Student submissions and teacher-graded scorecards keyed by testId_uid."
+    },
+    "/batches/{batchId}/classes/{classId}/chat/{msgId}": {
+      "schema": { "$ref": "#/entities/LiveChatMessage" },
+      "description": "Real-time chat messages inside an enrolled batch live classroom."
+    },
+    "/batches/{batchId}/classes/{classId}/hands/{uid}": {
+      "schema": { "$ref": "#/entities/LiveHand" },
+      "description": "Per-student raise-hand queue state inside a live classroom."
+    },
+    "/batches/{batchId}/classes/{classId}/attendance/{uid}": {
+      "schema": { "$ref": "#/entities/LiveAttendance" },
+      "description": "Attendance records created when enrolled students join a live classroom."
     }
   }
 }

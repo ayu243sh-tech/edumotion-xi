@@ -13,7 +13,7 @@ import {
 
 const QUICK_ACCESS = [
   { id: "videos", label: "Video Lectures", icon: Video, accent: "#962A2A", bg: "#FEF3C7" },
-  { id: "tests", label: "Chapter Tests", icon: ClipboardList, accent: "#0F766E", bg: "#CCFBF1" },
+  { id: "tests", label: "Test Papers", icon: ClipboardList, accent: "#0F766E", bg: "#CCFBF1" },
   { id: "library", label: "Digital Library", icon: Library, accent: "#5B21B6", bg: "#EDE9FE" },
   { id: "resources", label: "Study Resources", icon: GraduationCap, accent: "#B45309", bg: "#FDE68A" },
   { id: "models3d", label: "3D Models", icon: Box, accent: "#3730A3", bg: "#E0E7FF" },
@@ -80,7 +80,7 @@ const openQuickAccess = (id) => {
   } else if (id === "portal") {
       navigate("/portal");
   } else if (id === "tests") {
-      navigate("/search?type=quiz");
+      navigate("/tests");
   } else {
     navigate(id === "ai" ? "/" : `/search?type=${id}`);
   }

@@ -8,6 +8,7 @@ import {
   CalendarClock,
   Camera,
   Check,
+  ClipboardList,
   Clock,
   Copy,
   FilePlus2,
@@ -35,6 +36,7 @@ import { useAuth } from "@/lib/useAuth";
 import { InlineLogin } from "@/components/DoubtBox";
 import SmartboardAnnotator from "@/components/SmartboardAnnotator";
 import { TeacherLivePollsPanel } from "@/components/BatchLivePolls";
+import TeacherTestPapersPanel from "@/components/TeacherTestPapersPanel";
 import DoubtThread from "@/components/DoubtThread";
 import { isValidDoubtImageId } from "@/lib/doubtThreadDb";
 import {
@@ -754,6 +756,7 @@ export default function TeacherPanel() {
 
   const BATCH_TABS = [
     ["classes", "Classes", CalendarClock],
+    ["papers", "Test Papers", ClipboardList],
     ["polls", "Live Polls", BarChart3],
     ["doubts", `Doubts (${batchOpenDoubts})`, MessageSquare],
     ["announcements", "Notices", Bell],
@@ -1561,7 +1564,7 @@ export default function TeacherPanel() {
                           <option value="cancelled">Cancelled</option>
                         </select>
                       </div>
-                      <input className={INPUT} placeholder="YouTube Live / Recording URL (optional)" value={classForm.youtubeUrl} onChange={(e) => setClassForm({ ...classForm, youtubeUrl: e.target.value })} />
+                      <input className={INPUT} placeholder="Unlisted YouTube Live / Recording / Meet / Zoom URL (optional)" value={classForm.youtubeUrl} onChange={(e) => setClassForm({ ...classForm, youtubeUrl: e.target.value })} />
                       <input className={INPUT} placeholder="Short note (optional)" value={classForm.description} onChange={(e) => setClassForm({ ...classForm, description: e.target.value })} />
                       <button type="submit" className={BTN_PRIMARY}>
                         <Plus className="w-3.5 h-3.5" /> {editingClassId ? "Save Changes" : "Add Class"}
@@ -1582,7 +1585,13 @@ export default function TeacherPanel() {
                               </div>
                               <div className="text-xs text-[#78716C] mt-1">{c.subject} · {fmtScheduled(c.scheduledAt)}</div>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Link
+                                to={`/live-room/${batchId}/${c.id}`}
+                                className={BTN_PRIMARY}
+                              >
+                                <Video className="w-3.5 h-3.5" /> {c.status === "live" ? "Enter Live Room" : "Open Classroom"}
+                              </Link>
                               <button
                                 type="button"
                                 onClick={() => {
@@ -1618,6 +1627,16 @@ export default function TeacherPanel() {
                       )}
                     </div>
                   </div>
+                )}
+
+                {batchSubTab === "papers" && (
+                  <TeacherTestPapersPanel
+                    batchId={batchId}
+                    batchName={batchNameMap.get(batchId) || batchId}
+                    user={user}
+                    teacherName={teacherName}
+                    subjectChoices={subjectChoices}
+                  />
                 )}
 
                 {batchSubTab === "polls" && (

@@ -40,11 +40,15 @@ import { fetchSharedSmartboardDocsForBatch } from "@/lib/smartboardDb";
 import { StudentLivePollsPanel } from "@/components/BatchLivePolls";
 import DoubtThread from "@/components/DoubtThread";
 import { compressImageForUpload, uploadDoubtImage } from "@/lib/doubtThreadDb";
+import BatchTestPapersList from "@/components/BatchTestPapersList";
+import { fetchMyTestAttempts, fetchPublishedTestsForBatch } from "@/lib/batchTestsDb";
 import { pget } from "@/lib/portalApi";
+import { getPyqPapersForBatch } from "@/data/class12PyqPapers";
 
 const TABS = [
   ["overview", "Overview"],
   ["classes", "Live Classes"],
+  ["papers", "Test Papers"],
   ["polls", "Polls & Quizzes"],
   ["notes", "Notes & Smartboard"],
   ["homework", "Homework"],
@@ -140,6 +144,8 @@ export default function PortalBatch() {
   const [materials, setMaterials] = useState([]);
   const [boards, setBoards] = useState([]);
   const [doubts, setDoubts] = useState([]);
+  const [testPapers, setTestPapers] = useState([]);
+  const [testAttempts, setTestAttempts] = useState([]);
   const [legacyTests, setLegacyTests] = useState([]);
   const [error, setError] = useState("");
 
@@ -225,13 +231,15 @@ export default function PortalBatch() {
         return;
       }
 
-      const [cRes, aRes, mRes, bRes, dRes, tRes] = await Promise.allSettled([
+      const [cRes, aRes, mRes, bRes, dRes, tRes, pRes, paRes] = await Promise.allSettled([
         fetchBatchClasses(batchId),
         fetchBatchAnnouncements(batchId),
         fetchBatchMaterials(batchId),
         fetchSharedSmartboardDocsForBatch(batchId),
         fetchMyDoubts(user.uid),
         pget(user, `/portal/batch/${batchId}/tests`),
+        fetchPublishedTestsForBatch(batchId),
+        fetchMyTestAttempts(user.uid),
       ]);
 
       setClasses(cRes.status === "fulfilled" ? cRes.value : []);
@@ -243,6 +251,8 @@ export default function PortalBatch() {
       setLegacyTests(
         tRes.status === "fulfilled" && Array.isArray(tRes.value) ? tRes.value : []
       );
+      setTestPapers(pRes.status === "fulfilled" && Array.isArray(pRes.value) ? pRes.value : []);
+      setTestAttempts(paRes.status === "fulfilled" && Array.isArray(paRes.value) ? paRes.value : []);
     } catch {
       setError("Could not load this batch classroom. Please try again.");
     } finally {
@@ -520,24 +530,22 @@ export default function PortalBatch() {
                 {heroClass.teacherName ? ` · ${heroClass.teacherName}` : ""}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                {isSafeHttpUrl(heroClass.youtubeUrl) ? (
+                <Link
+                  to={`/live-room/${batchId}/${heroClass.id}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#F5B400] hover:bg-[#eab308] text-[#1C1917] rounded-full px-5 py-2 transition-colors whitespace-nowrap"
+                >
+                  <PlayCircle className="w-4 h-4" />
+                  {heroClass.status === "live" ? "Join Live Classroom" : "Enter Classroom"}
+                </Link>
+                {isSafeHttpUrl(heroClass.youtubeUrl) && (
                   <a
                     href={heroClass.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#F5B400] hover:bg-[#eab308] text-[#1C1917] rounded-full px-5 py-2 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white rounded-full px-4 py-2 transition-colors whitespace-nowrap"
                   >
-                    <PlayCircle className="w-4 h-4" />
-                    {heroClass.status === "live" ? "Join Live Class" : "Open Class Link"}
+                    Stream Link <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setTab("classes")}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#F5B400] hover:bg-[#eab308] text-[#1C1917] rounded-full px-5 py-2 transition-colors whitespace-nowrap"
-                  >
-                    <Video className="w-4 h-4" /> View Schedule
-                  </button>
                 )}
               </div>
             </div>
@@ -676,17 +684,13 @@ export default function PortalBatch() {
                           </div>
                           <div className="font-semibold text-sm text-[#1C1917] mt-0.5">{c.title}</div>
                         </div>
-                        {isSafeHttpUrl(c.youtubeUrl) && (
-                          <a
-                            href={c.youtubeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#7B1E1E] border border-[#7B1E1E]/30 hover:bg-[#7B1E1E] hover:text-white rounded-full px-3.5 py-1.5 transition-colors whitespace-nowrap shrink-0"
-                          >
-                            <PlayCircle className="w-3.5 h-3.5" />
-                            {c.status === "completed" ? "Watch" : "Join"}
-                          </a>
-                        )}
+                        <Link
+                          to={`/live-room/${batchId}/${c.id}`}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#7B1E1E] border border-[#7B1E1E]/30 hover:bg-[#7B1E1E] hover:text-white rounded-full px-3.5 py-1.5 transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <PlayCircle className="w-3.5 h-3.5" />
+                          {c.status === "completed" ? "Watch" : c.status === "live" ? "Join Live" : "Classroom"}
+                        </Link>
                       </div>
                     );
                   })}
@@ -878,25 +882,21 @@ export default function PortalBatch() {
                       </div>
 
                       <div className="flex flex-wrap gap-2 shrink-0">
+                        <Link
+                          to={`/live-room/${batchId}/${c.id}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#7B1E1E] hover:bg-[#611717] text-white rounded-full px-4 py-2 whitespace-nowrap transition-colors"
+                        >
+                          <PlayCircle className="w-4 h-4" />
+                          {c.status === "live" ? "Join Live Classroom" : c.status === "completed" ? "Open Recording" : "Enter Classroom"}
+                        </Link>
                         {ytId && (
                           <button
                             type="button"
                             onClick={() => setPlayingClassId(isPlaying ? null : c.id)}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#7B1E1E] hover:bg-[#611717] text-white rounded-full px-4 py-2 whitespace-nowrap transition-colors"
-                          >
-                            <PlayCircle className="w-4 h-4" />
-                            {isPlaying ? "Hide Player" : c.status === "live" ? "Watch Live Here" : "Watch Here"}
-                          </button>
-                        )}
-                        {isSafeHttpUrl(c.youtubeUrl) && (
-                          <a
-                            href={c.youtubeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-semibold border border-[#E7E5E4] hover:border-[#7B1E1E] text-[#1C1917] rounded-full px-4 py-2 whitespace-nowrap transition-colors"
                           >
-                            YouTube <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
+                            {isPlaying ? "Hide Video" : "Quick Preview"}
+                          </button>
                         )}
                       </div>
                     </div>
@@ -1208,6 +1208,40 @@ export default function PortalBatch() {
               ))
             )}
           </div>
+        </div>
+      )}
+
+      {/* ==================== BOARD-STYLE TEST PAPERS ==================== */}
+      {activeTab === "papers" && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#1C1917]">Test Papers</h2>
+              <p className="text-xs text-[#78716C]">
+                Section A (MCQs), Section B (Very Short), Section C (Short), and Section D (Long) papers for this batch.
+              </p>
+            </div>
+            <Link to="/tests" className="text-xs font-semibold text-[#7B1E1E] hover:underline">
+              All my batch papers →
+            </Link>
+          </div>
+          <BatchTestPapersList
+            papers={(() => {
+              const seenTitles = new Set(
+                testPapers.map((p) => String(p.title || "").trim().toLowerCase())
+              );
+              const extras = getPyqPapersForBatch(batchId)
+                .filter((p) => !seenTitles.has(String(p.title || "").trim().toLowerCase()))
+                .map((p) => ({
+                  ...p,
+                  batchId,
+                  batchName: batchName || batchId,
+                }));
+              return [...testPapers, ...extras];
+            })()}
+            attemptsByTest={Object.fromEntries(testAttempts.map((a) => [a.testId, a]))}
+            emptyText="Your teachers haven't published a test paper for this batch yet."
+          />
         </div>
       )}
 

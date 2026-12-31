@@ -2152,6 +2152,8 @@ const staticHandler = express.static(buildDir, {
 });
 
 let buildInProgress = false;
+const BUILD_LOCK_FILE = path.join(__dirname, "frontend", ".build.lock");
+
 function isBuildHealthy() {
   try {
     if (!fs.existsSync(indexFile)) return false;
@@ -2162,8 +2164,60 @@ function isBuildHealthy() {
   }
 }
 
+function shouldSkipFrontendBuild() {
+  return (
+    process.env.SKIP_FRONTEND_BUILD === "true" ||
+    process.env.RENDER === "true"
+  );
+}
+
+function acquireBuildLock() {
+  try {
+    // Clear stale locks (dead owner PID or older than 10 minutes)
+    if (fs.existsSync(BUILD_LOCK_FILE)) {
+      let stale = false;
+      try {
+        const ageMs = Date.now() - fs.statSync(BUILD_LOCK_FILE).mtimeMs;
+        const pid = Number(fs.readFileSync(BUILD_LOCK_FILE, "utf8").trim());
+        if (ageMs > 10 * 60 * 1000) {
+          stale = true;
+        } else if (Number.isInteger(pid) && pid > 0) {
+          try {
+            process.kill(pid, 0);
+          } catch (e) {
+            if (e && e.code === "ESRCH") stale = true;
+          }
+        } else {
+          stale = true;
+        }
+      } catch {
+        stale = true;
+      }
+      if (stale) {
+        fs.unlinkSync(BUILD_LOCK_FILE);
+      }
+    }
+    const fd = fs.openSync(BUILD_LOCK_FILE, "wx");
+    fs.writeFileSync(fd, String(process.pid));
+    fs.closeSync(fd);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function releaseBuildLock() {
+  try {
+    if (fs.existsSync(BUILD_LOCK_FILE)) fs.unlinkSync(BUILD_LOCK_FILE);
+  } catch { /* ignore */ }
+}
+
 function ensureFrontendBuild() {
-  if (isBuildHealthy() || buildInProgress) return;
+  if (shouldSkipFrontendBuild() || isBuildHealthy() || buildInProgress) return;
+  if (!acquireBuildLock()) {
+    console.log("Frontend build already in progress (lock active) — skipping duplicate run.");
+    return;
+  }
   buildInProgress = true;
   console.log("frontend/build missing or incomplete — building frontend in background...");
   const child = spawn("npm", ["run", "build:frontend"], {
@@ -2174,10 +2228,12 @@ function ensureFrontendBuild() {
   });
   child.on("close", (code) => {
     buildInProgress = false;
+    releaseBuildLock();
     console.log(`Background frontend build finished (exit code ${code}).`);
   });
   child.on("error", (err) => {
     buildInProgress = false;
+    releaseBuildLock();
     console.error("Background frontend build failed to spawn:", err);
   });
 }

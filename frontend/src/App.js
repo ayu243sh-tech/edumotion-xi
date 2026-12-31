@@ -27,11 +27,14 @@ import Teachers from "@/pages/Teachers";
 import Portal from "@/pages/Portal";
 import PortalBatch from "@/pages/PortalBatch";
 import PortalTest from "@/pages/PortalTest";
+import TestsHub from "@/pages/TestsHub";
+import TestPaperRunner from "@/pages/TestPaperRunner";
 import Admin from "@/pages/Admin";
 import Profile from "@/pages/Profile";
 import TeacherPanel from "@/pages/TeacherPanel";
 import TeacherProfile from "@/pages/TeacherProfile";
 import BoardViewer from "@/pages/BoardViewer";
+import LiveClassroom from "@/pages/LiveClassroom";
 import {
   PrivacyPolicy,
   TermsOfService,
@@ -63,6 +66,7 @@ function App() {
             <Route path="/teacher" element={<TeacherPanel />} />
             <Route path="/teacher/*" element={<TeacherPanel />} />
             <Route path="/board/:docId" element={<BoardViewer />} />
+            <Route path="/live-room/:batchId/:classId" element={<LiveClassroom />} />
 
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
@@ -86,6 +90,8 @@ function App() {
               <Route path="/portal" element={<Portal />} />
               <Route path="/portal/test/:testId" element={<PortalTest />} />
               <Route path="/portal/:batchId" element={<PortalBatch />} />
+              <Route path="/tests" element={<TestsHub />} />
+              <Route path="/tests/:testId" element={<TestPaperRunner />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />

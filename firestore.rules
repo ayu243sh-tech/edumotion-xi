@@ -218,6 +218,41 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidLiveChatMessage(data, batchId, classId) {
+      return data.keys().hasAll(['batchId', 'classId', 'senderUid', 'senderName', 'senderRole', 'text', 'createdAt'])
+        && data.keys().hasOnly(['batchId', 'classId', 'senderUid', 'senderName', 'senderRole', 'text', 'createdAt'])
+        && data.batchId is string && data.batchId == batchId && isValidId(data.batchId) && data.batchId.size() <= 80
+        && data.classId is string && data.classId == classId && isValidId(data.classId) && data.classId.size() <= 80
+        && data.senderUid is string && data.senderUid == request.auth.uid && isValidId(data.senderUid)
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 120
+        && data.senderRole in ['student', 'teacher', 'admin']
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 600
+        && data.createdAt is timestamp;
+    }
+
+    function isValidLiveHand(data, batchId, classId, uid) {
+      return data.keys().hasAll(['batchId', 'classId', 'uid', 'studentName', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['batchId', 'classId', 'uid', 'studentName', 'status', 'createdAt', 'updatedAt'])
+        && data.batchId is string && data.batchId == batchId && isValidId(data.batchId) && data.batchId.size() <= 80
+        && data.classId is string && data.classId == classId && isValidId(data.classId) && data.classId.size() <= 80
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.status in ['raised', 'lowered']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLiveAttendance(data, batchId, classId, uid) {
+      return data.keys().hasAll(['batchId', 'classId', 'uid', 'studentName', 'joinedAt', 'lastSeenAt'])
+        && data.keys().hasOnly(['batchId', 'classId', 'uid', 'studentName', 'joinedAt', 'lastSeenAt'])
+        && data.batchId is string && data.batchId == batchId && isValidId(data.batchId) && data.batchId.size() <= 80
+        && data.classId is string && data.classId == classId && isValidId(data.classId) && data.classId.size() <= 80
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.joinedAt is timestamp
+        && data.lastSeenAt is timestamp;
+    }
+
     function isValidBatchAnnouncement(data, batchId) {
       return data.keys().hasAll(['batchId', 'title', 'message', 'teacherEmail', 'teacherName', 'createdAt'])
         && data.keys().hasOnly(['batchId', 'title', 'message', 'teacherEmail', 'teacherName', 'createdAt'])
@@ -356,6 +391,67 @@ service cloud.firestore {
         && data.pageKey is string && data.pageKey == pageKey && isValidId(data.pageKey)
         && data.objectsJson is string && data.objectsJson.size() <= 700000
         && data.version is int && data.version >= 1 && data.version <= 1000000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBatchTest(data) {
+      return data.keys().hasAll(['batchId', 'batchName', 'subject', 'title', 'durationMin', 'totalMarks', 'status', 'sectionACount', 'sectionBCount', 'sectionCCount', 'sectionDCount', 'sectionsJson', 'createdByUid', 'createdByName', 'questionVersion', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['batchId', 'batchName', 'subject', 'chapterName', 'title', 'instructions', 'durationMin', 'totalMarks', 'dueDate', 'status', 'sectionACount', 'sectionBCount', 'sectionCCount', 'sectionDCount', 'sectionsJson', 'createdByUid', 'createdByName', 'questionVersion', 'createdAt', 'updatedAt'])
+        && data.batchId is string && isValidId(data.batchId) && data.batchId.size() <= 80
+        && data.batchName is string && data.batchName.size() >= 1 && data.batchName.size() <= 120
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 80
+        && isOptStr(data, 'chapterName', 160)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && isOptStr(data, 'instructions', 2500)
+        && data.durationMin is int && data.durationMin >= 0 && data.durationMin <= 300
+        && (data.totalMarks is int || data.totalMarks is float) && data.totalMarks >= 0 && data.totalMarks <= 1000
+        && isOptStr(data, 'dueDate', 40)
+        && data.status in ['draft', 'published']
+        && data.sectionACount is int && data.sectionACount >= 0 && data.sectionACount <= 40
+        && data.sectionBCount is int && data.sectionBCount >= 0 && data.sectionBCount <= 40
+        && data.sectionCCount is int && data.sectionCCount >= 0 && data.sectionCCount <= 40
+        && data.sectionDCount is int && data.sectionDCount >= 0 && data.sectionDCount <= 40
+        && data.sectionsJson is string && data.sectionsJson.size() >= 2 && data.sectionsJson.size() <= 250000
+        && data.createdByUid is string && isValidId(data.createdByUid)
+        && data.createdByName is string && data.createdByName.size() >= 1 && data.createdByName.size() <= 120
+        && data.questionVersion is int && data.questionVersion >= 1 && data.questionVersion <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBatchTestAnswerKey(data, expectedBatchId) {
+      return data.keys().hasAll(['batchId', 'mcqAnswersJson', 'modelAnswersJson', 'updatedAt'])
+        && data.keys().hasOnly(['batchId', 'mcqAnswersJson', 'modelAnswersJson', 'updatedAt'])
+        && data.batchId is string && data.batchId == expectedBatchId && isValidId(data.batchId)
+        && data.mcqAnswersJson is string && data.mcqAnswersJson.size() >= 2 && data.mcqAnswersJson.size() <= 20000
+        && data.modelAnswersJson is string && data.modelAnswersJson.size() >= 2 && data.modelAnswersJson.size() <= 120000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBatchTestAttempt(data) {
+      return data.keys().hasAll(['testId', 'batchId', 'uid', 'studentName', 'answersJson', 'status', 'totalScore', 'maxMarks', 'submittedAt', 'updatedAt'])
+        && data.keys().hasOnly(['testId', 'batchId', 'batchName', 'testTitle', 'subject', 'uid', 'studentId', 'studentName', 'answersJson', 'answerImagesJson', 'status', 'sectionScoresJson', 'questionMarksJson', 'questionRemarksJson', 'revealedMcqAnswersJson', 'totalScore', 'maxMarks', 'teacherNote', 'gradedBy', 'submittedAt', 'gradedAt', 'updatedAt'])
+        && data.testId is string && isValidId(data.testId)
+        && data.batchId is string && isValidId(data.batchId) && data.batchId.size() <= 80
+        && isOptStr(data, 'batchName', 120)
+        && isOptStr(data, 'testTitle', 180)
+        && isOptStr(data, 'subject', 80)
+        && data.uid is string && isValidId(data.uid)
+        && isOptStr(data, 'studentId', 32)
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.answersJson is string && data.answersJson.size() >= 2 && data.answersJson.size() <= 250000
+        && isOptStr(data, 'answerImagesJson', 16000)
+        && data.status in ['submitted', 'graded']
+        && isOptStr(data, 'sectionScoresJson', 500)
+        && isOptStr(data, 'questionMarksJson', 16000)
+        && isOptStr(data, 'questionRemarksJson', 50000)
+        && isOptStr(data, 'revealedMcqAnswersJson', 16000)
+        && (data.totalScore is int || data.totalScore is float) && data.totalScore >= 0 && data.totalScore <= 1000
+        && (data.maxMarks is int || data.maxMarks is float) && data.maxMarks >= 0 && data.maxMarks <= 1000
+        && isOptStr(data, 'teacherNote', 2000)
+        && isOptStr(data, 'gradedBy', 120)
+        && data.submittedAt is timestamp
+        && isOptTimestamp(data, 'gradedAt')
         && data.updatedAt is timestamp;
     }
 
@@ -591,6 +687,86 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly(['subject', 'title', 'description', 'youtubeUrl', 'scheduledAt', 'status', 'updatedAt']);
 
       allow delete: if canManageBatch(batchId) && isValidId(batchId) && isValidId(classId);
+
+      // In-app Live Classroom real-time chat (enrolled students + assigned teacher/admin)
+      match /chat/{msgId} {
+        allow get: if isSignedIn() && isValidId(batchId) && isValidId(classId) && isValidId(msgId) && canReadBatch(batchId);
+        allow list: if isSignedIn() && isValidId(batchId) && isValidId(classId) && canReadBatch(batchId);
+
+        allow create: if isSignedIn()
+          && isValidId(batchId) && isValidId(classId) && isValidId(msgId)
+          && canReadBatch(batchId)
+          && isValidLiveChatMessage(incoming(), batchId, classId)
+          && incoming().createdAt == request.time
+          && (
+            (incoming().senderRole == 'admin' && isAdmin())
+            || (incoming().senderRole == 'teacher' && canManageBatch(batchId))
+            || (incoming().senderRole == 'student' && isEnrolledStudentInBatch(batchId))
+          );
+
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(batchId) && isValidId(classId) && isValidId(msgId) && (canManageBatch(batchId) || existing().senderUid == request.auth.uid);
+      }
+
+      // In-app Live Classroom raise-hand queue
+      match /hands/{uid} {
+        allow get: if isSignedIn() && isValidId(batchId) && isValidId(classId) && isValidId(uid) && canReadBatch(batchId);
+        allow list: if isSignedIn() && isValidId(batchId) && isValidId(classId) && canReadBatch(batchId);
+
+        allow create: if isSignedIn()
+          && isValidId(batchId) && isValidId(classId) && isValidId(uid)
+          && uid == request.auth.uid
+          && canReadBatch(batchId)
+          && isValidLiveHand(incoming(), batchId, classId, uid)
+          && incoming().status == 'raised'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isSignedIn()
+          && isValidId(batchId) && isValidId(classId) && isValidId(uid)
+          && isValidLiveHand(incoming(), batchId, classId, uid)
+          && incoming().batchId == existing().batchId
+          && incoming().classId == existing().classId
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            (uid == request.auth.uid && canReadBatch(batchId) && incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'status', 'updatedAt']))
+            || (canManageBatch(batchId) && incoming().status == 'lowered' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+          );
+
+        allow delete: if isSignedIn() && isValidId(batchId) && isValidId(classId) && isValidId(uid) && (canManageBatch(batchId) || uid == request.auth.uid);
+      }
+
+      // In-app Live Classroom attendance (teacher/admin reads list; student creates/updates own row)
+      match /attendance/{uid} {
+        allow get: if isSignedIn() && isValidId(batchId) && isValidId(classId) && isValidId(uid) && (
+          canManageBatch(batchId) || (uid == request.auth.uid && canReadBatch(batchId))
+        );
+        allow list: if isSignedIn() && isValidId(batchId) && isValidId(classId) && canManageBatch(batchId);
+
+        allow create: if isSignedIn()
+          && isValidId(batchId) && isValidId(classId) && isValidId(uid)
+          && uid == request.auth.uid
+          && canReadBatch(batchId)
+          && isValidLiveAttendance(incoming(), batchId, classId, uid)
+          && incoming().joinedAt == request.time
+          && incoming().lastSeenAt == request.time;
+
+        allow update: if isSignedIn()
+          && isValidId(batchId) && isValidId(classId) && isValidId(uid)
+          && uid == request.auth.uid
+          && canReadBatch(batchId)
+          && isValidLiveAttendance(incoming(), batchId, classId, uid)
+          && incoming().batchId == existing().batchId
+          && incoming().classId == existing().classId
+          && incoming().uid == existing().uid
+          && incoming().joinedAt == existing().joinedAt
+          && incoming().lastSeenAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'lastSeenAt']);
+
+        allow delete: if canManageBatch(batchId) && isValidId(batchId) && isValidId(classId) && isValidId(uid);
+      }
     }
 
     match /batches/{batchId}/announcements/{annId} {
@@ -780,6 +956,104 @@ service cloud.firestore {
           && isValidId(pageKey)
           && (isAdmin() || (isActiveTeacher() && get(/databases/$(database)/documents/smartboardDocs/$(docId)).data.ownerUid == request.auth.uid));
       }
+    }
+
+    // ---------- Board-Style Batch Test Papers (Enrolled students read published; teachers/admins manage) ----------
+    match /batchTests/{testId} {
+      allow get: if isSignedIn() && isValidId(testId) && (
+        canManageBatch(existing().batchId)
+        || (existing().status == 'published' && isEnrolledStudentInBatch(existing().batchId))
+      );
+      allow list: if isSignedIn() && (
+        isAdmin()
+        || (hasVerifiedEmail() && isTeacherForBatch(resource.data.batchId))
+        || (resource.data.status == 'published' && isEnrolledStudentInBatch(resource.data.batchId))
+      );
+
+      allow create: if isSignedIn()
+        && isValidId(testId)
+        && isValidBatchTest(incoming())
+        && canManageBatch(incoming().batchId)
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(testId)
+        && isValidBatchTest(incoming())
+        && canManageBatch(existing().batchId)
+        && incoming().batchId == existing().batchId
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isSignedIn() && isValidId(testId) && canManageBatch(existing().batchId);
+
+      // Private answer key & marking scheme (teachers/admins only — NEVER readable by students)
+      match /answerKey/{keyId} {
+        allow get, list: if isSignedIn()
+          && isValidId(testId)
+          && isValidId(keyId)
+          && exists(/databases/$(database)/documents/batchTests/$(testId))
+          && canManageBatch(get(/databases/$(database)/documents/batchTests/$(testId)).data.batchId);
+
+        allow create, update: if isSignedIn()
+          && isValidId(testId)
+          && keyId == 'main'
+          && exists(/databases/$(database)/documents/batchTests/$(testId))
+          && canManageBatch(get(/databases/$(database)/documents/batchTests/$(testId)).data.batchId)
+          && isValidBatchTestAnswerKey(incoming(), get(/databases/$(database)/documents/batchTests/$(testId)).data.batchId)
+          && incoming().updatedAt == request.time;
+
+        allow delete: if isSignedIn()
+          && isValidId(testId)
+          && isValidId(keyId)
+          && exists(/databases/$(database)/documents/batchTests/$(testId))
+          && canManageBatch(get(/databases/$(database)/documents/batchTests/$(testId)).data.batchId);
+      }
+    }
+
+    // ---------- Batch Test Attempts (Deterministic ID: testId_uid; student submits, teacher grades) ----------
+    match /batchTestAttempts/{attemptId} {
+      allow get: if isSignedIn() && isValidId(attemptId) && (
+        existing().uid == request.auth.uid
+        || canManageBatch(existing().batchId)
+      );
+      allow list: if isSignedIn() && (
+        isAdmin()
+        || resource.data.uid == request.auth.uid
+        || (hasVerifiedEmail() && isTeacherForBatch(resource.data.batchId))
+      );
+
+      allow create: if isSignedIn()
+        && isValidId(attemptId)
+        && isValidBatchTestAttempt(incoming())
+        && incoming().uid == request.auth.uid
+        && attemptId == incoming().testId + '_' + request.auth.uid
+        && isEnrolledStudentInBatch(incoming().batchId)
+        && exists(/databases/$(database)/documents/batchTests/$(incoming().testId))
+        && get(/databases/$(database)/documents/batchTests/$(incoming().testId)).data.batchId == incoming().batchId
+        && get(/databases/$(database)/documents/batchTests/$(incoming().testId)).data.status == 'published'
+        && incoming().status == 'submitted'
+        && incoming().totalScore == 0
+        && (!('gradedBy' in incoming()) || incoming().gradedBy == '')
+        && (!('teacherNote' in incoming()) || incoming().teacherNote == '')
+        && incoming().submittedAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(attemptId)
+        && isValidBatchTestAttempt(incoming())
+        && canManageBatch(existing().batchId)
+        && incoming().testId == existing().testId
+        && incoming().batchId == existing().batchId
+        && incoming().uid == existing().uid
+        && incoming().answersJson == existing().answersJson
+        && incoming().submittedAt == existing().submittedAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'sectionScoresJson', 'questionMarksJson', 'questionRemarksJson', 'revealedMcqAnswersJson', 'totalScore', 'maxMarks', 'teacherNote', 'gradedBy', 'gradedAt', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(attemptId) && canManageBatch(existing().batchId);
     }
   }
 }
