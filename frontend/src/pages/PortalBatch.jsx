@@ -537,16 +537,6 @@ export default function PortalBatch() {
                   <PlayCircle className="w-4 h-4" />
                   {heroClass.status === "live" ? "Join Live Classroom" : "Enter Classroom"}
                 </Link>
-                {isSafeHttpUrl(heroClass.youtubeUrl) && (
-                  <a
-                    href={heroClass.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white rounded-full px-4 py-2 transition-colors whitespace-nowrap"
-                  >
-                    Stream Link <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
               </div>
             </div>
           )}

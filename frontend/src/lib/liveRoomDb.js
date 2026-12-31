@@ -21,62 +21,6 @@ function cleanStr(val, maxLen) {
   return String(val || "").trim().slice(0, maxLen);
 }
 
-export function extractYoutubeId(url) {
-  if (!url || typeof url !== "string") return null;
-  const trimmed = url.trim();
-  const match = trimmed.match(
-    /(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/
-  );
-  return match ? match[1] : null;
-}
-
-export function isSafeHttpUrl(url) {
-  return typeof url === "string" && /^https?:\/\//i.test(url.trim());
-}
-
-export function detectVideoProvider(url) {
-  if (!url || !isSafeHttpUrl(url)) return "none";
-  if (extractYoutubeId(url)) return "youtube";
-  const lower = url.toLowerCase();
-  if (lower.includes("meet.google.com")) return "meet";
-  if (lower.includes("zoom.us")) return "zoom";
-  if (lower.includes("meet.jit.si") || lower.includes("8x8.vc")) return "jitsi";
-  if (lower.includes("teams.microsoft.com")) return "teams";
-  return "link";
-}
-
-export function buildJitsiRoomUrl(batchId, classId) {
-  const host = (process.env.REACT_APP_JITSI_DOMAIN || "meet.jit.si")
-    .trim()
-    .replace(/^https?:\/\//i, "")
-    .replace(/\/+$/, "");
-  const cleanPart = (s) =>
-    String(s || "")
-      .replace(/[^a-zA-Z0-9]/g, "")
-      .slice(0, 28);
-  const room = `EduMotionXI-${cleanPart(batchId)}-${cleanPart(classId)}`;
-  return `https://${host}/${room}`;
-}
-
-export function getJitsiEmbedSrc(url, displayName = "Student") {
-  if (!url || !isSafeHttpUrl(url)) return "";
-  try {
-    const parsed = new URL(url);
-    const roomPath = parsed.pathname.replace(/^\/+/, "").split("/")[0];
-    if (!roomPath) return "";
-    const hashParams = [
-      "config.prejoinPageEnabled=false",
-      "config.startWithAudioMuted=true",
-      "config.startWithVideoMuted=true",
-      "config.disableDeepLinking=true",
-      `userInfo.displayName=${encodeURIComponent(JSON.stringify(String(displayName || "Student").slice(0, 60)))}`,
-    ].join("&");
-    return `${parsed.origin}/${roomPath}#${hashParams}`;
-  } catch {
-    return "";
-  }
-}
-
 export function fmtTimeOnly(ts) {
   if (!ts) return "";
   try {
@@ -88,17 +32,13 @@ export function fmtTimeOnly(ts) {
   }
 }
 
-export async function fetchBatchClassById(batchId, classId) {
-  if (!batchId || !classId) return null;
-  const path = `batches/${batchId}/classes/${classId}`;
-  try {
-    const snap = await getDoc(doc(db, "batches", batchId, "classes", classId));
-    if (!snap.exists()) return null;
-    return { id: snap.id, ...snap.data() };
-  } catch (error) {
-    handleFirestoreError(error, OperationType.GET, path);
-    return null;
-  }
+export function formatDuration(totalSeconds) {
+  const s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  const pad = (n) => String(n).padStart(2, "0");
+  return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
 }
 
 export function subscribeBatchClass(batchId, classId, onData, onError) {
@@ -114,6 +54,184 @@ export function subscribeBatchClass(batchId, classId, onData, onError) {
       if (onError) onError(error);
     }
   );
+}
+
+// ---------- Native WebRTC Signaling (Teacher ↔ Enrolled Students) ----------
+function serializeCandidatesCapped(candidates = []) {
+  const capped = candidates.slice(-40);
+  let json = JSON.stringify(capped);
+  while (json.length > 29000 && capped.length > 0) {
+    capped.shift();
+    json = JSON.stringify(capped);
+  }
+  return json;
+}
+
+export function subscribeRtcPeersForTeacher(batchId, classId, onData, onError) {
+  if (!batchId || !classId) return () => {};
+  const path = `batches/${batchId}/classes/${classId}/rtcPeers`;
+  const q = query(collection(db, "batches", batchId, "classes", classId, "rtcPeers"), limit(120));
+  return onSnapshot(
+    q,
+    (snap) => {
+      onData(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+    },
+    (error) => {
+      handleFirestoreError(error, OperationType.LIST, path);
+      if (onError) onError(error);
+    }
+  );
+}
+
+export function subscribeMyRtcPeer(batchId, classId, uid, onData, onError) {
+  if (!batchId || !classId || !uid) return () => {};
+  const path = `batches/${batchId}/classes/${classId}/rtcPeers/${uid}`;
+  return onSnapshot(
+    doc(db, "batches", batchId, "classes", classId, "rtcPeers", uid),
+    (snap) => {
+      onData(snap.exists() ? { id: snap.id, ...snap.data() } : null);
+    },
+    (error) => {
+      handleFirestoreError(error, OperationType.GET, path);
+      if (onError) onError(error);
+    }
+  );
+}
+
+export async function joinRtcAsStudent(batchId, classId, user, { studentName, sessionId }) {
+  if (!user?.uid || !batchId || !classId || !sessionId) return;
+  const ref = doc(db, "batches", batchId, "classes", classId, "rtcPeers", user.uid);
+  const path = `batches/${batchId}/classes/${classId}/rtcPeers/${user.uid}`;
+  const name = cleanStr(
+    studentName || user.displayName || user.email?.split("@")[0] || "Student",
+    120
+  );
+  const cleanSession = cleanStr(sessionId, 64);
+
+  try {
+    const existing = await getDoc(ref);
+    if (!existing.exists()) {
+      await setDoc(ref, {
+        batchId: cleanStr(batchId, 80),
+        classId: cleanStr(classId, 80),
+        uid: user.uid,
+        studentName: name,
+        sessionId: cleanSession,
+        offerSdp: "",
+        answerSdp: "",
+        teacherCandidatesJson: "[]",
+        studentCandidatesJson: "[]",
+        status: "waiting",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await updateDoc(ref, {
+        studentName: name,
+        sessionId: cleanSession,
+        offerSdp: "",
+        answerSdp: "",
+        teacherCandidatesJson: "[]",
+        studentCandidatesJson: "[]",
+        status: "waiting",
+        updatedAt: serverTimestamp(),
+      });
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+    throw error;
+  }
+}
+
+export async function sendTeacherRtcOffer(
+  batchId,
+  classId,
+  uid,
+  { offerSdp, candidates = [], status = "offering" }
+) {
+  const ref = doc(db, "batches", batchId, "classes", classId, "rtcPeers", uid);
+  const path = `batches/${batchId}/classes/${classId}/rtcPeers/${uid}`;
+  try {
+    await updateDoc(ref, {
+      offerSdp: String(offerSdp || "").slice(0, 40000),
+      teacherCandidatesJson: serializeCandidatesCapped(candidates),
+      status,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function updateTeacherRtcCandidates(batchId, classId, uid, candidates = [], status) {
+  const ref = doc(db, "batches", batchId, "classes", classId, "rtcPeers", uid);
+  const patch = {
+    teacherCandidatesJson: serializeCandidatesCapped(candidates),
+    updatedAt: serverTimestamp(),
+  };
+  if (status) patch.status = status;
+  try {
+    await updateDoc(ref, patch);
+  } catch {
+    // Peer may have disconnected while ICE candidates were flushing
+  }
+}
+
+export async function submitStudentRtcAnswer(
+  batchId,
+  classId,
+  uid,
+  { studentName, answerSdp, candidates = [], status = "connected" }
+) {
+  const ref = doc(db, "batches", batchId, "classes", classId, "rtcPeers", uid);
+  const path = `batches/${batchId}/classes/${classId}/rtcPeers/${uid}`;
+  try {
+    await updateDoc(ref, {
+      studentName: cleanStr(studentName || "Student", 120),
+      answerSdp: String(answerSdp || "").slice(0, 40000),
+      studentCandidatesJson: serializeCandidatesCapped(candidates),
+      status,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function updateStudentRtcCandidates(batchId, classId, uid, { studentName, candidates = [] }) {
+  const ref = doc(db, "batches", batchId, "classes", classId, "rtcPeers", uid);
+  try {
+    await updateDoc(ref, {
+      studentName: cleanStr(studentName || "Student", 120),
+      studentCandidatesJson: serializeCandidatesCapped(candidates),
+      updatedAt: serverTimestamp(),
+    });
+  } catch {
+    // Ignore late ICE flush errors on closed peers
+  }
+}
+
+export async function cleanupRtcPeer(batchId, classId, uid) {
+  if (!batchId || !classId || !uid) return;
+  try {
+    await deleteDoc(doc(db, "batches", batchId, "classes", classId, "rtcPeers", uid));
+  } catch {
+    // Best-effort cleanup
+  }
+}
+
+export async function clearAllRtcPeers(batchId, classId) {
+  if (!batchId || !classId) return;
+  try {
+    const q = query(collection(db, "batches", batchId, "classes", classId, "rtcPeers"), limit(150));
+    const snap = await getDocs(q);
+    if (snap.empty) return;
+    const batch = writeBatch(db);
+    snap.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  } catch {
+    // Best-effort cleanup
+  }
 }
 
 // ---------- Live Chat ----------

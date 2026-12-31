@@ -28,6 +28,7 @@ import {
   Trash2,
   Upload,
   Users,
+  Video,
 } from "lucide-react";
 import { toast } from "sonner";
 import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf";
@@ -1564,7 +1565,7 @@ export default function TeacherPanel() {
                           <option value="cancelled">Cancelled</option>
                         </select>
                       </div>
-                      <input className={INPUT} placeholder="Unlisted YouTube Live / Recording / Meet / Zoom URL (optional)" value={classForm.youtubeUrl} onChange={(e) => setClassForm({ ...classForm, youtubeUrl: e.target.value })} />
+                      <input className={INPUT} placeholder="Note: No link needed to go live! (Optional recorded video link for later)" value={classForm.youtubeUrl} onChange={(e) => setClassForm({ ...classForm, youtubeUrl: e.target.value })} />
                       <input className={INPUT} placeholder="Short note (optional)" value={classForm.description} onChange={(e) => setClassForm({ ...classForm, description: e.target.value })} />
                       <button type="submit" className={BTN_PRIMARY}>
                         <Plus className="w-3.5 h-3.5" /> {editingClassId ? "Save Changes" : "Add Class"}

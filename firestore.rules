@@ -253,6 +253,31 @@ service cloud.firestore {
         && data.lastSeenAt is timestamp;
     }
 
+    function isValidLiveRtcPeer(data, batchId, classId, uid) {
+      return data.keys().hasAll([
+          'batchId', 'classId', 'uid', 'studentName', 'sessionId',
+          'offerSdp', 'answerSdp', 'teacherCandidatesJson', 'studentCandidatesJson',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'batchId', 'classId', 'uid', 'studentName', 'sessionId',
+          'offerSdp', 'answerSdp', 'teacherCandidatesJson', 'studentCandidatesJson',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.batchId is string && data.batchId == batchId && isValidId(data.batchId) && data.batchId.size() <= 80
+        && data.classId is string && data.classId == classId && isValidId(data.classId) && data.classId.size() <= 80
+        && data.uid is string && data.uid == uid && isValidId(data.uid) && data.uid.size() <= 128
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.sessionId is string && data.sessionId.size() >= 1 && data.sessionId.size() <= 64
+        && data.offerSdp is string && data.offerSdp.size() <= 40000
+        && data.answerSdp is string && data.answerSdp.size() <= 40000
+        && data.teacherCandidatesJson is string && data.teacherCandidatesJson.size() <= 30000
+        && data.studentCandidatesJson is string && data.studentCandidatesJson.size() <= 30000
+        && data.status in ['waiting', 'offering', 'connected', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     function isValidBatchAnnouncement(data, batchId) {
       return data.keys().hasAll(['batchId', 'title', 'message', 'teacherEmail', 'teacherName', 'createdAt'])
         && data.keys().hasOnly(['batchId', 'title', 'message', 'teacherEmail', 'teacherName', 'createdAt'])
@@ -766,6 +791,67 @@ service cloud.firestore {
           && incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'lastSeenAt']);
 
         allow delete: if canManageBatch(batchId) && isValidId(batchId) && isValidId(classId) && isValidId(uid);
+      }
+
+      // In-app Live Classroom native WebRTC signaling (teacher lists peers; student accesses own doc)
+      match /rtcPeers/{uid} {
+        allow get: if isSignedIn() && isValidId(batchId) && isValidId(classId) && isValidId(uid) && (
+          canManageBatch(batchId) || (uid == request.auth.uid && canReadBatch(batchId))
+        );
+        allow list: if isSignedIn() && isValidId(batchId) && isValidId(classId) && canManageBatch(batchId);
+
+        allow create: if isSignedIn()
+          && isValidId(batchId) && isValidId(classId) && isValidId(uid)
+          && uid == request.auth.uid
+          && canReadBatch(batchId)
+          && isValidLiveRtcPeer(incoming(), batchId, classId, uid)
+          && incoming().status == 'waiting'
+          && incoming().offerSdp == ''
+          && incoming().answerSdp == ''
+          && incoming().teacherCandidatesJson == '[]'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isSignedIn()
+          && isValidId(batchId) && isValidId(classId) && isValidId(uid)
+          && isValidLiveRtcPeer(incoming(), batchId, classId, uid)
+          && incoming().batchId == existing().batchId
+          && incoming().classId == existing().classId
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            (
+              canManageBatch(batchId)
+              && incoming().status in ['offering', 'connected', 'closed']
+              && incoming().diff(existing()).affectedKeys().hasOnly(['offerSdp', 'teacherCandidatesJson', 'status', 'updatedAt'])
+            )
+            || (
+              uid == request.auth.uid
+              && canReadBatch(batchId)
+              && (
+                (
+                  incoming().status in ['waiting', 'connected', 'closed']
+                  && incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'answerSdp', 'studentCandidatesJson', 'status', 'updatedAt'])
+                )
+                || (
+                  incoming().sessionId != existing().sessionId
+                  && incoming().status == 'waiting'
+                  && incoming().offerSdp == ''
+                  && incoming().answerSdp == ''
+                  && incoming().teacherCandidatesJson == '[]'
+                  && incoming().diff(existing()).affectedKeys().hasOnly([
+                    'studentName', 'sessionId', 'offerSdp', 'answerSdp',
+                    'teacherCandidatesJson', 'studentCandidatesJson', 'status', 'updatedAt'
+                  ])
+                )
+              )
+            )
+          );
+
+        allow delete: if isSignedIn() && isValidId(batchId) && isValidId(classId) && isValidId(uid) && (
+          canManageBatch(batchId) || uid == request.auth.uid
+        );
       }
     }
 

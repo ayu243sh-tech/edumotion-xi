@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build:frontend": "sh -c \"([ -x frontend/node_modules/.bin/craco ] || npm --prefix frontend install --include=dev --legacy-peer-deps) && NODE_ENV=production npm --prefix frontend run build && [ -f frontend/build/index.html ] && [ -d frontend/build/static/css ]\"",
+    "build:frontend": "sh -c \"([ -x frontend/node_modules/.bin/craco ] && [ -f frontend/node_modules/pdf-lib/es/core/syntax/CharCodes.js ] || (rm -rf frontend/node_modules && npm --prefix frontend install --include=dev --legacy-peer-deps --no-audit --no-fund)) && NODE_ENV=production npm --prefix frontend run build && [ -f frontend/build/index.html ] && [ -d frontend/build/static/css ]\"",
     "build": "npm run build:frontend",
     "start": "node server.js",
     "dev": "node server.js",

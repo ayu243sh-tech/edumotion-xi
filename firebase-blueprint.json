@@ -400,6 +400,39 @@
         "lastSeenAt": { "type": "string", "format": "date-time" }
       },
       "required": ["batchId", "classId", "uid", "studentName", "joinedAt", "lastSeenAt"]
+    },
+    "LiveRtcPeer": {
+      "title": "LiveRtcPeer",
+      "description": "WebRTC signaling document connecting an enrolled student with the live classroom teacher broadcast.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "offerSdp": { "type": "string", "maxLength": 40000 },
+        "answerSdp": { "type": "string", "maxLength": 40000 },
+        "teacherCandidatesJson": { "type": "string", "maxLength": 30000 },
+        "studentCandidatesJson": { "type": "string", "maxLength": 30000 },
+        "status": { "type": "string", "enum": ["waiting", "offering", "connected", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "batchId",
+        "classId",
+        "uid",
+        "studentName",
+        "sessionId",
+        "offerSdp",
+        "answerSdp",
+        "teacherCandidatesJson",
+        "studentCandidatesJson",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -490,6 +523,10 @@
     "/batches/{batchId}/classes/{classId}/attendance/{uid}": {
       "schema": { "$ref": "#/entities/LiveAttendance" },
       "description": "Attendance records created when enrolled students join a live classroom."
+    },
+    "/batches/{batchId}/classes/{classId}/rtcPeers/{uid}": {
+      "schema": { "$ref": "#/entities/LiveRtcPeer" },
+      "description": "Per-student WebRTC SDP and ICE candidate signaling for native in-app live broadcasts."
     }
   }
 }
